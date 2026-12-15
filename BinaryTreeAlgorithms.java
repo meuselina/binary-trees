@@ -234,4 +234,15 @@ public class BinaryTreeAlgorithms {
         }
         return tree.getItem();
     }
+
+    // Largest value in a binary search tree: the rightmost node.
+    public static int max(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            throw new IllegalArgumentException("The tree is empty.");
+        }
+        while (tree.hasRight()) {
+            tree = tree.getRight();
+        }
+        return tree.getItem();
+    }
 }

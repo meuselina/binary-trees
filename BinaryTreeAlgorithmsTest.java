@@ -27,6 +27,16 @@ public class BinaryTreeAlgorithmsTest {
         return tree;
     }
 
+    // Runs the action and reports whether it threw an IllegalArgumentException.
+    private static boolean throwsIllegalArgument(Runnable action) {
+        try {
+            action.run();
+            return false;
+        } catch (IllegalArgumentException e) {
+            return true;
+        }
+    }
+
     public static void main(String[] args) {
         BinaryTree perfect = build(50, 30, 70, 20, 40, 60, 80);
 
@@ -90,6 +100,13 @@ public class BinaryTreeAlgorithmsTest {
         check("levelorder with gaps", " 50 30 70 40 60 35",
                 BinaryTreeAlgorithms.levelorder(build(50, 30, 40, 35, 70, 60)));
         check("levelorder of empty tree", "", BinaryTreeAlgorithms.levelorder(new BinaryTree()));
+
+        // Max, and min/max when there is no value to return
+        check("max of search tree", 80, BinaryTreeAlgorithms.max(perfect));
+        check("max is the root if there is no right subtree", 10, BinaryTreeAlgorithms.max(lopsided));
+        check("min of empty tree throws", true, throwsIllegalArgument(() -> BinaryTreeAlgorithms.min(null)));
+        check("max of empty tree throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.max(new BinaryTree())));
 
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
