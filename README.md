@@ -2,11 +2,11 @@
 
 # Binary Trees
 
-Classic binary tree algorithms in Java, written recursively.
+Classic binary tree algorithms in Java, mostly written recursively.
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-27%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-42%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -21,13 +21,15 @@ Classic binary tree algorithms in Java, written recursively.
 | `preorder` | Traversal: root, left, right |
 | `inorder` | Traversal: left, root, right |
 | `postorder` | Traversal: left, right, root |
+| `levelorder` | Traversal: level by level, using a queue (breadth-first search) |
 | `isFull` | Checks if every node has either 0 or 2 children (full binary tree) |
 | `isPerfect` | Checks if the tree is perfect (all leaves on the same level) |
 | `height` | Height of the tree |
+| `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) |
 | `search` | Searches for a value in a binary search tree |
 | `insert` | Inserts a value into a binary search tree |
 | `delete` | Deletes a value from a binary search tree (leaf, one child, or two children via the inorder successor) |
-| `min` | Smallest value in a binary search tree |
+| `min`, `max` | Smallest and largest value in a binary search tree |
 
 ## Quick start
 
@@ -39,7 +41,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 27 tests
+java BinaryTreeAlgorithmsTest   # 42 tests
 ```
 
 ## Example output
@@ -53,13 +55,16 @@ Inserted: 50 30 70 20 40 60 80
    /  \    /  \
   20  40  60  80
 
-Preorder:  50 30 20 40 70 60 80
-Inorder:   20 30 40 50 60 70 80   (sorted!)
-Postorder: 20 40 30 60 80 70 50
+Preorder:   50 30 20 40 70 60 80
+Inorder:    20 30 40 50 60 70 80   (sorted!)
+Postorder:  20 40 30 60 80 70 50
+Levelorder: 50 30 70 20 40 60 80
 
 Height:         2
 Full:           true
 Perfect:        true
+Search tree:    true
+Min / max:      20 / 80
 Search 60:      true
 Search 65:      false
 
@@ -70,12 +75,12 @@ Perfect:        false
 
 After deleting 50 (the root):
 Root:           60
-Inorder:   20 30 40 60 65 70 80
+Inorder:    20 30 40 60 65 70 80
 ```
 
 ```
 $ java BinaryTreeAlgorithmsTest
-27 tests passed, 0 failed.
+42 tests passed, 0 failed.
 ```
 
 ## Files
@@ -85,7 +90,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs every algorithm |
-| `BinaryTreeAlgorithmsTest.java` | 27 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value) |
+| `BinaryTreeAlgorithmsTest.java` | 42 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule) |
 
 ## Built with
 
