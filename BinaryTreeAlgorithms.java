@@ -1,56 +1,72 @@
 public class BinaryTreeAlgorithms {
 
+    // The three recursive traversals share one StringBuilder for the whole
+    // tree. Joining strings with + would copy the text again at every node.
+
     // Preorder traversal of a binary tree.
     // Returns a string of the node values in preorder
     // (root, left, right).
     public static String preorder(BinaryTree tree) {
+        StringBuilder output = new StringBuilder();
+        preorder(tree, output);
+        return output.toString();
+    }
+
+    private static void preorder(BinaryTree tree, StringBuilder output) {
         if (tree == null || !tree.hasItem()) {
-            return "";
+            return;
         }
-        String output = " " + tree.getItem();
+        output.append(" ").append(tree.getItem());
         if (tree.hasLeft()) {
-            output = output + preorder(tree.getLeft());
+            preorder(tree.getLeft(), output);
         }
         if (tree.hasRight()) {
-            output = output + preorder(tree.getRight());
+            preorder(tree.getRight(), output);
         }
-        return output;
     }
 
     // Postorder traversal of a binary tree.
     // Returns a string of the node values in postorder
     // (left, right, root).
     public static String postorder(BinaryTree tree) {
+        StringBuilder output = new StringBuilder();
+        postorder(tree, output);
+        return output.toString();
+    }
+
+    private static void postorder(BinaryTree tree, StringBuilder output) {
         if (tree == null || !tree.hasItem()) {
-            return "";
+            return;
         }
-        String output = "";
         if (tree.hasLeft()) {
-            output = output + postorder(tree.getLeft());
+            postorder(tree.getLeft(), output);
         }
         if (tree.hasRight()) {
-            output = output + postorder(tree.getRight());
+            postorder(tree.getRight(), output);
         }
-        output = output + " " + tree.getItem();
-        return output;
+        output.append(" ").append(tree.getItem());
     }
 
     // Inorder traversal of a binary tree.
     // Returns a string of the node values in inorder
     // (left, root, right).
     public static String inorder(BinaryTree tree) {
+        StringBuilder output = new StringBuilder();
+        inorder(tree, output);
+        return output.toString();
+    }
+
+    private static void inorder(BinaryTree tree, StringBuilder output) {
         if (tree == null || !tree.hasItem()) {
-            return "";
+            return;
         }
-        String output = "";
         if (tree.hasLeft()) {
-            output = output + inorder(tree.getLeft());
+            inorder(tree.getLeft(), output);
         }
-        output = output + " " + tree.getItem();
+        output.append(" ").append(tree.getItem());
         if (tree.hasRight()) {
-            output = output + inorder(tree.getRight());
+            inorder(tree.getRight(), output);
         }
-        return output;
     }
 
     // A full binary tree is a binary tree in which every node
