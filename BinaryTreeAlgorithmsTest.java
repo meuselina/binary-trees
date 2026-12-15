@@ -64,6 +64,12 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTree duplicates = build(5, 3, 5, 3);
         check("no duplicates", " 3 5", BinaryTreeAlgorithms.inorder(duplicates));
 
+        // Inserting into an empty tree object fills that object
+        BinaryTree startedEmpty = new BinaryTree();
+        BinaryTreeAlgorithms.insert(startedEmpty, 5);
+        BinaryTreeAlgorithms.insert(startedEmpty, 3);
+        check("insert into empty tree object", " 3 5", BinaryTreeAlgorithms.inorder(startedEmpty));
+
         // Delete: leaf, one child, two children, root, missing value, last value
         check("delete leaf", " 30 40 50 60 70 80",
                 BinaryTreeAlgorithms.inorder(BinaryTreeAlgorithms.delete(build(50, 30, 70, 20, 40, 60, 80), 20)));

@@ -137,9 +137,15 @@ public class BinaryTreeAlgorithms {
 
     // Inserts a value into a binary search tree and returns the root.
     // Values that are already in the tree are not inserted again.
+    // An empty tree object is filled in place. Only for null a new tree has
+    // to be created, so always keep using the returned root.
     public static BinaryTree insert(BinaryTree tree, int value) {
-        if (tree == null || !tree.hasItem()) {
+        if (tree == null) {
             return new BinaryTree(value);
+        }
+        if (!tree.hasItem()) {
+            tree.setItem(value);
+            return tree;
         }
         if (value < tree.getItem()) {
             if (tree.hasLeft()) {
