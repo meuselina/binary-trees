@@ -85,6 +85,12 @@ public class BinaryTreeAlgorithmsTest {
         check("delete last value", true, BinaryTreeAlgorithms.delete(new BinaryTree(7), 7) == null);
         check("min of search tree", 20, BinaryTreeAlgorithms.min(build(50, 30, 70, 20, 40, 60, 80)));
 
+        // Level order: level by level, also when the tree has gaps
+        check("levelorder", " 50 30 70 20 40 60 80", BinaryTreeAlgorithms.levelorder(perfect));
+        check("levelorder with gaps", " 50 30 70 40 60 35",
+                BinaryTreeAlgorithms.levelorder(build(50, 30, 40, 35, 70, 60)));
+        check("levelorder of empty tree", "", BinaryTreeAlgorithms.levelorder(new BinaryTree()));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);

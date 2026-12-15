@@ -1,3 +1,6 @@
+import java.util.ArrayDeque;
+import java.util.Queue;
+
 public class BinaryTreeAlgorithms {
 
     // The three recursive traversals share one StringBuilder for the whole
@@ -67,6 +70,29 @@ public class BinaryTreeAlgorithms {
         if (tree.hasRight()) {
             inorder(tree.getRight(), output);
         }
+    }
+
+    // Level order traversal (breadth-first search): visits the tree level
+    // by level, from left to right. The queue holds the nodes that were
+    // discovered but not visited yet: first in, first out.
+    public static String levelorder(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return "";
+        }
+        StringBuilder output = new StringBuilder();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            output.append(" ").append(node.getItem());
+            if (node.hasLeft()) {
+                queue.add(node.getLeft());
+            }
+            if (node.hasRight()) {
+                queue.add(node.getRight());
+            }
+        }
+        return output.toString();
     }
 
     // A full binary tree is a binary tree in which every node
