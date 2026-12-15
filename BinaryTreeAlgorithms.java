@@ -145,6 +145,28 @@ public class BinaryTreeAlgorithms {
         return 1 + Math.max(left, right);
     }
 
+    // Checks the search tree rule for the whole tree: everything in the left
+    // subtree is smaller than the node, everything in the right is larger.
+    // Comparing a node only with its direct children is not enough, so every
+    // call passes down the range in which the values have to be.
+    // The limits are long so that Integer.MIN_VALUE and Integer.MAX_VALUE
+    // are still allowed as values.
+    public static boolean isSearchTree(BinaryTree tree) {
+        return isSearchTree(tree, Long.MIN_VALUE, Long.MAX_VALUE);
+    }
+
+    private static boolean isSearchTree(BinaryTree tree, long lower, long upper) {
+        if (tree == null || !tree.hasItem()) {
+            return true;
+        }
+        int value = tree.getItem();
+        if (value <= lower || value >= upper) {
+            return false;
+        }
+        return isSearchTree(tree.getLeft(), lower, value)
+            && isSearchTree(tree.getRight(), value, upper);
+    }
+
     // Searches for a value in a binary search tree. Returns true if the
     // value was found, otherwise false.
     public static boolean search(BinaryTree tree, int target) {

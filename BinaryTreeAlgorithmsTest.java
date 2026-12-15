@@ -108,6 +108,20 @@ public class BinaryTreeAlgorithmsTest {
         check("max of empty tree throws", true,
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.max(new BinaryTree())));
 
+        // Search tree rule
+        check("inserted values form a search tree", true, BinaryTreeAlgorithms.isSearchTree(perfect));
+        check("empty tree is a search tree", true, BinaryTreeAlgorithms.isSearchTree(null));
+        check("still a search tree after deleting the root", true, BinaryTreeAlgorithms.isSearchTree(withoutRoot));
+        check("left child too large", false,
+                BinaryTreeAlgorithms.isSearchTree(new BinaryTree(10, new BinaryTree(15), null)));
+        // 20 is fine next to its parent 5, but it is in the left subtree of 10
+        BinaryTree hiddenMistake = new BinaryTree(10, new BinaryTree(5, null, new BinaryTree(20)), new BinaryTree(30));
+        check("mistake deeper in the tree", false, BinaryTreeAlgorithms.isSearchTree(hiddenMistake));
+        check("duplicate value is not allowed", false,
+                BinaryTreeAlgorithms.isSearchTree(new BinaryTree(5, new BinaryTree(5), null)));
+        check("smallest and largest int are allowed", true,
+                BinaryTreeAlgorithms.isSearchTree(build(0, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);
