@@ -27,6 +27,17 @@ public class BinaryTreeAlgorithmsTest {
         return tree;
     }
 
+    // The tree that inserting 1, 2, 3, ... in sorted order would produce:
+    // every node only has a right child. Built from the bottom up, because
+    // inserting that many sorted values one by one would be slow.
+    private static BinaryTree chain(int size) {
+        BinaryTree tree = null;
+        for (int value = size; value >= 1; value--) {
+            tree = new BinaryTree(value, null, tree);
+        }
+        return tree;
+    }
+
     // Runs the action and reports whether it threw an IllegalArgumentException.
     private static boolean throwsIllegalArgument(Runnable action) {
         try {
@@ -121,6 +132,12 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.isSearchTree(new BinaryTree(5, new BinaryTree(5), null)));
         check("smallest and largest int are allowed", true,
                 BinaryTreeAlgorithms.isSearchTree(build(0, Integer.MIN_VALUE, Integer.MAX_VALUE)));
+
+        // Very deep tree: must not end in a StackOverflowError
+        BinaryTree deep = chain(100_000);
+        check("search in a very deep tree", true, BinaryTreeAlgorithms.search(deep, 100_000));
+        BinaryTreeAlgorithms.insert(deep, 100_001);
+        check("insert into a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
 
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {

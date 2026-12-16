@@ -169,18 +169,16 @@ public class BinaryTreeAlgorithms {
 
     // Searches for a value in a binary search tree. Returns true if the
     // value was found, otherwise false.
+    // Uses a loop instead of recursion: only one path is followed, and a
+    // very deep tree would otherwise cause a StackOverflowError.
     public static boolean search(BinaryTree tree, int target) {
-        if (tree == null || !tree.hasItem()) {
-            return false;
+        while (tree != null && tree.hasItem()) {
+            if (target == tree.getItem()) {
+                return true;
+            }
+            tree = target < tree.getItem() ? tree.getLeft() : tree.getRight();
         }
-        if (tree.getItem() == target) {
-            return true;
-        }
-        if (target < tree.getItem()) {
-            return tree.hasLeft() && search(tree.getLeft(), target);
-        } else {
-            return tree.hasRight() && search(tree.getRight(), target);
-        }
+        return false;
     }
 
     // Inserts a value into a binary search tree and returns the root.
@@ -195,17 +193,20 @@ public class BinaryTreeAlgorithms {
             tree.setItem(value);
             return tree;
         }
-        if (value < tree.getItem()) {
-            if (tree.hasLeft()) {
-                insert(tree.getLeft(), value);
+        // Walk down until the value is found or its place is free. The loop
+        // keeps working when sorted input turns the tree into a long chain.
+        BinaryTree node = tree;
+        while (value != node.getItem()) {
+            if (value < node.getItem()) {
+                if (!node.hasLeft()) {
+                    node.setLeft(new BinaryTree(value));
+                }
+                node = node.getLeft();
             } else {
-                tree.setLeft(new BinaryTree(value));
-            }
-        } else if (value > tree.getItem()) {
-            if (tree.hasRight()) {
-                insert(tree.getRight(), value);
-            } else {
-                tree.setRight(new BinaryTree(value));
+                if (!node.hasRight()) {
+                    node.setRight(new BinaryTree(value));
+                }
+                node = node.getRight();
             }
         }
         return tree;
