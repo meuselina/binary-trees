@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /**
  * Small demo: builds a binary search tree and runs every algorithm.
  *
@@ -15,19 +17,17 @@ public class Main {
             tree = BinaryTreeAlgorithms.insert(tree, value);
         }
 
-        System.out.println("Inserted: 50 30 70 20 40 60 80");
+        System.out.println("Inserted: " + Arrays.toString(values));
         System.out.println();
-        System.out.println("        50");
-        System.out.println("      /    \\");
-        System.out.println("    30      70");
-        System.out.println("   /  \\    /  \\");
-        System.out.println("  20  40  60  80");
+        System.out.println("The tree, turned to the left (root on the left, larger values on top):");
+        System.out.print(BinaryTreeAlgorithms.draw(tree));
         System.out.println();
         System.out.println("Preorder:  " + BinaryTreeAlgorithms.preorder(tree));
         System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(tree) + "   (sorted!)");
         System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(tree));
         System.out.println("Levelorder:" + BinaryTreeAlgorithms.levelorder(tree));
         System.out.println();
+        System.out.println("Size:           " + BinaryTreeAlgorithms.size(tree));
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
@@ -48,5 +48,23 @@ public class Main {
         System.out.println("After deleting 50 (the root):");
         System.out.println("Root:           " + tree.getItem());
         System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(tree));
+        System.out.print(BinaryTreeAlgorithms.draw(tree));
+
+        // Sorted input is the worst case: every value goes to the right
+        BinaryTree chain = null;
+        for (int value = 1; value <= 7; value++) {
+            chain = BinaryTreeAlgorithms.insert(chain, value);
+        }
+        System.out.println();
+        System.out.println("Inserted in sorted order: 1 2 3 4 5 6 7");
+        System.out.println("Height:         " + BinaryTreeAlgorithms.height(chain));
+        System.out.println("Balanced:       " + BinaryTreeAlgorithms.isBalanced(chain));
+
+        BinaryTree balanced = BinaryTreeAlgorithms.balance(chain);
+        System.out.println();
+        System.out.println("After balancing:");
+        System.out.println("Height:         " + BinaryTreeAlgorithms.height(balanced));
+        System.out.println("Balanced:       " + BinaryTreeAlgorithms.isBalanced(balanced));
+        System.out.print(BinaryTreeAlgorithms.draw(balanced));
     }
 }
