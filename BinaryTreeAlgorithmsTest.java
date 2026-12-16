@@ -145,6 +145,15 @@ public class BinaryTreeAlgorithmsTest {
         check("size ignores duplicates", 2, BinaryTreeAlgorithms.size(duplicates));
         check("size after deleting the root", 6, BinaryTreeAlgorithms.size(withoutRoot));
 
+        // Balanced: the subtree heights differ by at most 1 at every node
+        check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
+        check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));
+        check("height difference of 1 is balanced", true, BinaryTreeAlgorithms.isBalanced(lopsided));
+        check("chain is not balanced", false, BinaryTreeAlgorithms.isBalanced(chain(3)));
+        // Both subtrees of the root have height 2, the problem is further down
+        check("unbalanced deeper in the tree", false,
+                BinaryTreeAlgorithms.isBalanced(build(50, 30, 20, 10, 70, 80, 90)));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);

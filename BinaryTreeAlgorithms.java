@@ -153,6 +153,32 @@ public class BinaryTreeAlgorithms {
         return 1 + size(tree.getLeft()) + size(tree.getRight());
     }
 
+    // A tree is balanced if, at every node, the heights of the left and the
+    // right subtree differ by at most 1.
+    public static boolean isBalanced(BinaryTree tree) {
+        return balancedHeight(tree) != UNBALANCED;
+    }
+
+    private static final int UNBALANCED = -2;
+
+    // Returns the height of the tree, or UNBALANCED as soon as one node breaks
+    // the rule. Checking and measuring together visits every node only once;
+    // calling height() again at every node would repeat the same work.
+    private static int balancedHeight(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return -1;
+        }
+        int left = balancedHeight(tree.getLeft());
+        if (left == UNBALANCED) {
+            return UNBALANCED;
+        }
+        int right = balancedHeight(tree.getRight());
+        if (right == UNBALANCED || Math.abs(left - right) > 1) {
+            return UNBALANCED;
+        }
+        return 1 + Math.max(left, right);
+    }
+
     // Checks the search tree rule for the whole tree: everything in the left
     // subtree is smaller than the node, everything in the right is larger.
     // Comparing a node only with its direct children is not enough, so every
