@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * Automated tests for every method in BinaryTreeAlgorithms.
  * No external library needed: just compile and run.
@@ -153,6 +155,13 @@ public class BinaryTreeAlgorithmsTest {
         // Both subtrees of the root have height 2, the problem is further down
         check("unbalanced deeper in the tree", false,
                 BinaryTreeAlgorithms.isBalanced(build(50, 30, 20, 10, 70, 80, 90)));
+
+        // Sorted list
+        check("sorted list", List.of(20, 30, 40, 50, 60, 70, 80), BinaryTreeAlgorithms.toSortedList(perfect));
+        check("sorted list of a tree with gaps", List.of(30, 35, 40, 50, 60, 70),
+                BinaryTreeAlgorithms.toSortedList(build(50, 30, 40, 35, 70, 60)));
+        check("sorted list of empty tree", List.of(), BinaryTreeAlgorithms.toSortedList(new BinaryTree()));
+        check("sorted list of a very deep tree", 100_001, BinaryTreeAlgorithms.toSortedList(deep).size());
 
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {

@@ -1,4 +1,7 @@
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
 import java.util.Queue;
 
 public class BinaryTreeAlgorithms {
@@ -301,5 +304,25 @@ public class BinaryTreeAlgorithms {
             tree = tree.getRight();
         }
         return tree.getItem();
+    }
+
+    // All values of a binary search tree in ascending order. This is an
+    // inorder traversal with our own stack instead of recursion, so it also
+    // works for very deep trees.
+    public static List<Integer> toSortedList(BinaryTree tree) {
+        List<Integer> values = new ArrayList<>();
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            // Go left as far as possible and remember the way back
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getLeft();
+            }
+            node = stack.pop();
+            values.add(node.getItem());
+            node = node.getRight();
+        }
+        return values;
     }
 }
