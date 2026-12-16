@@ -98,6 +98,25 @@ public class BinaryTreeAlgorithms {
         return output.toString();
     }
 
+    // Draws the tree turned 90 degrees to the left: the root is on the left,
+    // larger values are above it and smaller values below it. Every level is
+    // indented by four more spaces.
+    public static String draw(BinaryTree tree) {
+        StringBuilder output = new StringBuilder();
+        draw(tree, 0, output);
+        return output.toString();
+    }
+
+    private static void draw(BinaryTree tree, int depth, StringBuilder output) {
+        if (tree == null || !tree.hasItem()) {
+            return;
+        }
+        // Right subtree first, because the top line is printed first
+        draw(tree.getRight(), depth + 1, output);
+        output.append("    ".repeat(depth)).append(tree.getItem()).append("\n");
+        draw(tree.getLeft(), depth + 1, output);
+    }
+
     // A full binary tree is a binary tree in which every node
     // has either 0 or 2 children.
     public static boolean isFull(BinaryTree tree) {

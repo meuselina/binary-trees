@@ -175,6 +175,10 @@ public class BinaryTreeAlgorithmsTest {
         check("balance a very deep tree: search tree", true, BinaryTreeAlgorithms.isSearchTree(deepBalanced));
         check("balance a very deep tree: size", 100_001, BinaryTreeAlgorithms.size(deepBalanced));
 
+        // Drawing: right subtree on top, four spaces per level
+        check("draw", "    70\n50\n        40\n    30\n", BinaryTreeAlgorithms.draw(build(50, 30, 70, 40)));
+        check("draw empty tree", "", BinaryTreeAlgorithms.draw(new BinaryTree()));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);
