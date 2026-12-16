@@ -163,6 +163,18 @@ public class BinaryTreeAlgorithmsTest {
         check("sorted list of empty tree", List.of(), BinaryTreeAlgorithms.toSortedList(new BinaryTree()));
         check("sorted list of a very deep tree", 100_001, BinaryTreeAlgorithms.toSortedList(deep).size());
 
+        // Balance: same values, smallest possible height
+        BinaryTree sortedInput = build(1, 2, 3, 4, 5, 6, 7);
+        BinaryTree balanced = BinaryTreeAlgorithms.balance(sortedInput);
+        check("balance: seven values give a perfect tree", " 4 2 6 1 3 5 7", BinaryTreeAlgorithms.levelorder(balanced));
+        check("balance does not change the original", 6, BinaryTreeAlgorithms.height(sortedInput));
+        check("balance of empty tree", true, BinaryTreeAlgorithms.balance(null) == null);
+        BinaryTree deepBalanced = BinaryTreeAlgorithms.balance(deep);
+        check("balance a very deep tree: height", 16, BinaryTreeAlgorithms.height(deepBalanced));
+        check("balance a very deep tree: balanced", true, BinaryTreeAlgorithms.isBalanced(deepBalanced));
+        check("balance a very deep tree: search tree", true, BinaryTreeAlgorithms.isSearchTree(deepBalanced));
+        check("balance a very deep tree: size", 100_001, BinaryTreeAlgorithms.size(deepBalanced));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);

@@ -325,4 +325,25 @@ public class BinaryTreeAlgorithms {
         }
         return values;
     }
+
+    // Returns a new balanced search tree with the same values. The original
+    // tree is not changed. Sorted input makes a search tree as slow as a
+    // list; after balancing, search needs about log2(n) steps again.
+    // An empty tree returns null.
+    public static BinaryTree balance(BinaryTree tree) {
+        List<Integer> values = toSortedList(tree);
+        return buildBalanced(values, 0, values.size() - 1);
+    }
+
+    // The middle value becomes the root, so both sides get (almost) the same
+    // number of nodes. Both halves are built in the same way.
+    private static BinaryTree buildBalanced(List<Integer> values, int from, int to) {
+        if (from > to) {
+            return null;
+        }
+        int middle = (from + to) / 2;
+        return new BinaryTree(values.get(middle),
+                buildBalanced(values, from, middle - 1),
+                buildBalanced(values, middle + 1, to));
+    }
 }
