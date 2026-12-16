@@ -145,6 +145,14 @@ public class BinaryTreeAlgorithms {
         return 1 + Math.max(left, right);
     }
 
+    // Number of nodes in the tree. Empty tree: 0.
+    public static int size(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        return 1 + size(tree.getLeft()) + size(tree.getRight());
+    }
+
     // Checks the search tree rule for the whole tree: everything in the left
     // subtree is smaller than the node, everything in the right is larger.
     // Comparing a node only with its direct children is not enough, so every

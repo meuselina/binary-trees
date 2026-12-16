@@ -139,6 +139,12 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTreeAlgorithms.insert(deep, 100_001);
         check("insert into a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
 
+        // Size
+        check("size", 7, BinaryTreeAlgorithms.size(perfect));
+        check("size of empty tree", 0, BinaryTreeAlgorithms.size(new BinaryTree()));
+        check("size ignores duplicates", 2, BinaryTreeAlgorithms.size(duplicates));
+        check("size after deleting the root", 6, BinaryTreeAlgorithms.size(withoutRoot));
+
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
             System.exit(1);
