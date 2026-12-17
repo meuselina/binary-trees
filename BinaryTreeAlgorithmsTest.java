@@ -118,6 +118,17 @@ public class BinaryTreeAlgorithmsTest {
         check("full but not perfect: full", true, BinaryTreeAlgorithms.isFull(fullNotPerfect));
         check("full but not perfect: perfect", false, BinaryTreeAlgorithms.isPerfect(fullNotPerfect));
 
+        // Complete: filled level by level from the left, without gaps
+        check("perfect tree is complete", true, BinaryTreeAlgorithms.isComplete(perfect));
+        check("empty tree is complete", true, BinaryTreeAlgorithms.isComplete(new BinaryTree()));
+        check("only a left child is complete", true, BinaryTreeAlgorithms.isComplete(lopsided));
+        check("only a right child is not complete", false, BinaryTreeAlgorithms.isComplete(build(5, 10)));
+        check("last level filled from the left is complete", true,
+                BinaryTreeAlgorithms.isComplete(build(50, 30, 70, 20, 40, 60)));
+        check("gap between two nodes of the last level", false,
+                BinaryTreeAlgorithms.isComplete(build(50, 30, 70, 20, 60)));
+        check("full but not complete", false, BinaryTreeAlgorithms.isComplete(fullNotPerfect));
+
         // Duplicate values are not inserted again
         BinaryTree duplicates = build(5, 3, 5, 3);
         check("no duplicates", " 3 5", BinaryTreeAlgorithms.inorder(duplicates));

@@ -160,6 +160,31 @@ public class BinaryTreeAlgorithms {
         return false;
     }
 
+    // A complete binary tree is filled level by level from left to right:
+    // every level is full, only the last one may have free places on its
+    // right end. Visited in level order, no node may follow after a gap.
+    public static boolean isComplete(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return true;
+        }
+        boolean gapFound = false;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            if (node.hasLeft() && gapFound) {
+                return false;
+            }
+            gapFound = gapFound || !node.hasLeft();
+            if (node.hasRight() && gapFound) {
+                return false;
+            }
+            gapFound = gapFound || !node.hasRight();
+            addChildren(node, queue);
+        }
+        return true;
+    }
+
     // Height of the tree: number of edges on the longest path from the
     // root to a leaf. Empty tree: -1, single node: 0.
     // Counts the levels with a queue instead of recursion, so it also works
