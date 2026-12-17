@@ -230,6 +230,21 @@ public class BinaryTreeAlgorithmsTest {
         check("limits in the wrong order", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 60, 30));
         check("range of empty tree", List.of(), BinaryTreeAlgorithms.valuesBetween(null, 1, 10));
 
+        // Lowest common ancestor
+        check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));
+        check("common ancestor on both sides of the root", 50,
+                BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 40, 60));
+        check("common ancestor: order does not matter", 50,
+                BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 60, 40));
+        check("common ancestor can be one of the values", 70,
+                BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 70, 80));
+        check("common ancestor of a value with itself", 20,
+                BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 20));
+        check("common ancestor of a missing value throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 65)));
+        check("common ancestor in an empty tree throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.lowestCommonAncestor(null, 1, 2)));
+
         // Balance: same values, smallest possible height
         BinaryTree sortedInput = build(1, 2, 3, 4, 5, 6, 7);
         BinaryTree balanced = BinaryTreeAlgorithms.balance(sortedInput);

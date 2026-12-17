@@ -381,6 +381,27 @@ public class BinaryTreeAlgorithms {
         return tree.getItem();
     }
 
+    // Lowest common ancestor of two values in a binary search tree: the
+    // deepest node that has both values in its subtree. A node counts as its
+    // own ancestor. Both values must be in the tree.
+    // As long as both values are on the same side, the answer is on that side
+    // too. The first node where the paths split is the result.
+    public static int lowestCommonAncestor(BinaryTree tree, int a, int b) {
+        if (!search(tree, a) || !search(tree, b)) {
+            throw new IllegalArgumentException("Both values must be in the tree.");
+        }
+        while (true) {
+            int value = tree.getItem();
+            if (a < value && b < value) {
+                tree = tree.getLeft();
+            } else if (a > value && b > value) {
+                tree = tree.getRight();
+            } else {
+                return value;
+            }
+        }
+    }
+
     // All values of a binary search tree in ascending order. This is an
     // inorder traversal with our own stack instead of recursion, so it also
     // works for very deep trees.
