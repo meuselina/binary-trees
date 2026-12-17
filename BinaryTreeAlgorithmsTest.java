@@ -1,4 +1,7 @@
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+import java.util.TreeSet;
 
 /**
  * Automated tests for every method in BinaryTreeAlgorithms.
@@ -48,6 +51,35 @@ public class BinaryTreeAlgorithmsTest {
         } catch (IllegalArgumentException e) {
             return true;
         }
+    }
+
+    // Runs random inserts, deletes and searches on our tree and on Java's own
+    // TreeSet, and compares both after every step. Returns a description of
+    // the first difference, or "no difference".
+    // The fixed seed makes every run use the same numbers, so a failure can
+    // be reproduced.
+    private static String compareWithTreeSet(long seed, int steps) {
+        Random random = new Random(seed);
+        TreeSet<Integer> expected = new TreeSet<>();
+        BinaryTree tree = null;
+        for (int step = 1; step <= steps; step++) {
+            int value = random.nextInt(100);
+            if (random.nextBoolean()) {
+                tree = BinaryTreeAlgorithms.insert(tree, value);
+                expected.add(value);
+            } else {
+                tree = BinaryTreeAlgorithms.delete(tree, value);
+                expected.remove(value);
+            }
+            int target = random.nextInt(100);
+            if (!BinaryTreeAlgorithms.toSortedList(tree).equals(new ArrayList<>(expected))
+                    || !BinaryTreeAlgorithms.isSearchTree(tree)
+                    || BinaryTreeAlgorithms.size(tree) != expected.size()
+                    || BinaryTreeAlgorithms.search(tree, target) != expected.contains(target)) {
+                return "difference in step " + step + " (value " + value + ")";
+            }
+        }
+        return "no difference";
     }
 
     public static void main(String[] args) {
@@ -190,6 +222,9 @@ public class BinaryTreeAlgorithmsTest {
         // Drawing: right subtree on top, four spaces per level
         check("draw", "    70\n50\n        40\n    30\n", BinaryTreeAlgorithms.draw(build(50, 30, 70, 40)));
         check("draw empty tree", "", BinaryTreeAlgorithms.draw(new BinaryTree()));
+
+        // Random operations must give the same result as java.util.TreeSet
+        check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
         System.out.println(passed + " tests passed, " + failed + " failed.");
         if (failed > 0) {
