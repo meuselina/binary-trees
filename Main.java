@@ -31,10 +31,13 @@ public class Main {
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
+        System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
         System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(tree));
         System.out.println("Min / max:      " + BinaryTreeAlgorithms.min(tree) + " / " + BinaryTreeAlgorithms.max(tree));
         System.out.println("Search 60:      " + BinaryTreeAlgorithms.search(tree, 60));
         System.out.println("Search 65:      " + BinaryTreeAlgorithms.search(tree, 65));
+        System.out.println("From 35 to 65:  " + BinaryTreeAlgorithms.valuesBetween(tree, 35, 65));
+        System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
 
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
@@ -42,6 +45,7 @@ public class Main {
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
+        System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
 
         tree = BinaryTreeAlgorithms.delete(tree, 50);
         System.out.println();
