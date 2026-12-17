@@ -218,6 +218,18 @@ public class BinaryTreeAlgorithmsTest {
         check("sorted list of empty tree", List.of(), BinaryTreeAlgorithms.toSortedList(new BinaryTree()));
         check("sorted list of a very deep tree", 100_001, BinaryTreeAlgorithms.toSortedList(deep).size());
 
+        // Range: both limits are included and do not have to be in the tree
+        check("values between two values of the tree", List.of(30, 40, 50, 60),
+                BinaryTreeAlgorithms.valuesBetween(perfect, 30, 60));
+        check("values between limits that are not in the tree", List.of(40, 50),
+                BinaryTreeAlgorithms.valuesBetween(perfect, 35, 55));
+        check("range of a single value", List.of(40), BinaryTreeAlgorithms.valuesBetween(perfect, 40, 40));
+        check("range over all ints", BinaryTreeAlgorithms.toSortedList(perfect),
+                BinaryTreeAlgorithms.valuesBetween(perfect, Integer.MIN_VALUE, Integer.MAX_VALUE));
+        check("range without values", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 41, 49));
+        check("limits in the wrong order", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 60, 30));
+        check("range of empty tree", List.of(), BinaryTreeAlgorithms.valuesBetween(null, 1, 10));
+
         // Balance: same values, smallest possible height
         BinaryTree sortedInput = build(1, 2, 3, 4, 5, 6, 7);
         BinaryTree balanced = BinaryTreeAlgorithms.balance(sortedInput);

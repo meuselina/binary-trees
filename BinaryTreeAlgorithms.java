@@ -401,6 +401,32 @@ public class BinaryTreeAlgorithms {
         return values;
     }
 
+    // All values from "from" to "to" (both included) in ascending order.
+    // Uses the search tree rule to skip whole subtrees: if a node is already
+    // too small, everything to its left is too small as well. The same is
+    // true for the right side of a node that is too large.
+    public static List<Integer> valuesBetween(BinaryTree tree, int from, int to) {
+        List<Integer> values = new ArrayList<>();
+        valuesBetween(tree, from, to, values);
+        return values;
+    }
+
+    private static void valuesBetween(BinaryTree tree, int from, int to, List<Integer> values) {
+        if (tree == null || !tree.hasItem()) {
+            return;
+        }
+        int value = tree.getItem();
+        if (value > from) {
+            valuesBetween(tree.getLeft(), from, to, values);
+        }
+        if (value >= from && value <= to) {
+            values.add(value);
+        }
+        if (value < to) {
+            valuesBetween(tree.getRight(), from, to, values);
+        }
+    }
+
     // Returns a new balanced search tree with the same values. The original
     // tree is not changed. Sorted input makes a search tree as slow as a
     // list; after balancing, search needs about log2(n) steps again.
