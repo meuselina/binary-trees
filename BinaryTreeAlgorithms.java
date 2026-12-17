@@ -271,35 +271,42 @@ public class BinaryTreeAlgorithms {
     // Deletes a value from a binary search tree and returns the new root.
     // Three cases: a leaf is simply removed, a node with one child is
     // replaced by that child, and a node with two children takes the
-    // smallest value of its right subtree (its inorder successor), which is
-    // then deleted from there. If the value is not in the tree, nothing
-    // changes. Deleting the last value returns null (empty tree).
+    // smallest value of its right subtree (its inorder successor), whose
+    // old node is then removed instead. If the value is not in the tree,
+    // nothing changes. Deleting the last value returns null (empty tree).
+    // Uses loops, so it also works for very deep trees.
     public static BinaryTree delete(BinaryTree tree, int value) {
-        if (tree == null || !tree.hasItem()) {
+        // Find the node and remember its parent, because the parent is the
+        // one that has to be linked to something else afterwards
+        BinaryTree parent = null;
+        BinaryTree node = tree;
+        while (node != null && node.hasItem() && node.getItem() != value) {
+            parent = node;
+            node = value < node.getItem() ? node.getLeft() : node.getRight();
+        }
+        if (node == null || !node.hasItem()) {
             return tree;
         }
-        if (value < tree.getItem()) {
-            if (tree.hasLeft()) {
-                tree.setLeft(delete(tree.getLeft(), value));
+        if (node.hasLeft() && node.hasRight()) {
+            BinaryTree successor = node.getRight();
+            parent = node;
+            while (successor.hasLeft()) {
+                parent = successor;
+                successor = successor.getLeft();
             }
-            return tree;
+            node.setItem(successor.getItem());
+            node = successor;
         }
-        if (value > tree.getItem()) {
-            if (tree.hasRight()) {
-                tree.setRight(delete(tree.getRight(), value));
-            }
-            return tree;
+        // Now the node to remove has at most one child
+        BinaryTree child = node.hasLeft() ? node.getLeft() : node.getRight();
+        if (parent == null) {
+            return child;
         }
-        // Found the node to delete
-        if (!tree.hasLeft()) {
-            return tree.hasRight() ? tree.getRight() : null;
+        if (parent.getLeft() == node) {
+            parent.setLeft(child);
+        } else {
+            parent.setRight(child);
         }
-        if (!tree.hasRight()) {
-            return tree.getLeft();
-        }
-        int successor = min(tree.getRight());
-        tree.setItem(successor);
-        tree.setRight(delete(tree.getRight(), successor));
         return tree;
     }
 

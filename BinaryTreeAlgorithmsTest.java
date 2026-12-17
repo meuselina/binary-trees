@@ -103,6 +103,9 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTree withoutRoot = BinaryTreeAlgorithms.delete(build(50, 30, 70, 20, 40, 60, 80), 50);
         check("delete root: successor moves up", 60, withoutRoot.getItem());
         check("delete root: still sorted", " 20 30 40 60 70 80", BinaryTreeAlgorithms.inorder(withoutRoot));
+        // The successor 60 is not the direct right child and has a child itself
+        check("delete root: child of the successor is kept", " 60 30 80 65 90 62",
+                BinaryTreeAlgorithms.levelorder(BinaryTreeAlgorithms.delete(build(50, 30, 80, 60, 90, 65, 62), 50)));
         check("delete missing value", " 20 30 40 50 60 70 80",
                 BinaryTreeAlgorithms.inorder(BinaryTreeAlgorithms.delete(build(50, 30, 70, 20, 40, 60, 80), 65)));
         check("delete last value", true, BinaryTreeAlgorithms.delete(new BinaryTree(7), 7) == null);
@@ -140,6 +143,10 @@ public class BinaryTreeAlgorithmsTest {
         check("search in a very deep tree", true, BinaryTreeAlgorithms.search(deep, 100_000));
         BinaryTreeAlgorithms.insert(deep, 100_001);
         check("insert into a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
+
+        BinaryTreeAlgorithms.insert(deep, 100_002);
+        BinaryTreeAlgorithms.delete(deep, 100_002);
+        check("delete from a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
 
         // Size
         check("size", 7, BinaryTreeAlgorithms.size(perfect));
