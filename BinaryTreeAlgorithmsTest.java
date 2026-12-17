@@ -73,6 +73,9 @@ public class BinaryTreeAlgorithmsTest {
         check("height of single node", 0, BinaryTreeAlgorithms.height(single));
         check("single node is perfect", true, BinaryTreeAlgorithms.isPerfect(single));
 
+        // The longest path decides, no matter on which side it is
+        check("height with the longest path on the left", 3, BinaryTreeAlgorithms.height(build(50, 30, 70, 40, 35)));
+
         // Node with only one child: neither full nor perfect
         BinaryTree lopsided = build(10, 5);
         check("lopsided tree is full", false, BinaryTreeAlgorithms.isFull(lopsided));
@@ -147,6 +150,8 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTreeAlgorithms.insert(deep, 100_002);
         BinaryTreeAlgorithms.delete(deep, 100_002);
         check("delete from a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
+        check("height of a very deep tree", 100_000, BinaryTreeAlgorithms.height(deep));
+        check("size of a very deep tree", 100_001, BinaryTreeAlgorithms.size(deep));
 
         // Size
         check("size", 7, BinaryTreeAlgorithms.size(perfect));

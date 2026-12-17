@@ -88,14 +88,18 @@ public class BinaryTreeAlgorithms {
         while (!queue.isEmpty()) {
             BinaryTree node = queue.remove();
             output.append(" ").append(node.getItem());
-            if (node.hasLeft()) {
-                queue.add(node.getLeft());
-            }
-            if (node.hasRight()) {
-                queue.add(node.getRight());
-            }
+            addChildren(node, queue);
         }
         return output.toString();
+    }
+
+    private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
+        if (node.hasLeft()) {
+            queue.add(node.getLeft());
+        }
+        if (node.hasRight()) {
+            queue.add(node.getRight());
+        }
     }
 
     // Draws the tree turned 90 degrees to the left: the root is on the left,
@@ -158,21 +162,41 @@ public class BinaryTreeAlgorithms {
 
     // Height of the tree: number of edges on the longest path from the
     // root to a leaf. Empty tree: -1, single node: 0.
+    // Counts the levels with a queue instead of recursion, so it also works
+    // for very deep trees.
     public static int height(BinaryTree tree) {
         if (tree == null || !tree.hasItem()) {
             return -1;
         }
-        int left = tree.hasLeft() ? height(tree.getLeft()) : -1;
-        int right = tree.hasRight() ? height(tree.getRight()) : -1;
-        return 1 + Math.max(left, right);
+        int height = -1;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            height++;
+            // At this point the queue holds exactly the nodes of one level.
+            // Replace all of them with their children, the next level.
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                addChildren(queue.remove(), queue);
+            }
+        }
+        return height;
     }
 
     // Number of nodes in the tree. Empty tree: 0.
+    // Also uses a queue, so it works for very deep trees.
     public static int size(BinaryTree tree) {
         if (tree == null || !tree.hasItem()) {
             return 0;
         }
-        return 1 + size(tree.getLeft()) + size(tree.getRight());
+        int size = 0;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            size++;
+            addChildren(queue.remove(), queue);
+        }
+        return size;
     }
 
     // A tree is balanced if, at every node, the heights of the left and the
