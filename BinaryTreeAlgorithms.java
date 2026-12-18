@@ -122,42 +122,40 @@ public class BinaryTreeAlgorithms {
     }
 
     // A full binary tree is a binary tree in which every node
-    // has either 0 or 2 children.
+    // has either 0 or 2 children. Visits every node with a queue,
+    // so it also works for very deep trees.
     public static boolean isFull(BinaryTree tree) {
         if (tree == null || !tree.hasItem()) {
             return true;
         }
-        if (tree.hasLeft() && tree.hasRight()) {
-            return isFull(tree.getLeft()) && isFull(tree.getRight());
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            // Exactly one child is the only case that is not allowed
+            if (node.hasLeft() != node.hasRight()) {
+                return false;
+            }
+            addChildren(node, queue);
         }
-        if (!tree.hasLeft() && !tree.hasRight()) {
-            return true;
-        }
-        return false;
+        return true;
     }
 
     // A perfect binary tree is a full binary tree in which
     // all leaves are also at the same depth.
+    // Every level of such a tree is full: 1 + 2 + 4 + ... nodes, which is
+    // 2^(height + 1) - 1 in total. Any gap means fewer nodes, so comparing
+    // the size with that number is enough. height and size use loops, so
+    // this also works for very deep trees.
     public static boolean isPerfect(BinaryTree tree) {
-        return isPerfect(tree, height(tree), 0);
-    }
-
-    private static boolean isPerfect(BinaryTree tree, int totalHeight, int depth) {
-        if (tree == null || !tree.hasItem()) {
-            return true;
+        int height = height(tree);
+        // From height 31 on, a perfect tree would have more nodes than an
+        // int can count, so such a tall tree cannot be perfect. The long
+        // (1L) keeps 2^31 from overflowing at height 30.
+        if (height > 30) {
+            return false;
         }
-        boolean hasLeft = tree.hasLeft();
-        boolean hasRight = tree.hasRight();
-        // Leaf: must be on the lowest level
-        if (!hasLeft && !hasRight) {
-            return depth == totalHeight;
-        }
-        // Inner node: must have exactly two children
-        if (hasLeft && hasRight) {
-            return isPerfect(tree.getLeft(), totalHeight, depth + 1)
-                && isPerfect(tree.getRight(), totalHeight, depth + 1);
-        }
-        return false;
+        return size(tree) == (1L << (height + 1)) - 1;
     }
 
     // A complete binary tree is filled level by level from left to right:

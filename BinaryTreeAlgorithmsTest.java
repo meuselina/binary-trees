@@ -119,6 +119,11 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTree fullNotPerfect = build(50, 30, 70, 60, 80);
         check("full but not perfect: full", true, BinaryTreeAlgorithms.isFull(fullNotPerfect));
         check("full but not perfect: perfect", false, BinaryTreeAlgorithms.isPerfect(fullNotPerfect));
+        check("empty tree is full and perfect", true,
+                BinaryTreeAlgorithms.isFull(null) && BinaryTreeAlgorithms.isPerfect(new BinaryTree()));
+        // Full at the root, but a node further down has only one child
+        check("one child deeper in the tree is not full", false,
+                BinaryTreeAlgorithms.isFull(build(50, 30, 70, 20, 40, 10)));
 
         // Complete: filled level by level from the left, without gaps
         check("perfect tree is complete", true, BinaryTreeAlgorithms.isComplete(perfect));
@@ -197,6 +202,14 @@ public class BinaryTreeAlgorithmsTest {
         check("delete from a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
         check("height of a very deep tree", 100_000, BinaryTreeAlgorithms.height(deep));
         check("size of a very deep tree", 100_001, BinaryTreeAlgorithms.size(deep));
+        // Very deep but full: every node of the long right side also has a
+        // leaf as its left child, so checking it has to go all the way down
+        BinaryTree deepFull = new BinaryTree(100_000);
+        for (int value = 99_998; value >= 0; value -= 2) {
+            deepFull = new BinaryTree(value, new BinaryTree(value - 1), deepFull);
+        }
+        check("very deep full tree is full", true, BinaryTreeAlgorithms.isFull(deepFull));
+        check("very deep full tree is not perfect", false, BinaryTreeAlgorithms.isPerfect(deepFull));
         check("very deep tree is a search tree", true, BinaryTreeAlgorithms.isSearchTree(deep));
         deep.getRight().setItem(0);
         check("mistake near the top of a very deep tree", false, BinaryTreeAlgorithms.isSearchTree(deep));
