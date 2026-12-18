@@ -418,29 +418,31 @@ public class BinaryTreeAlgorithms {
     }
 
     // All values from "from" to "to" (both included) in ascending order.
-    // Uses the search tree rule to skip whole subtrees: if a node is already
-    // too small, everything to its left is too small as well. The same is
-    // true for the right side of a node that is too large.
+    // The same loop as in toSortedList, but it uses the search tree rule to
+    // skip work: if a node is already too small, everything to its left is
+    // too small as well, so the way down to the left stops there. And as soon
+    // as one value is too large, all the following ones are larger still,
+    // so the loop ends. Works for very deep trees, too.
     public static List<Integer> valuesBetween(BinaryTree tree, int from, int to) {
         List<Integer> values = new ArrayList<>();
-        valuesBetween(tree, from, to, values);
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getItem() > from ? node.getLeft() : null;
+            }
+            node = stack.pop();
+            int value = node.getItem();
+            if (value > to) {
+                break;
+            }
+            if (value >= from) {
+                values.add(value);
+            }
+            node = node.getRight();
+        }
         return values;
-    }
-
-    private static void valuesBetween(BinaryTree tree, int from, int to, List<Integer> values) {
-        if (tree == null || !tree.hasItem()) {
-            return;
-        }
-        int value = tree.getItem();
-        if (value > from) {
-            valuesBetween(tree.getLeft(), from, to, values);
-        }
-        if (value >= from && value <= to) {
-            values.add(value);
-        }
-        if (value < to) {
-            valuesBetween(tree.getRight(), from, to, values);
-        }
     }
 
     // Returns a new balanced search tree with the same values. The original

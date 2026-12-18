@@ -53,8 +53,8 @@ public class BinaryTreeAlgorithmsTest {
         }
     }
 
-    // Runs random inserts, deletes and searches on our tree and on Java's own
-    // TreeSet, and compares both after every step. Returns a description of
+    // Runs random inserts, deletes, searches and range queries on our tree
+    // and on Java's own TreeSet, and compares both after every step. Returns a description of
     // the first difference, or "no difference".
     // The fixed seed makes every run use the same numbers, so a failure can
     // be reproduced.
@@ -75,7 +75,9 @@ public class BinaryTreeAlgorithmsTest {
             if (!BinaryTreeAlgorithms.toSortedList(tree).equals(new ArrayList<>(expected))
                     || !BinaryTreeAlgorithms.isSearchTree(tree)
                     || BinaryTreeAlgorithms.size(tree) != expected.size()
-                    || BinaryTreeAlgorithms.search(tree, target) != expected.contains(target)) {
+                    || BinaryTreeAlgorithms.search(tree, target) != expected.contains(target)
+                    || !BinaryTreeAlgorithms.valuesBetween(tree, target, target + 20)
+                            .equals(new ArrayList<>(expected.subSet(target, true, target + 20, true)))) {
                 return "difference in step " + step + " (value " + value + ")";
             }
         }
@@ -233,6 +235,10 @@ public class BinaryTreeAlgorithmsTest {
         check("range without values", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 41, 49));
         check("limits in the wrong order", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 60, 30));
         check("range of empty tree", List.of(), BinaryTreeAlgorithms.valuesBetween(null, 1, 10));
+        check("range at the bottom of a very deep tree", List.of(99_999, 100_000, 100_001),
+                BinaryTreeAlgorithms.valuesBetween(deep, 99_999, 200_000));
+        check("whole range of a very deep tree", 100_001,
+                BinaryTreeAlgorithms.valuesBetween(deep, Integer.MIN_VALUE, Integer.MAX_VALUE).size());
 
         // Lowest common ancestor
         check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));
