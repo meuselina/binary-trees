@@ -252,24 +252,19 @@ public class BinaryTreeAlgorithms {
 
     // Checks the search tree rule for the whole tree: everything in the left
     // subtree is smaller than the node, everything in the right is larger.
-    // Comparing a node only with its direct children is not enough, so every
-    // call passes down the range in which the values have to be.
-    // The limits are long so that Integer.MIN_VALUE and Integer.MAX_VALUE
-    // are still allowed as values.
+    // Comparing a node only with its direct children is not enough. Instead,
+    // the inorder traversal (left, root, right) is used: it lists the values
+    // in strictly ascending order exactly when the rule holds everywhere.
+    // toSortedList does that traversal with a loop, so this also works for
+    // very deep trees.
     public static boolean isSearchTree(BinaryTree tree) {
-        return isSearchTree(tree, Long.MIN_VALUE, Long.MAX_VALUE);
-    }
-
-    private static boolean isSearchTree(BinaryTree tree, long lower, long upper) {
-        if (tree == null || !tree.hasItem()) {
-            return true;
+        List<Integer> values = toSortedList(tree);
+        for (int i = 1; i < values.size(); i++) {
+            if (values.get(i - 1) >= values.get(i)) {
+                return false;
+            }
         }
-        int value = tree.getItem();
-        if (value <= lower || value >= upper) {
-            return false;
-        }
-        return isSearchTree(tree.getLeft(), lower, value)
-            && isSearchTree(tree.getRight(), value, upper);
+        return true;
     }
 
     // Searches for a value in a binary search tree. Returns true if the

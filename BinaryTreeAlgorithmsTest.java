@@ -195,6 +195,10 @@ public class BinaryTreeAlgorithmsTest {
         check("delete from a very deep tree", 100_001, BinaryTreeAlgorithms.max(deep));
         check("height of a very deep tree", 100_000, BinaryTreeAlgorithms.height(deep));
         check("size of a very deep tree", 100_001, BinaryTreeAlgorithms.size(deep));
+        check("very deep tree is a search tree", true, BinaryTreeAlgorithms.isSearchTree(deep));
+        deep.getRight().setItem(0);
+        check("mistake near the top of a very deep tree", false, BinaryTreeAlgorithms.isSearchTree(deep));
+        deep.getRight().setItem(2);
 
         // Size
         check("size", 7, BinaryTreeAlgorithms.size(perfect));
