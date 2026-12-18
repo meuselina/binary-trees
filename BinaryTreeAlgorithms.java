@@ -458,6 +458,32 @@ public class BinaryTreeAlgorithms {
         return values;
     }
 
+    // The k-th smallest value of a binary search tree, counting from 1:
+    // k = 1 is the minimum, k = size is the maximum. Runs the same inorder
+    // loop as toSortedList, but stops after k values instead of collecting
+    // all of them, so a small k is fast even in a large tree.
+    public static int kthSmallest(BinaryTree tree, int k) {
+        if (k < 1) {
+            throw new IllegalArgumentException("k must be at least 1.");
+        }
+        int count = 0;
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getLeft();
+            }
+            node = stack.pop();
+            count++;
+            if (count == k) {
+                return node.getItem();
+            }
+            node = node.getRight();
+        }
+        throw new IllegalArgumentException("The tree has fewer than " + k + " values.");
+    }
+
     // All values from "from" to "to" (both included) in ascending order.
     // The same loop as in toSortedList, but it uses the search tree rule to
     // skip work: if a node is already too small, everything to its left is

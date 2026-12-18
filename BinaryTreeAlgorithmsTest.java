@@ -269,6 +269,17 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.floor(null, 5) == null && BinaryTreeAlgorithms.ceiling(new BinaryTree(), 5) == null);
         check("floor in a very deep tree", 100_001, BinaryTreeAlgorithms.floor(deep, 200_000));
 
+        // k-th smallest value, counting from 1
+        check("1st smallest is the minimum", 20, BinaryTreeAlgorithms.kthSmallest(perfect, 1));
+        check("4th smallest", 50, BinaryTreeAlgorithms.kthSmallest(perfect, 4));
+        check("7th smallest is the maximum", 80, BinaryTreeAlgorithms.kthSmallest(perfect, 7));
+        check("k larger than the size throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.kthSmallest(perfect, 8)));
+        check("k = 0 throws", true, throwsIllegalArgument(() -> BinaryTreeAlgorithms.kthSmallest(perfect, 0)));
+        check("k-th smallest in empty tree throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.kthSmallest(null, 1)));
+        check("last value of a very deep tree", 100_001, BinaryTreeAlgorithms.kthSmallest(deep, 100_001));
+
         // Lowest common ancestor
         check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));
         check("common ancestor on both sides of the root", 50,
