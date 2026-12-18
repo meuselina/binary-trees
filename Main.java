@@ -37,6 +37,9 @@ public class Main {
         System.out.println("Search 60:      " + BinaryTreeAlgorithms.search(tree, 60));
         System.out.println("Search 65:      " + BinaryTreeAlgorithms.search(tree, 65));
         System.out.println("From 35 to 65:  " + BinaryTreeAlgorithms.valuesBetween(tree, 35, 65));
+        System.out.println("Floor of 45:    " + BinaryTreeAlgorithms.floor(tree, 45));
+        System.out.println("Ceiling of 45:  " + BinaryTreeAlgorithms.ceiling(tree, 45));
+        System.out.println("3rd smallest:   " + BinaryTreeAlgorithms.kthSmallest(tree, 3));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
 
         BinaryTreeAlgorithms.insert(tree, 65);
