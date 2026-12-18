@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-93%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-118%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -31,12 +31,14 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `isBalanced` | Checks if the subtree heights differ by at most 1 at every node |
 | `height` | Height of the tree |
 | `size` | Number of nodes |
-| `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) |
+| `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) by testing that the inorder values are strictly ascending |
 | `search` | Searches for a value in a binary search tree |
 | `insert` | Inserts a value into a binary search tree |
 | `delete` | Deletes a value from a binary search tree (leaf, one child, or two children via the inorder successor) |
 | `min`, `max` | Smallest and largest value in a binary search tree |
+| `floor`, `ceiling` | Closest value below or above a target (or `null`), like `TreeSet.floor` and `TreeSet.ceiling` |
 | `toSortedList` | All values of a binary search tree in ascending order |
+| `kthSmallest` | The value at position k in sorted order, stopping as soon as it is found |
 | `valuesBetween` | All values in a range, skipping subtrees that cannot match |
 | `lowestCommonAncestor` | Deepest node that has both given values in its subtree |
 | `balance` | Builds a new balanced search tree with the same values |
@@ -45,11 +47,11 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 Inserting values in sorted order is the worst case for a search tree: every value goes to the right, and the tree becomes a long chain. Searching it is then as slow as searching a list. `balance` fixes this by taking the sorted values and always using the middle one as the next root. A chain of 100,001 nodes then has a height of only 16.
 
-`search`, `insert`, `delete`, `min`, `max`, `height`, `size`, `isComplete`, `levelorder`, `toSortedList`, `lowestCommonAncestor` and `balance` work on such a chain. The other methods are recursive and can need one call per level, so a chain that deep can cause a `StackOverflowError`. Call `balance` first in that case.
+Most methods use loops (with a queue or an own stack) and work on such a chain. Only `preorder`, `inorder`, `postorder`, `draw` and `isBalanced` are still recursive, because that is the clearest way to write them. They need one call per level, so a chain that deep can cause a `StackOverflowError`. Call `balance` first in that case.
 
 ## Testing against TreeSet
 
-Tests with fixed examples only cover the cases they were written for. One extra test therefore runs 10,000 random inserts and deletes on this tree and on Java's own `TreeSet`, and compares the sorted values, the size and a search after every step. The random numbers use a fixed seed, so a failure happens again at the same step and can be debugged.
+Tests with fixed examples only cover the cases they were written for. One extra test therefore runs 10,000 random inserts and deletes on this tree and on Java's own `TreeSet`, and compares the sorted values, the size, a search, a range, `floor` and `ceiling` after every step. The random numbers use a fixed seed, so a failure happens again at the same step and can be debugged.
 
 ## Quick start
 
@@ -61,7 +63,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 93 tests
+java BinaryTreeAlgorithmsTest   # 118 tests
 ```
 
 ## Example output
@@ -93,6 +95,9 @@ Min / max:      20 / 80
 Search 60:      true
 Search 65:      false
 From 35 to 65:  [40, 50, 60]
+Floor of 45:    40
+Ceiling of 45:  50
+3rd smallest:   40
 Common ancestor of 20 and 40: 30
 
 After inserting 65:
@@ -130,7 +135,7 @@ Balanced:       true
 
 ```
 $ java BinaryTreeAlgorithmsTest
-93 tests passed, 0 failed.
+118 tests passed, 0 failed.
 ```
 
 ## Files
@@ -140,7 +145,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs every algorithm |
-| `BinaryTreeAlgorithmsTest.java` | 93 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, a chain of 100,000 nodes) and a random comparison with `java.util.TreeSet` |
+| `BinaryTreeAlgorithmsTest.java` | 118 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, a chain of 100,000 nodes and a full tree 50,000 levels deep) and a random comparison with `java.util.TreeSet` |
 
 ## Built with
 
