@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import java.util.TreeSet;
 
@@ -53,9 +54,9 @@ public class BinaryTreeAlgorithmsTest {
         }
     }
 
-    // Runs random inserts, deletes, searches and range queries on our tree
-    // and on Java's own TreeSet, and compares both after every step. Returns a description of
-    // the first difference, or "no difference".
+    // Runs random inserts, deletes, searches, range queries, floor and ceiling
+    // on our tree and on Java's own TreeSet, and compares both after every
+    // step. Returns a description of the first difference, or "no difference".
     // The fixed seed makes every run use the same numbers, so a failure can
     // be reproduced.
     private static String compareWithTreeSet(long seed, int steps) {
@@ -77,7 +78,9 @@ public class BinaryTreeAlgorithmsTest {
                     || BinaryTreeAlgorithms.size(tree) != expected.size()
                     || BinaryTreeAlgorithms.search(tree, target) != expected.contains(target)
                     || !BinaryTreeAlgorithms.valuesBetween(tree, target, target + 20)
-                            .equals(new ArrayList<>(expected.subSet(target, true, target + 20, true)))) {
+                            .equals(new ArrayList<>(expected.subSet(target, true, target + 20, true)))
+                    || !Objects.equals(BinaryTreeAlgorithms.floor(tree, target), expected.floor(target))
+                    || !Objects.equals(BinaryTreeAlgorithms.ceiling(tree, target), expected.ceiling(target))) {
                 return "difference in step " + step + " (value " + value + ")";
             }
         }
@@ -252,6 +255,19 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.valuesBetween(deep, 99_999, 200_000));
         check("whole range of a very deep tree", 100_001,
                 BinaryTreeAlgorithms.valuesBetween(deep, Integer.MIN_VALUE, Integer.MAX_VALUE).size());
+
+        // Floor and ceiling: the closest value below or above, null if none
+        check("floor of a value in the tree", 40, BinaryTreeAlgorithms.floor(perfect, 40));
+        check("floor between two values", 40, BinaryTreeAlgorithms.floor(perfect, 45));
+        check("floor can be higher up in the tree", 50, BinaryTreeAlgorithms.floor(perfect, 55));
+        check("floor below the minimum", true, BinaryTreeAlgorithms.floor(perfect, 10) == null);
+        check("floor above the maximum", 80, BinaryTreeAlgorithms.floor(perfect, 1000));
+        check("ceiling of a value in the tree", 40, BinaryTreeAlgorithms.ceiling(perfect, 40));
+        check("ceiling between two values", 50, BinaryTreeAlgorithms.ceiling(perfect, 45));
+        check("ceiling above the maximum", true, BinaryTreeAlgorithms.ceiling(perfect, 81) == null);
+        check("floor and ceiling of empty tree", true,
+                BinaryTreeAlgorithms.floor(null, 5) == null && BinaryTreeAlgorithms.ceiling(new BinaryTree(), 5) == null);
+        check("floor in a very deep tree", 100_001, BinaryTreeAlgorithms.floor(deep, 200_000));
 
         // Lowest common ancestor
         check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));

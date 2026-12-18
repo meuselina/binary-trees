@@ -374,6 +374,49 @@ public class BinaryTreeAlgorithms {
         return tree.getItem();
     }
 
+    // Largest value in a binary search tree that is smaller than or equal to
+    // the target, or null if there is none. Example: in 20 30 40, the floor
+    // of 35 is 30. Works like TreeSet.floor. The return type is Integer
+    // instead of int, because an int cannot be null.
+    // At a node that is too large, the answer can only be on the left. At a
+    // node that is small enough, it is the best answer so far, but a larger
+    // one may still be on its right.
+    public static Integer floor(BinaryTree tree, int target) {
+        Integer best = null;
+        while (tree != null && tree.hasItem()) {
+            int value = tree.getItem();
+            if (value == target) {
+                return value;
+            }
+            if (value > target) {
+                tree = tree.getLeft();
+            } else {
+                best = value;
+                tree = tree.getRight();
+            }
+        }
+        return best;
+    }
+
+    // Smallest value in a binary search tree that is larger than or equal to
+    // the target, or null if there is none. The mirror image of floor.
+    public static Integer ceiling(BinaryTree tree, int target) {
+        Integer best = null;
+        while (tree != null && tree.hasItem()) {
+            int value = tree.getItem();
+            if (value == target) {
+                return value;
+            }
+            if (value < target) {
+                tree = tree.getRight();
+            } else {
+                best = value;
+                tree = tree.getLeft();
+            }
+        }
+        return best;
+    }
+
     // Lowest common ancestor of two values in a binary search tree: the
     // deepest node that has both values in its subtree. A node counts as its
     // own ancestor. Both values must be in the tree.
