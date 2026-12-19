@@ -280,6 +280,16 @@ public class BinaryTreeAlgorithmsTest {
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.kthSmallest(null, 1)));
         check("last value of a very deep tree", 100_001, BinaryTreeAlgorithms.kthSmallest(deep, 100_001));
 
+        // Rank: how many values are smaller than the target
+        check("rank of the minimum", 0, BinaryTreeAlgorithms.rank(perfect, 20));
+        check("rank of a value in the tree", 3, BinaryTreeAlgorithms.rank(perfect, 50));
+        check("rank between two values", 2, BinaryTreeAlgorithms.rank(perfect, 35));
+        check("rank above the maximum", 7, BinaryTreeAlgorithms.rank(perfect, 1000));
+        check("rank of empty tree", 0, BinaryTreeAlgorithms.rank(null, 5));
+        check("rank is the opposite of kthSmallest", 60,
+                BinaryTreeAlgorithms.kthSmallest(perfect, BinaryTreeAlgorithms.rank(perfect, 60) + 1));
+        check("rank in a very deep tree", 100_000, BinaryTreeAlgorithms.rank(deep, 100_001));
+
         // Lowest common ancestor
         check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));
         check("common ancestor on both sides of the root", 50,

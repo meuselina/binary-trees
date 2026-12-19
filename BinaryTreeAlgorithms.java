@@ -484,6 +484,31 @@ public class BinaryTreeAlgorithms {
         throw new IllegalArgumentException("The tree has fewer than " + k + " values.");
     }
 
+    // Number of values in a binary search tree that are smaller than the
+    // target. Example: in 20 30 40, the rank of 35 is 2. It is the opposite
+    // of kthSmallest: for a value in the tree, kthSmallest(rank + 1) gives
+    // the value back. The target does not have to be in the tree.
+    // Counts during the same inorder loop and stops at the first value that
+    // is not smaller, because all the following ones are larger still.
+    public static int rank(BinaryTree tree, int target) {
+        int count = 0;
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getLeft();
+            }
+            node = stack.pop();
+            if (node.getItem() >= target) {
+                break;
+            }
+            count++;
+            node = node.getRight();
+        }
+        return count;
+    }
+
     // All values from "from" to "to" (both included) in ascending order.
     // The same loop as in toSortedList, but it uses the search tree rule to
     // skip work: if a node is already too small, everything to its left is
