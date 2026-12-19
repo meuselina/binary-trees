@@ -40,7 +40,17 @@ public class Main {
         System.out.println("Floor of 45:    " + BinaryTreeAlgorithms.floor(tree, 45));
         System.out.println("Ceiling of 45:  " + BinaryTreeAlgorithms.ceiling(tree, 45));
         System.out.println("3rd smallest:   " + BinaryTreeAlgorithms.kthSmallest(tree, 3));
+        System.out.println("Rank of 45:     " + BinaryTreeAlgorithms.rank(tree, 45) + "   (values smaller than 45)");
+        System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
+
+        BinaryTreeAlgorithms.mirror(tree);
+        System.out.println();
+        System.out.println("Mirrored (left and right swapped at every node):");
+        System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(tree) + "   (now descending)");
+        System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(tree));
+        // Mirror again to get the search tree back for the next steps
+        BinaryTreeAlgorithms.mirror(tree);
 
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
