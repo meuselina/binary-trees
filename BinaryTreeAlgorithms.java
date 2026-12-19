@@ -121,6 +121,26 @@ public class BinaryTreeAlgorithms {
         draw(tree.getLeft(), depth + 1, output);
     }
 
+    // Turns the tree into its mirror image: at every node, the left and the
+    // right subtree swap places. The tree is changed in place. A search tree
+    // lists its values in descending order afterwards, so it no longer
+    // follows the search tree rule; mirroring a second time restores it.
+    // Visits the nodes with a queue, so it also works for very deep trees.
+    public static void mirror(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            BinaryTree oldLeft = node.getLeft();
+            node.setLeft(node.getRight());
+            node.setRight(oldLeft);
+            addChildren(node, queue);
+        }
+    }
+
     // A full binary tree is a binary tree in which every node
     // has either 0 or 2 children. Visits every node with a queue,
     // so it also works for very deep trees.

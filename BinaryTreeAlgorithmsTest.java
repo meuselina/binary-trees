@@ -329,6 +329,27 @@ public class BinaryTreeAlgorithmsTest {
         check("draw", "    70\n50\n        40\n    30\n", BinaryTreeAlgorithms.draw(build(50, 30, 70, 40)));
         check("draw empty tree", "", BinaryTreeAlgorithms.draw(new BinaryTree()));
 
+        // Mirror: left and right swap places at every node
+        BinaryTree mirrored = build(50, 30, 70, 20, 40, 60, 80);
+        BinaryTreeAlgorithms.mirror(mirrored);
+        check("mirror: inorder is descending", " 80 70 60 50 40 30 20", BinaryTreeAlgorithms.inorder(mirrored));
+        check("mirror: levelorder", " 50 70 30 80 60 40 20", BinaryTreeAlgorithms.levelorder(mirrored));
+        check("mirror is no search tree", false, BinaryTreeAlgorithms.isSearchTree(mirrored));
+        BinaryTreeAlgorithms.mirror(mirrored);
+        check("mirror twice gives the original", BinaryTreeAlgorithms.levelorder(perfect),
+                BinaryTreeAlgorithms.levelorder(mirrored));
+        BinaryTree mirroredLopsided = build(10, 5);
+        BinaryTreeAlgorithms.mirror(mirroredLopsided);
+        check("mirror moves a left child to the right", true,
+                !mirroredLopsided.hasLeft() && mirroredLopsided.getRight().getItem() == 5);
+        BinaryTree emptyMirror = new BinaryTree();
+        BinaryTreeAlgorithms.mirror(emptyMirror);
+        BinaryTreeAlgorithms.mirror(null);
+        check("mirror of empty tree", false, emptyMirror.hasItem());
+        BinaryTree deepMirror = chain(100_000);
+        BinaryTreeAlgorithms.mirror(deepMirror);
+        check("mirror a very deep tree", 100_000, BinaryTreeAlgorithms.toSortedList(deepMirror).get(0));
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
