@@ -279,6 +279,22 @@ public class BinaryTreeAlgorithms {
         return false;
     }
 
+    // The values on the way from the root down to the target, in the order
+    // search visits them. Example: in the tree 50 30 70 20 40, the path to
+    // 40 is [50, 30, 40]. The length of the path minus 1 is the depth of the
+    // value. If the value is not in the tree, the list is empty.
+    public static List<Integer> pathTo(BinaryTree tree, int target) {
+        List<Integer> path = new ArrayList<>();
+        while (tree != null && tree.hasItem()) {
+            path.add(tree.getItem());
+            if (target == tree.getItem()) {
+                return path;
+            }
+            tree = target < tree.getItem() ? tree.getLeft() : tree.getRight();
+        }
+        return new ArrayList<>();
+    }
+
     // Inserts a value into a binary search tree and returns the root.
     // Values that are already in the tree are not inserted again.
     // An empty tree object is filled in place. Only for null a new tree has

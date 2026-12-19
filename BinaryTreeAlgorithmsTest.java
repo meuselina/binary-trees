@@ -290,6 +290,14 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.kthSmallest(perfect, BinaryTreeAlgorithms.rank(perfect, 60) + 1));
         check("rank in a very deep tree", 100_000, BinaryTreeAlgorithms.rank(deep, 100_001));
 
+        // Path from the root to a value
+        check("path to the root", List.of(50), BinaryTreeAlgorithms.pathTo(perfect, 50));
+        check("path to a leaf", List.of(50, 30, 40), BinaryTreeAlgorithms.pathTo(perfect, 40));
+        check("path to a missing value is empty", List.of(), BinaryTreeAlgorithms.pathTo(perfect, 45));
+        check("path in empty tree is empty", List.of(), BinaryTreeAlgorithms.pathTo(null, 5));
+        check("path length is depth + 1 in a very deep tree", 100_001,
+                BinaryTreeAlgorithms.pathTo(deep, 100_001).size());
+
         // Lowest common ancestor
         check("common ancestor of two siblings", 30, BinaryTreeAlgorithms.lowestCommonAncestor(perfect, 20, 40));
         check("common ancestor on both sides of the root", 50,
