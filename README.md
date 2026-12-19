@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-118%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-137%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -25,6 +25,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `postorder` | Traversal: left, right, root |
 | `levelorder` | Traversal: level by level, using a queue (breadth-first search) |
 | `draw` | Draws the tree as text, turned 90 degrees to the left |
+| `mirror` | Swaps the left and right subtree at every node (in place) |
 | `isFull` | Checks if every node has either 0 or 2 children (full binary tree) |
 | `isPerfect` | Checks if the tree is perfect (all leaves on the same level) |
 | `isComplete` | Checks if the tree is filled level by level from the left, without gaps |
@@ -33,12 +34,14 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `size` | Number of nodes |
 | `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) by testing that the inorder values are strictly ascending |
 | `search` | Searches for a value in a binary search tree |
+| `pathTo` | The values on the way from the root to a value, as `search` visits them |
 | `insert` | Inserts a value into a binary search tree |
 | `delete` | Deletes a value from a binary search tree (leaf, one child, or two children via the inorder successor) |
 | `min`, `max` | Smallest and largest value in a binary search tree |
 | `floor`, `ceiling` | Closest value below or above a target (or `null`), like `TreeSet.floor` and `TreeSet.ceiling` |
 | `toSortedList` | All values of a binary search tree in ascending order |
 | `kthSmallest` | The value at position k in sorted order, stopping as soon as it is found |
+| `rank` | How many values are smaller than a target, the opposite of `kthSmallest` |
 | `valuesBetween` | All values in a range, skipping subtrees that cannot match |
 | `lowestCommonAncestor` | Deepest node that has both given values in its subtree |
 | `balance` | Builds a new balanced search tree with the same values |
@@ -51,7 +54,7 @@ Most methods use loops (with a queue or an own stack) and work on such a chain. 
 
 ## Testing against TreeSet
 
-Tests with fixed examples only cover the cases they were written for. One extra test therefore runs 10,000 random inserts and deletes on this tree and on Java's own `TreeSet`, and compares the sorted values, the size, a search, a range, `floor` and `ceiling` after every step. The random numbers use a fixed seed, so a failure happens again at the same step and can be debugged.
+Tests with fixed examples only cover the cases they were written for. One extra test therefore runs 10,000 random inserts and deletes on this tree and on Java's own `TreeSet`, and compares the sorted values, the size, a search, a range, `floor`, `ceiling`, `rank`, `kthSmallest`, `min` and `max` after every step. The random numbers use a fixed seed, so a failure happens again at the same step and can be debugged.
 
 ## Quick start
 
@@ -63,7 +66,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 118 tests
+java BinaryTreeAlgorithmsTest   # 137 tests
 ```
 
 ## Example output
@@ -98,7 +101,13 @@ From 35 to 65:  [40, 50, 60]
 Floor of 45:    40
 Ceiling of 45:  50
 3rd smallest:   40
+Rank of 45:     3   (values smaller than 45)
+Path to 40:     [50, 30, 40]
 Common ancestor of 20 and 40: 30
+
+Mirrored (left and right swapped at every node):
+Inorder:    80 70 60 50 40 30 20   (now descending)
+Search tree:    false
 
 After inserting 65:
 Height:         3
@@ -135,7 +144,7 @@ Balanced:       true
 
 ```
 $ java BinaryTreeAlgorithmsTest
-118 tests passed, 0 failed.
+137 tests passed, 0 failed.
 ```
 
 ## Files
@@ -145,7 +154,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs every algorithm |
-| `BinaryTreeAlgorithmsTest.java` | 118 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, a chain of 100,000 nodes and a full tree 50,000 levels deep) and a random comparison with `java.util.TreeSet` |
+| `BinaryTreeAlgorithmsTest.java` | 137 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, a chain of 100,000 nodes, a full tree 50,000 levels deep and mirroring a tree twice) and a random comparison with `java.util.TreeSet` |
 
 ## Built with
 
