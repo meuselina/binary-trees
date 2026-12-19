@@ -54,9 +54,10 @@ public class BinaryTreeAlgorithmsTest {
         }
     }
 
-    // Runs random inserts, deletes, searches, range queries, floor and ceiling
-    // on our tree and on Java's own TreeSet, and compares both after every
-    // step. Returns a description of the first difference, or "no difference".
+    // Runs random inserts, deletes, searches, range queries, floor, ceiling,
+    // rank, kthSmallest, min and max on our tree and on Java's own TreeSet,
+    // and compares both after every step. Returns a description of the first
+    // difference, or "no difference".
     // The fixed seed makes every run use the same numbers, so a failure can
     // be reproduced.
     private static String compareWithTreeSet(long seed, int steps) {
@@ -82,6 +83,20 @@ public class BinaryTreeAlgorithmsTest {
                     || !Objects.equals(BinaryTreeAlgorithms.floor(tree, target), expected.floor(target))
                     || !Objects.equals(BinaryTreeAlgorithms.ceiling(tree, target), expected.ceiling(target))) {
                 return "difference in step " + step + " (value " + value + ")";
+            }
+            // headSet(target) holds exactly the values smaller than the target
+            if (BinaryTreeAlgorithms.rank(tree, target) != expected.headSet(target).size()) {
+                return "difference in rank in step " + step;
+            }
+            // min, max and kthSmallest throw for an empty tree, so only
+            // compare them when there is at least one value
+            if (!expected.isEmpty()) {
+                int k = 1 + random.nextInt(expected.size());
+                if (BinaryTreeAlgorithms.min(tree) != expected.first()
+                        || BinaryTreeAlgorithms.max(tree) != expected.last()
+                        || BinaryTreeAlgorithms.kthSmallest(tree, k) != new ArrayList<>(expected).get(k - 1)) {
+                    return "difference in min, max or kthSmallest in step " + step;
+                }
             }
         }
         return "no difference";
