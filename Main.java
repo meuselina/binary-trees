@@ -39,18 +39,23 @@ public class Main {
         System.out.println("From 35 to 65:  " + BinaryTreeAlgorithms.valuesBetween(tree, 35, 65));
         System.out.println("Floor of 45:    " + BinaryTreeAlgorithms.floor(tree, 45));
         System.out.println("Ceiling of 45:  " + BinaryTreeAlgorithms.ceiling(tree, 45));
+        System.out.println("Lower of 40:    " + BinaryTreeAlgorithms.lower(tree, 40) + "   (strictly smaller)");
+        System.out.println("Higher of 50:   " + BinaryTreeAlgorithms.higher(tree, 50) + "   (strictly larger)");
         System.out.println("3rd smallest:   " + BinaryTreeAlgorithms.kthSmallest(tree, 3));
         System.out.println("Rank of 45:     " + BinaryTreeAlgorithms.rank(tree, 45) + "   (values smaller than 45)");
         System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
 
-        BinaryTreeAlgorithms.mirror(tree);
+        // Mirror a copy, so the original stays a search tree for the next steps
+        BinaryTree mirrored = BinaryTreeAlgorithms.copy(tree);
+        BinaryTreeAlgorithms.mirror(mirrored);
         System.out.println();
-        System.out.println("Mirrored (left and right swapped at every node):");
-        System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(tree) + "   (now descending)");
-        System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(tree));
-        // Mirror again to get the search tree back for the next steps
-        BinaryTreeAlgorithms.mirror(tree);
+        System.out.println("Mirrored copy (left and right swapped at every node):");
+        System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(mirrored) + "   (now descending)");
+        System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(mirrored));
+        System.out.println("Same as original: " + BinaryTreeAlgorithms.sameTree(tree, mirrored));
+        BinaryTreeAlgorithms.mirror(mirrored);
+        System.out.println("Mirrored twice, same as original: " + BinaryTreeAlgorithms.sameTree(tree, mirrored));
 
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
