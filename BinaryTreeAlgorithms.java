@@ -244,8 +244,35 @@ public class BinaryTreeAlgorithms {
 
     // A tree is balanced if, at every node, the heights of the left and the
     // right subtree differ by at most 1.
+    // A balanced tree of a given height needs a minimum number of nodes. A
+    // tree with fewer nodes, like a long chain, cannot be balanced. height and
+    // size use loops, so this first check also works for very deep trees.
+    // Every tree that passes it is at most about 45 levels high, so the
+    // recursion in balancedHeight stays short.
     public static boolean isBalanced(BinaryTree tree) {
+        if (size(tree) < minBalancedSize(height(tree))) {
+            return false;
+        }
         return balancedHeight(tree) != UNBALANCED;
+    }
+
+    // Smallest number of nodes a balanced tree of the given height can have:
+    // the root plus the smallest balanced subtrees of height - 1 and
+    // height - 2. Height -1 (empty): 0, height 0: 1, then 2, 4, 7, 12, ...
+    // This grows like the Fibonacci numbers. As soon as it is larger than any
+    // int size, the loop stops, so a long cannot overflow either.
+    private static long minBalancedSize(int height) {
+        if (height < 0) {
+            return 0;
+        }
+        long twoBelow = 0; // height - 2
+        long oneBelow = 1; // height - 1
+        for (int h = 1; h <= height && oneBelow <= Integer.MAX_VALUE; h++) {
+            long current = 1 + oneBelow + twoBelow;
+            twoBelow = oneBelow;
+            oneBelow = current;
+        }
+        return oneBelow;
     }
 
     private static final int UNBALANCED = -2;

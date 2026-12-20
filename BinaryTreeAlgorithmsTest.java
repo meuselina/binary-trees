@@ -247,6 +247,11 @@ public class BinaryTreeAlgorithmsTest {
         // Both subtrees of the root have height 2, the problem is further down
         check("unbalanced deeper in the tree", false,
                 BinaryTreeAlgorithms.isBalanced(build(50, 30, 20, 10, 70, 80, 90)));
+        // The smallest balanced tree of height 3 has 7 nodes
+        check("smallest balanced tree of height 3", true,
+                BinaryTreeAlgorithms.isBalanced(build(50, 30, 70, 20, 40, 80, 10)));
+        check("very deep tree is not balanced", false, BinaryTreeAlgorithms.isBalanced(chain(100_000)));
+        check("very deep full tree is not balanced", false, BinaryTreeAlgorithms.isBalanced(deepFull));
 
         // Sorted list
         check("sorted list", List.of(20, 30, 40, 50, 60, 70, 80), BinaryTreeAlgorithms.toSortedList(perfect));
