@@ -405,8 +405,7 @@ public class BinaryTreeAlgorithmsTest {
         check("mirror: levelorder", " 50 70 30 80 60 40 20", BinaryTreeAlgorithms.levelorder(mirrored));
         check("mirror is no search tree", false, BinaryTreeAlgorithms.isSearchTree(mirrored));
         BinaryTreeAlgorithms.mirror(mirrored);
-        check("mirror twice gives the original", BinaryTreeAlgorithms.levelorder(perfect),
-                BinaryTreeAlgorithms.levelorder(mirrored));
+        check("mirror twice gives the original", true, BinaryTreeAlgorithms.sameTree(perfect, mirrored));
         BinaryTree mirroredLopsided = build(10, 5);
         BinaryTreeAlgorithms.mirror(mirroredLopsided);
         check("mirror moves a left child to the right", true,
@@ -418,6 +417,24 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTree deepMirror = chain(100_000);
         BinaryTreeAlgorithms.mirror(deepMirror);
         check("mirror a very deep tree", 100_000, BinaryTreeAlgorithms.toSortedList(deepMirror).get(0));
+
+        // Same tree: same shape and same values
+        check("tree is the same as itself", true, BinaryTreeAlgorithms.sameTree(perfect, perfect));
+        check("same values inserted in the same order", true,
+                BinaryTreeAlgorithms.sameTree(perfect, build(50, 30, 70, 20, 40, 60, 80)));
+        check("same values, other order, same shape", true,
+                BinaryTreeAlgorithms.sameTree(perfect, build(50, 70, 30, 80, 60, 40, 20)));
+        check("same values, other shape", false,
+                BinaryTreeAlgorithms.sameTree(perfect, build(20, 30, 40, 50, 60, 70, 80)));
+        check("same inorder, other shape", false, BinaryTreeAlgorithms.sameTree(build(1, 2), build(2, 1)));
+        check("one value differs", false,
+                BinaryTreeAlgorithms.sameTree(perfect, build(50, 30, 70, 20, 40, 60, 90)));
+        check("one tree has an extra node", false,
+                BinaryTreeAlgorithms.sameTree(perfect, build(50, 30, 70, 20, 40, 60, 80, 10)));
+        check("two empty trees are the same", true, BinaryTreeAlgorithms.sameTree(null, new BinaryTree()));
+        check("empty and non-empty tree", false, BinaryTreeAlgorithms.sameTree(null, perfect));
+        check("two very deep chains are the same", true,
+                BinaryTreeAlgorithms.sameTree(chain(100_000), chain(100_000)));
 
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));

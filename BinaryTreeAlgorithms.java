@@ -156,6 +156,36 @@ public class BinaryTreeAlgorithms {
         }
     }
 
+    // Checks if two trees have the same shape and the same value at every
+    // place. Two empty trees are the same. Equal traversals are not enough:
+    // the chains 1 -> 2 (2 on the right) and 2 -> 1 (1 on the left) have
+    // the same inorder, but a different shape.
+    // Walks through both trees at the same time with two queues, so the
+    // nodes taken out together are always at the same place.
+    public static boolean sameTree(BinaryTree a, BinaryTree b) {
+        boolean aEmpty = a == null || !a.hasItem();
+        boolean bEmpty = b == null || !b.hasItem();
+        if (aEmpty || bEmpty) {
+            return aEmpty && bEmpty;
+        }
+        Queue<BinaryTree> queueA = new ArrayDeque<>();
+        Queue<BinaryTree> queueB = new ArrayDeque<>();
+        queueA.add(a);
+        queueB.add(b);
+        while (!queueA.isEmpty()) {
+            BinaryTree nodeA = queueA.remove();
+            BinaryTree nodeB = queueB.remove();
+            if (nodeA.getItem() != nodeB.getItem()
+                    || nodeA.hasLeft() != nodeB.hasLeft()
+                    || nodeA.hasRight() != nodeB.hasRight()) {
+                return false;
+            }
+            addChildren(nodeA, queueA);
+            addChildren(nodeB, queueB);
+        }
+        return true;
+    }
+
     // A full binary tree is a binary tree in which every node
     // has either 0 or 2 children. Visits every node with a queue,
     // so it also works for very deep trees.
