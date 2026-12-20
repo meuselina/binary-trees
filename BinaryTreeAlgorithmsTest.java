@@ -436,6 +436,20 @@ public class BinaryTreeAlgorithmsTest {
         check("two very deep chains are the same", true,
                 BinaryTreeAlgorithms.sameTree(chain(100_000), chain(100_000)));
 
+        // Copy: same tree, but new nodes
+        BinaryTree original = build(50, 30, 70, 20, 40, 60, 80);
+        BinaryTree copied = BinaryTreeAlgorithms.copy(original);
+        check("copy is the same tree", true, BinaryTreeAlgorithms.sameTree(original, copied));
+        check("copy has new nodes", true, copied != original && copied.getLeft() != original.getLeft());
+        BinaryTreeAlgorithms.mirror(copied);
+        BinaryTreeAlgorithms.insert(original, 65);
+        check("mirroring the copy leaves the original alone", true, BinaryTreeAlgorithms.isSearchTree(original));
+        check("inserting into the original leaves the copy alone", false, BinaryTreeAlgorithms.search(copied, 65));
+        check("copy of a tree that is not sorted", true,
+                BinaryTreeAlgorithms.sameTree(notSorted, BinaryTreeAlgorithms.copy(notSorted)));
+        check("copy of empty tree", true, BinaryTreeAlgorithms.copy(new BinaryTree()) == null);
+        check("copy of a very deep tree", true, BinaryTreeAlgorithms.sameTree(deep, BinaryTreeAlgorithms.copy(deep)));
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 

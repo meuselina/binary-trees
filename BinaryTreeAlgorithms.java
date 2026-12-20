@@ -156,6 +156,39 @@ public class BinaryTreeAlgorithms {
         }
     }
 
+    // Returns a deep copy: new nodes with the same values in the same shape.
+    // Changing the copy, for example with mirror, insert or delete, leaves
+    // the original as it is. Assigning "BinaryTree b = a" would not be
+    // enough, because then both variables point to the same nodes.
+    // The two queues move in step: the node taken from "originals" belongs
+    // to the place taken from "copies", which still needs its children.
+    // An empty tree returns null.
+    public static BinaryTree copy(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return null;
+        }
+        BinaryTree root = new BinaryTree(tree.getItem());
+        Queue<BinaryTree> originals = new ArrayDeque<>();
+        Queue<BinaryTree> copies = new ArrayDeque<>();
+        originals.add(tree);
+        copies.add(root);
+        while (!originals.isEmpty()) {
+            BinaryTree original = originals.remove();
+            BinaryTree copyNode = copies.remove();
+            if (original.hasLeft()) {
+                copyNode.setLeft(new BinaryTree(original.getLeft().getItem()));
+                originals.add(original.getLeft());
+                copies.add(copyNode.getLeft());
+            }
+            if (original.hasRight()) {
+                copyNode.setRight(new BinaryTree(original.getRight().getItem()));
+                originals.add(original.getRight());
+                copies.add(copyNode.getRight());
+            }
+        }
+        return root;
+    }
+
     // Checks if two trees have the same shape and the same value at every
     // place. Two empty trees are the same. Equal traversals are not enough:
     // the chains 1 -> 2 (2 on the right) and 2 -> 1 (1 on the left) have
