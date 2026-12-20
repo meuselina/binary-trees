@@ -118,7 +118,35 @@ public class BinaryTreeAlgorithmsTest {
         check("height of empty tree", -1, BinaryTreeAlgorithms.height(new BinaryTree()));
         check("height of null", -1, BinaryTreeAlgorithms.height(null));
         check("preorder of empty tree", "", BinaryTreeAlgorithms.preorder(null));
+        check("inorder of empty tree", "", BinaryTreeAlgorithms.inorder(new BinaryTree()));
         check("search in empty tree", false, BinaryTreeAlgorithms.search(null, 1));
+
+        // Traversals also work for trees that are no search trees
+        //        1
+        //       / \
+        //      2   3
+        //     /
+        //    4
+        BinaryTree notSorted = new BinaryTree(1,
+                new BinaryTree(2, new BinaryTree(4), null), new BinaryTree(3));
+        check("preorder of a tree that is not sorted", " 1 2 4 3", BinaryTreeAlgorithms.preorder(notSorted));
+        check("inorder of a tree that is not sorted", " 4 2 1 3", BinaryTreeAlgorithms.inorder(notSorted));
+
+        // Traversals of very deep chains: one goes only to the right, the
+        // other one only to the left
+        BinaryTree rightChain = chain(100_000);
+        BinaryTree leftChain = null;
+        for (int value = 1; value <= 100_000; value++) {
+            leftChain = new BinaryTree(value, leftChain, null);
+        }
+        check("preorder of a very deep chain to the right", true,
+                BinaryTreeAlgorithms.preorder(rightChain).startsWith(" 1 2 3 "));
+        check("preorder of a very deep chain to the left", true,
+                BinaryTreeAlgorithms.preorder(leftChain).startsWith(" 100000 99999 "));
+        check("inorder of a very deep chain to the right", true,
+                BinaryTreeAlgorithms.inorder(rightChain).endsWith(" 99999 100000"));
+        check("inorder of a very deep chain to the left", true,
+                BinaryTreeAlgorithms.inorder(leftChain).startsWith(" 1 2 3 "));
 
         // Single node
         BinaryTree single = new BinaryTree(7);

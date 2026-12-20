@@ -6,29 +6,34 @@ import java.util.Queue;
 
 public class BinaryTreeAlgorithms {
 
-    // The three recursive traversals share one StringBuilder for the whole
+    // The traversals collect the values in one StringBuilder for the whole
     // tree. Joining strings with + would copy the text again at every node.
+    // preorder and inorder use their own stack instead of recursion, so they
+    // also work for very deep trees.
 
     // Preorder traversal of a binary tree.
     // Returns a string of the node values in preorder
     // (root, left, right).
+    // The right child is pushed first, so the left child is on top of the
+    // stack and comes out first.
     public static String preorder(BinaryTree tree) {
         StringBuilder output = new StringBuilder();
-        preorder(tree, output);
-        return output.toString();
-    }
-
-    private static void preorder(BinaryTree tree, StringBuilder output) {
         if (tree == null || !tree.hasItem()) {
-            return;
+            return "";
         }
-        output.append(" ").append(tree.getItem());
-        if (tree.hasLeft()) {
-            preorder(tree.getLeft(), output);
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        stack.push(tree);
+        while (!stack.isEmpty()) {
+            BinaryTree node = stack.pop();
+            output.append(" ").append(node.getItem());
+            if (node.hasRight()) {
+                stack.push(node.getRight());
+            }
+            if (node.hasLeft()) {
+                stack.push(node.getLeft());
+            }
         }
-        if (tree.hasRight()) {
-            preorder(tree.getRight(), output);
-        }
+        return output.toString();
     }
 
     // Postorder traversal of a binary tree.
@@ -56,23 +61,23 @@ public class BinaryTreeAlgorithms {
     // Inorder traversal of a binary tree.
     // Returns a string of the node values in inorder
     // (left, root, right).
+    // The same loop as in toSortedList: go left as far as possible, then
+    // visit the node and continue with its right subtree. It works for every
+    // binary tree, not only for search trees.
     public static String inorder(BinaryTree tree) {
         StringBuilder output = new StringBuilder();
-        inorder(tree, output);
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getLeft();
+            }
+            node = stack.pop();
+            output.append(" ").append(node.getItem());
+            node = node.getRight();
+        }
         return output.toString();
-    }
-
-    private static void inorder(BinaryTree tree, StringBuilder output) {
-        if (tree == null || !tree.hasItem()) {
-            return;
-        }
-        if (tree.hasLeft()) {
-            inorder(tree.getLeft(), output);
-        }
-        output.append(" ").append(tree.getItem());
-        if (tree.hasRight()) {
-            inorder(tree.getRight(), output);
-        }
     }
 
     // Level order traversal (breadth-first search): visits the tree level
