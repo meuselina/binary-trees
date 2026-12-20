@@ -495,6 +495,41 @@ public class BinaryTreeAlgorithms {
         return best;
     }
 
+    // Largest value that is strictly smaller than the target, or null if
+    // there is none. Example: in 20 30 40, lower(30) is 20, while floor(30)
+    // would be 30 itself. Works like TreeSet.lower. The same loop as floor,
+    // only an equal value counts as too large.
+    public static Integer lower(BinaryTree tree, int target) {
+        Integer best = null;
+        while (tree != null && tree.hasItem()) {
+            int value = tree.getItem();
+            if (value >= target) {
+                tree = tree.getLeft();
+            } else {
+                best = value;
+                tree = tree.getRight();
+            }
+        }
+        return best;
+    }
+
+    // Smallest value that is strictly larger than the target, or null if
+    // there is none. For a value in the tree, this is its inorder successor.
+    // Works like TreeSet.higher.
+    public static Integer higher(BinaryTree tree, int target) {
+        Integer best = null;
+        while (tree != null && tree.hasItem()) {
+            int value = tree.getItem();
+            if (value <= target) {
+                tree = tree.getRight();
+            } else {
+                best = value;
+                tree = tree.getLeft();
+            }
+        }
+        return best;
+    }
+
     // Lowest common ancestor of two values in a binary search tree: the
     // deepest node that has both values in its subtree. A node counts as its
     // own ancestor. Both values must be in the tree.

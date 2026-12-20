@@ -55,9 +55,9 @@ public class BinaryTreeAlgorithmsTest {
     }
 
     // Runs random inserts, deletes, searches, range queries, floor, ceiling,
-    // rank, kthSmallest, min and max on our tree and on Java's own TreeSet,
-    // and compares both after every step. Returns a description of the first
-    // difference, or "no difference".
+    // lower, higher, rank, kthSmallest, min and max on our tree and on Java's
+    // own TreeSet, and compares both after every step. Returns a description
+    // of the first difference, or "no difference".
     // The fixed seed makes every run use the same numbers, so a failure can
     // be reproduced.
     private static String compareWithTreeSet(long seed, int steps) {
@@ -81,7 +81,9 @@ public class BinaryTreeAlgorithmsTest {
                     || !BinaryTreeAlgorithms.valuesBetween(tree, target, target + 20)
                             .equals(new ArrayList<>(expected.subSet(target, true, target + 20, true)))
                     || !Objects.equals(BinaryTreeAlgorithms.floor(tree, target), expected.floor(target))
-                    || !Objects.equals(BinaryTreeAlgorithms.ceiling(tree, target), expected.ceiling(target))) {
+                    || !Objects.equals(BinaryTreeAlgorithms.ceiling(tree, target), expected.ceiling(target))
+                    || !Objects.equals(BinaryTreeAlgorithms.lower(tree, target), expected.lower(target))
+                    || !Objects.equals(BinaryTreeAlgorithms.higher(tree, target), expected.higher(target))) {
                 return "difference in step " + step + " (value " + value + ")";
             }
             // headSet(target) holds exactly the values smaller than the target
@@ -323,6 +325,18 @@ public class BinaryTreeAlgorithmsTest {
         check("floor and ceiling of empty tree", true,
                 BinaryTreeAlgorithms.floor(null, 5) == null && BinaryTreeAlgorithms.ceiling(new BinaryTree(), 5) == null);
         check("floor in a very deep tree", 100_001, BinaryTreeAlgorithms.floor(deep, 200_000));
+
+        // Lower and higher: like floor and ceiling, but never the target itself
+        check("lower of a value in the tree", 30, BinaryTreeAlgorithms.lower(perfect, 40));
+        check("lower between two values", 40, BinaryTreeAlgorithms.lower(perfect, 45));
+        check("lower can be higher up in the tree", 50, BinaryTreeAlgorithms.lower(perfect, 60));
+        check("lower of the minimum", true, BinaryTreeAlgorithms.lower(perfect, 20) == null);
+        check("higher of a value in the tree", 50, BinaryTreeAlgorithms.higher(perfect, 40));
+        check("higher of the root is the smallest value on the right", 60, BinaryTreeAlgorithms.higher(perfect, 50));
+        check("higher of the maximum", true, BinaryTreeAlgorithms.higher(perfect, 80) == null);
+        check("lower and higher of empty tree", true,
+                BinaryTreeAlgorithms.lower(null, 5) == null && BinaryTreeAlgorithms.higher(new BinaryTree(), 5) == null);
+        check("higher in a very deep tree", 100_001, BinaryTreeAlgorithms.higher(deep, 100_000));
 
         // k-th smallest value, counting from 1
         check("1st smallest is the minimum", 20, BinaryTreeAlgorithms.kthSmallest(perfect, 1));
