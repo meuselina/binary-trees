@@ -131,6 +131,9 @@ public class BinaryTreeAlgorithmsTest {
                 new BinaryTree(2, new BinaryTree(4), null), new BinaryTree(3));
         check("preorder of a tree that is not sorted", " 1 2 4 3", BinaryTreeAlgorithms.preorder(notSorted));
         check("inorder of a tree that is not sorted", " 4 2 1 3", BinaryTreeAlgorithms.inorder(notSorted));
+        check("postorder of a tree that is not sorted", " 4 2 3 1", BinaryTreeAlgorithms.postorder(notSorted));
+        check("postorder of empty tree", "", BinaryTreeAlgorithms.postorder(null));
+        check("postorder of single node", " 7", BinaryTreeAlgorithms.postorder(new BinaryTree(7)));
 
         // Traversals of very deep chains: one goes only to the right, the
         // other one only to the left
@@ -147,6 +150,10 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.inorder(rightChain).endsWith(" 99999 100000"));
         check("inorder of a very deep chain to the left", true,
                 BinaryTreeAlgorithms.inorder(leftChain).startsWith(" 1 2 3 "));
+        check("postorder of a very deep chain to the right", true,
+                BinaryTreeAlgorithms.postorder(rightChain).startsWith(" 100000 99999 "));
+        check("postorder of a very deep chain to the left", true,
+                BinaryTreeAlgorithms.postorder(leftChain).endsWith(" 99999 100000"));
 
         // Single node
         BinaryTree single = new BinaryTree(7);

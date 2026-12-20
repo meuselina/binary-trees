@@ -8,8 +8,8 @@ public class BinaryTreeAlgorithms {
 
     // The traversals collect the values in one StringBuilder for the whole
     // tree. Joining strings with + would copy the text again at every node.
-    // preorder and inorder use their own stack instead of recursion, so they
-    // also work for very deep trees.
+    // They use their own stack instead of recursion, so they also work for
+    // very deep trees.
 
     // Preorder traversal of a binary tree.
     // Returns a string of the node values in preorder
@@ -39,23 +39,33 @@ public class BinaryTreeAlgorithms {
     // Postorder traversal of a binary tree.
     // Returns a string of the node values in postorder
     // (left, right, root).
+    // Trick: postorder read backwards is root, right, left. That is a
+    // preorder with the two sides swapped, which is easy with a stack. Every
+    // visited node goes onto a second stack, and taking them off again turns
+    // the order around.
     public static String postorder(BinaryTree tree) {
-        StringBuilder output = new StringBuilder();
-        postorder(tree, output);
-        return output.toString();
-    }
-
-    private static void postorder(BinaryTree tree, StringBuilder output) {
         if (tree == null || !tree.hasItem()) {
-            return;
+            return "";
         }
-        if (tree.hasLeft()) {
-            postorder(tree.getLeft(), output);
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        Deque<BinaryTree> reversed = new ArrayDeque<>();
+        stack.push(tree);
+        while (!stack.isEmpty()) {
+            BinaryTree node = stack.pop();
+            reversed.push(node);
+            // Left first, so the right child comes out of the stack first
+            if (node.hasLeft()) {
+                stack.push(node.getLeft());
+            }
+            if (node.hasRight()) {
+                stack.push(node.getRight());
+            }
         }
-        if (tree.hasRight()) {
-            postorder(tree.getRight(), output);
+        StringBuilder output = new StringBuilder();
+        while (!reversed.isEmpty()) {
+            output.append(" ").append(reversed.pop().getItem());
         }
-        output.append(" ").append(tree.getItem());
+        return output.toString();
     }
 
     // Inorder traversal of a binary tree.
