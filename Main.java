@@ -26,12 +26,15 @@ public class Main {
         System.out.println("Inorder:   " + BinaryTreeAlgorithms.inorder(tree) + "   (sorted!)");
         System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(tree));
         System.out.println("Levelorder:" + BinaryTreeAlgorithms.levelorder(tree));
+        System.out.println("Levels:     " + BinaryTreeAlgorithms.levels(tree));
         System.out.println();
         System.out.println("Size:           " + BinaryTreeAlgorithms.size(tree));
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
+        System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
+        System.out.println("Symmetric:      " + BinaryTreeAlgorithms.isSymmetric(tree));
         System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(tree));
         System.out.println("Min / max:      " + BinaryTreeAlgorithms.min(tree) + " / " + BinaryTreeAlgorithms.max(tree));
         System.out.println("Search 60:      " + BinaryTreeAlgorithms.search(tree, 60));
@@ -57,10 +60,21 @@ public class Main {
         BinaryTreeAlgorithms.mirror(mirrored);
         System.out.println("Mirrored twice, same as original: " + BinaryTreeAlgorithms.sameTree(tree, mirrored));
 
+        // A tree whose left half is the mirror image of its right half
+        BinaryTree symmetric = new BinaryTree(1,
+                new BinaryTree(2, new BinaryTree(3), new BinaryTree(4)),
+                new BinaryTree(2, new BinaryTree(4), new BinaryTree(3)));
+        System.out.println();
+        System.out.println("A symmetric tree:");
+        System.out.print(BinaryTreeAlgorithms.draw(symmetric));
+        System.out.println("Levels:     " + BinaryTreeAlgorithms.levels(symmetric));
+        System.out.println("Symmetric:      " + BinaryTreeAlgorithms.isSymmetric(symmetric));
+
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
         System.out.println("After inserting 65:");
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
+        System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
