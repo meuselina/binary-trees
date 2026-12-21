@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-178%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-201%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -24,16 +24,19 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `inorder` | Traversal: left, root, right |
 | `postorder` | Traversal: left, right, root |
 | `levelorder` | Traversal: level by level, using a queue (breadth-first search) |
+| `levels` | The values grouped by level, one list per level |
 | `draw` | Draws the tree as text, turned 90 degrees to the left |
 | `mirror` | Swaps the left and right subtree at every node (in place) |
 | `copy` | Deep copy with new nodes, so changing it leaves the original alone |
 | `sameTree` | Checks if two trees have the same shape and the same values |
+| `isSymmetric` | Checks if the left half is the mirror image of the right half |
 | `isFull` | Checks if every node has either 0 or 2 children (full binary tree) |
 | `isPerfect` | Checks if the tree is perfect (all leaves on the same level) |
 | `isComplete` | Checks if the tree is filled level by level from the left, without gaps |
 | `isBalanced` | Checks if the subtree heights differ by at most 1 at every node |
 | `height` | Height of the tree |
 | `size` | Number of nodes |
+| `leaves` | Number of nodes without children |
 | `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) by testing that the inorder values are strictly ascending |
 | `search` | Searches for a value in a binary search tree |
 | `pathTo` | The values on the way from the root to a value, as `search` visits them |
@@ -69,7 +72,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 178 tests
+java BinaryTreeAlgorithmsTest   # 201 tests
 ```
 
 ## Example output
@@ -90,12 +93,15 @@ Preorder:   50 30 20 40 70 60 80
 Inorder:    20 30 40 50 60 70 80   (sorted!)
 Postorder:  20 40 30 60 80 70 50
 Levelorder: 50 30 70 20 40 60 80
+Levels:     [[50], [30, 70], [20, 40, 60, 80]]
 
 Size:           7
 Height:         2
+Leaves:         4
 Full:           true
 Perfect:        true
 Complete:       true
+Symmetric:      false
 Search tree:    true
 Min / max:      20 / 80
 Search 60:      true
@@ -116,8 +122,20 @@ Search tree:    false
 Same as original: false
 Mirrored twice, same as original: true
 
+A symmetric tree:
+        3
+    2
+        4
+1
+        4
+    2
+        3
+Levels:     [[1], [2, 2], [3, 4, 4, 3]]
+Symmetric:      true
+
 After inserting 65:
 Height:         3
+Leaves:         4
 Full:           false
 Perfect:        false
 Complete:       false
@@ -151,7 +169,7 @@ Balanced:       true
 
 ```
 $ java BinaryTreeAlgorithmsTest
-178 tests passed, 0 failed.
+201 tests passed, 0 failed.
 ```
 
 ## Files
@@ -161,7 +179,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs the algorithms |
-| `BinaryTreeAlgorithmsTest.java` | 178 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy) and a random comparison with `java.util.TreeSet` |
+| `BinaryTreeAlgorithmsTest.java` | 201 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy, symmetric trees that differ only at the bottom) and a random comparison with `java.util.TreeSet` |
 
 ## Built with
 
