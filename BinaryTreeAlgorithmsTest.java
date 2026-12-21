@@ -457,6 +457,50 @@ public class BinaryTreeAlgorithmsTest {
         check("two very deep chains are the same", true,
                 BinaryTreeAlgorithms.sameTree(chain(100_000), chain(100_000)));
 
+        // Symmetric: the left half is the mirror image of the right half
+        //        1
+        //       / \
+        //      2   2
+        //     / \ / \
+        //    3  4 4  3
+        BinaryTree symmetric = new BinaryTree(1,
+                new BinaryTree(2, new BinaryTree(3), new BinaryTree(4)),
+                new BinaryTree(2, new BinaryTree(4), new BinaryTree(3)));
+        check("symmetric tree", true, BinaryTreeAlgorithms.isSymmetric(symmetric));
+        // Same values on both sides, but both 3s hang on the right
+        BinaryTree sameSideChildren = new BinaryTree(1,
+                new BinaryTree(2, null, new BinaryTree(3)),
+                new BinaryTree(2, null, new BinaryTree(3)));
+        check("same values, but not mirrored", false, BinaryTreeAlgorithms.isSymmetric(sameSideChildren));
+        check("other values on both sides", false,
+                BinaryTreeAlgorithms.isSymmetric(new BinaryTree(1, new BinaryTree(2), new BinaryTree(3))));
+        check("search tree with more than one value is not symmetric", false,
+                BinaryTreeAlgorithms.isSymmetric(perfect));
+        check("only one child is not symmetric", false, BinaryTreeAlgorithms.isSymmetric(build(10, 5)));
+        check("single node is symmetric", true, BinaryTreeAlgorithms.isSymmetric(new BinaryTree(7)));
+        check("empty tree is symmetric", true, BinaryTreeAlgorithms.isSymmetric(null));
+        BinaryTree symmetricCopy = BinaryTreeAlgorithms.copy(symmetric);
+        BinaryTreeAlgorithms.mirror(symmetricCopy);
+        check("mirror does not change a symmetric tree", true,
+                BinaryTreeAlgorithms.sameTree(symmetric, symmetricCopy));
+        // Very deep "V": one long arm to the left, one to the right
+        BinaryTree leftArm = null;
+        BinaryTree rightArm = null;
+        for (int value = 50_000; value >= 1; value--) {
+            leftArm = new BinaryTree(value, leftArm, null);
+            rightArm = new BinaryTree(value, null, rightArm);
+        }
+        BinaryTree deepV = new BinaryTree(0, leftArm, rightArm);
+        check("very deep symmetric tree", true, BinaryTreeAlgorithms.isSymmetric(deepV));
+        // Change only the last node at the bottom of the right arm
+        BinaryTree bottom = rightArm;
+        while (bottom.hasRight()) {
+            bottom = bottom.getRight();
+        }
+        bottom.setItem(-1);
+        check("very deep tree with one different value at the bottom", false,
+                BinaryTreeAlgorithms.isSymmetric(deepV));
+
         // Copy: same tree, but new nodes
         BinaryTree original = build(50, 30, 70, 20, 40, 60, 80);
         BinaryTree copied = BinaryTreeAlgorithms.copy(original);

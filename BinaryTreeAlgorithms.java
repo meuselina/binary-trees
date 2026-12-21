@@ -243,6 +243,40 @@ public class BinaryTreeAlgorithms {
         return true;
     }
 
+    // Checks if the tree is symmetric: its left half is the mirror image of
+    // its right half, so mirror would not change it. Empty trees and single
+    // nodes are symmetric.
+    // Works like sameTree, but compares the tree with its own mirror image
+    // without building it: queueB adds the children right first, so it
+    // walks through the tree as if left and right were swapped. A left child
+    // on one side therefore has to match a right child on the other side.
+    public static boolean isSymmetric(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return true;
+        }
+        Queue<BinaryTree> queueA = new ArrayDeque<>();
+        Queue<BinaryTree> queueB = new ArrayDeque<>();
+        queueA.add(tree);
+        queueB.add(tree);
+        while (!queueA.isEmpty()) {
+            BinaryTree nodeA = queueA.remove();
+            BinaryTree nodeB = queueB.remove();
+            if (nodeA.getItem() != nodeB.getItem()
+                    || nodeA.hasLeft() != nodeB.hasRight()
+                    || nodeA.hasRight() != nodeB.hasLeft()) {
+                return false;
+            }
+            addChildren(nodeA, queueA);
+            if (nodeB.hasRight()) {
+                queueB.add(nodeB.getRight());
+            }
+            if (nodeB.hasLeft()) {
+                queueB.add(nodeB.getLeft());
+            }
+        }
+        return true;
+    }
+
     // A full binary tree is a binary tree in which every node
     // has either 0 or 2 children. Visits every node with a queue,
     // so it also works for very deep trees.
