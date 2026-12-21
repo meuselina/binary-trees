@@ -108,6 +108,30 @@ public class BinaryTreeAlgorithms {
         return output.toString();
     }
 
+    // The values of the tree grouped by level: the first list holds the
+    // root, the second its children, and so on. Uses the same idea as
+    // height: at the start of each round the queue holds exactly one level.
+    // The number of lists is height + 1, an empty tree gives no list at all.
+    public static List<List<Integer>> levels(BinaryTree tree) {
+        List<List<Integer>> levels = new ArrayList<>();
+        if (tree == null || !tree.hasItem()) {
+            return levels;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            List<Integer> level = new ArrayList<>();
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                BinaryTree node = queue.remove();
+                level.add(node.getItem());
+                addChildren(node, queue);
+            }
+            levels.add(level);
+        }
+        return levels;
+    }
+
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
         if (node.hasLeft()) {
             queue.add(node.getLeft());

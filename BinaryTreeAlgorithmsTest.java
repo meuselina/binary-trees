@@ -225,6 +225,18 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.levelorder(build(50, 30, 40, 35, 70, 60)));
         check("levelorder of empty tree", "", BinaryTreeAlgorithms.levelorder(new BinaryTree()));
 
+        // Levels: the same order as levelorder, but one list per level
+        check("levels", List.of(List.of(50), List.of(30, 70), List.of(20, 40, 60, 80)),
+                BinaryTreeAlgorithms.levels(perfect));
+        check("levels with gaps", List.of(List.of(50), List.of(30, 70), List.of(40, 60), List.of(35)),
+                BinaryTreeAlgorithms.levels(build(50, 30, 40, 35, 70, 60)));
+        check("levels of a tree that is not sorted", List.of(List.of(1), List.of(2, 3), List.of(4)),
+                BinaryTreeAlgorithms.levels(notSorted));
+        check("levels of single node", List.of(List.of(7)), BinaryTreeAlgorithms.levels(new BinaryTree(7)));
+        check("levels of empty tree", List.of(), BinaryTreeAlgorithms.levels(null));
+        check("one level per node in a very deep chain", 100_000,
+                BinaryTreeAlgorithms.levels(chain(100_000)).size());
+
         // Max, and min/max when there is no value to return
         check("max of search tree", 80, BinaryTreeAlgorithms.max(perfect));
         check("max is the root if there is no right subtree", 10, BinaryTreeAlgorithms.max(lopsided));
