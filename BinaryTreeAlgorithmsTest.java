@@ -276,6 +276,15 @@ public class BinaryTreeAlgorithmsTest {
         check("size ignores duplicates", 2, BinaryTreeAlgorithms.size(duplicates));
         check("size after deleting the root", 6, BinaryTreeAlgorithms.size(withoutRoot));
 
+        // Leaves: nodes without children
+        check("leaves of perfect tree", 4, BinaryTreeAlgorithms.leaves(perfect));
+        check("leaves of empty tree", 0, BinaryTreeAlgorithms.leaves(new BinaryTree()));
+        check("leaves of null", 0, BinaryTreeAlgorithms.leaves(null));
+        check("single node is a leaf", 1, BinaryTreeAlgorithms.leaves(new BinaryTree(7)));
+        check("leaves of a tree that is not sorted", 2, BinaryTreeAlgorithms.leaves(notSorted));
+        check("a chain has one leaf", 1, BinaryTreeAlgorithms.leaves(deep));
+        check("leaves of a very deep full tree", 50_001, BinaryTreeAlgorithms.leaves(deepFull));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));

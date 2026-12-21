@@ -320,6 +320,26 @@ public class BinaryTreeAlgorithms {
         return size;
     }
 
+    // Number of leaves: nodes without any child. Empty tree: 0, single
+    // node: 1. Works like size, but only counts the nodes that add nothing
+    // to the queue. A perfect tree of height h has 2^h leaves, a chain only 1.
+    public static int leaves(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        int leaves = 0;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            if (!node.hasLeft() && !node.hasRight()) {
+                leaves++;
+            }
+            addChildren(node, queue);
+        }
+        return leaves;
+    }
+
     // A tree is balanced if, at every node, the heights of the left and the
     // right subtree differ by at most 1.
     // A balanced tree of a given height needs a minimum number of nodes. A
