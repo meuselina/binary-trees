@@ -446,6 +446,20 @@ public class BinaryTreeAlgorithmsTest {
         check("common ancestor in an empty tree throws", true,
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.lowestCommonAncestor(null, 1, 2)));
 
+        // Distance: edges between two values, via their common ancestor
+        check("distance between siblings", 2, BinaryTreeAlgorithms.distance(perfect, 20, 40));
+        check("distance across the root", 4, BinaryTreeAlgorithms.distance(perfect, 20, 80));
+        check("distance from a node to its child", 1, BinaryTreeAlgorithms.distance(perfect, 70, 60));
+        check("distance from the root to a leaf", 2, BinaryTreeAlgorithms.distance(perfect, 50, 40));
+        check("distance does not depend on the order", 3, BinaryTreeAlgorithms.distance(perfect, 70, 20));
+        check("distance from a value to itself", 0, BinaryTreeAlgorithms.distance(perfect, 30, 30));
+        check("distance to a missing value throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.distance(perfect, 20, 65)));
+        check("distance in an empty tree throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.distance(null, 1, 2)));
+        check("distance from top to bottom of a very deep tree", 100_000,
+                BinaryTreeAlgorithms.distance(deep, 1, 100_001));
+
         // Balance: same values, smallest possible height
         BinaryTree sortedInput = build(1, 2, 3, 4, 5, 6, 7);
         BinaryTree balanced = BinaryTreeAlgorithms.balance(sortedInput);

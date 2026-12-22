@@ -783,6 +783,28 @@ public class BinaryTreeAlgorithms {
         }
     }
 
+    // Number of edges between two values in a binary search tree: up from
+    // a to the lowest common ancestor, then down to b. Example: in
+    // 50 30 70 20 40, the distance from 20 to 70 is 3 (20, 30, 50, 70).
+    // A value has distance 0 to itself. Both values must be in the tree.
+    // Both paths start at the root and run together until they split at the
+    // lowest common ancestor. The shared part is counted once in each path,
+    // so it is subtracted twice: the rest are exactly the edges between a
+    // and b.
+    public static int distance(BinaryTree tree, int a, int b) {
+        List<Integer> pathA = pathTo(tree, a);
+        List<Integer> pathB = pathTo(tree, b);
+        if (pathA.isEmpty() || pathB.isEmpty()) {
+            throw new IllegalArgumentException("Both values must be in the tree.");
+        }
+        int shared = 0;
+        while (shared < pathA.size() && shared < pathB.size()
+                && pathA.get(shared).equals(pathB.get(shared))) {
+            shared++;
+        }
+        return pathA.size() + pathB.size() - 2 * shared;
+    }
+
     // All values of a binary search tree in ascending order. This is an
     // inorder traversal with our own stack instead of recursion, so it also
     // works for very deep trees.
