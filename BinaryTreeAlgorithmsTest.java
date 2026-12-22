@@ -297,6 +297,16 @@ public class BinaryTreeAlgorithmsTest {
         check("a chain has one leaf", 1, BinaryTreeAlgorithms.leaves(deep));
         check("leaves of a very deep full tree", 50_001, BinaryTreeAlgorithms.leaves(deepFull));
 
+        // Width: the largest number of nodes on one level
+        check("width of perfect tree", 4, BinaryTreeAlgorithms.width(perfect));
+        check("width of empty tree", 0, BinaryTreeAlgorithms.width(new BinaryTree()));
+        check("width of null", 0, BinaryTreeAlgorithms.width(null));
+        check("width of single node", 1, BinaryTreeAlgorithms.width(new BinaryTree(7)));
+        // notSorted has two nodes on level 1 and only one on level 2
+        check("widest level is not the last one", 2, BinaryTreeAlgorithms.width(notSorted));
+        check("width of a very deep chain", 1, BinaryTreeAlgorithms.width(deep));
+        check("width of a very deep full tree", 2, BinaryTreeAlgorithms.width(deepFull));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));

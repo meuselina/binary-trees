@@ -132,6 +132,28 @@ public class BinaryTreeAlgorithms {
         return levels;
     }
 
+    // Width of the tree: the largest number of nodes on one level. Empty
+    // tree: 0, single node: 1. A perfect tree of height h is widest at the
+    // bottom with 2^h nodes, a chain has width 1 however long it is.
+    // Uses the same level loop as levels and height, but only keeps the
+    // largest level size instead of all the values.
+    public static int width(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        int width = 0;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            int nodesOnLevel = queue.size();
+            width = Math.max(width, nodesOnLevel);
+            for (int i = 0; i < nodesOnLevel; i++) {
+                addChildren(queue.remove(), queue);
+            }
+        }
+        return width;
+    }
+
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
         if (node.hasLeft()) {
             queue.add(node.getLeft());
