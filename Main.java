@@ -31,6 +31,9 @@ public class Main {
         System.out.println("Size:           " + BinaryTreeAlgorithms.size(tree));
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
         System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
+        System.out.println("Width:          " + BinaryTreeAlgorithms.width(tree) + "   (nodes on the widest level)");
+        System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree) + "   (edges on the longest path)");
+        System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
@@ -48,6 +51,7 @@ public class Main {
         System.out.println("Rank of 45:     " + BinaryTreeAlgorithms.rank(tree, 45) + "   (values smaller than 45)");
         System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
+        System.out.println("Distance from 20 to 70: " + BinaryTreeAlgorithms.distance(tree, 20, 70));
 
         // Mirror a copy, so the original stays a search tree for the next steps
         BinaryTree mirrored = BinaryTreeAlgorithms.copy(tree);
@@ -75,6 +79,9 @@ public class Main {
         System.out.println("After inserting 65:");
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
         System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
+        System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree));
+        System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree)
+                + "   (65 is a left child, but alone on its level)");
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
