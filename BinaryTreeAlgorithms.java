@@ -1,7 +1,9 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 
 public class BinaryTreeAlgorithms {
@@ -445,6 +447,46 @@ public class BinaryTreeAlgorithms {
             addChildren(node, queue);
         }
         return leaves;
+    }
+
+    // Diameter of the tree: the number of edges on the longest path between
+    // any two nodes. Empty tree and single node: 0. In 50 30 70 20 40 60 80
+    // it is 4, for example from 20 up to 50 and down to 80.
+    // The longest path bends at some node and goes down into its left and
+    // its right subtree as far as possible. At a node, that is
+    // (height of left + 1) + (height of right + 1) edges, and the diameter is
+    // the largest of these values. The path does not have to go through the
+    // root: in a tree with a long left part and a short right part, it can
+    // bend lower down on the left.
+    // To know the heights of both children before their parent, the nodes
+    // are first listed in level order and then handled from the back: every
+    // child comes after its parent in level order, so backwards it comes
+    // first. The heights go into a map, so nothing is computed twice and no
+    // recursion is needed for very deep trees.
+    public static int diameter(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        List<BinaryTree> nodes = new ArrayList<>();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            nodes.add(node);
+            addChildren(node, queue);
+        }
+        // BinaryTree does not override equals, so the map tells nodes apart
+        // by identity, even if two of them hold the same value
+        Map<BinaryTree, Integer> heights = new HashMap<>();
+        int diameter = 0;
+        for (int i = nodes.size() - 1; i >= 0; i--) {
+            BinaryTree node = nodes.get(i);
+            int left = node.hasLeft() ? heights.get(node.getLeft()) : -1;
+            int right = node.hasRight() ? heights.get(node.getRight()) : -1;
+            diameter = Math.max(diameter, left + right + 2);
+            heights.put(node, 1 + Math.max(left, right));
+        }
+        return diameter;
     }
 
     // A tree is balanced if, at every node, the heights of the left and the

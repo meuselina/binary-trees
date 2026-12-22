@@ -321,6 +321,25 @@ public class BinaryTreeAlgorithmsTest {
         check("right view of a very deep full tree ends at the bottom", 100_000,
                 BinaryTreeAlgorithms.rightView(deepFull).get(50_000));
 
+        // Diameter: edges on the longest path between any two nodes
+        check("diameter of perfect tree", 4, BinaryTreeAlgorithms.diameter(perfect));
+        check("diameter of empty tree", 0, BinaryTreeAlgorithms.diameter(new BinaryTree()));
+        check("diameter of null", 0, BinaryTreeAlgorithms.diameter(null));
+        check("diameter of single node", 0, BinaryTreeAlgorithms.diameter(new BinaryTree(7)));
+        check("diameter of two nodes", 1, BinaryTreeAlgorithms.diameter(build(10, 5)));
+        // 4 -> 2 -> 1 -> 3
+        check("diameter of a tree that is not sorted", 3, BinaryTreeAlgorithms.diameter(notSorted));
+        // The longest path 5 -> 10 -> 20 -> 30 -> 40 -> 35 -> 33 bends at 30,
+        // below the root 50, whose right side has only one node
+        BinaryTree bendsBelowRoot = build(50, 30, 60, 20, 40, 10, 35, 45, 33, 37, 5);
+        check("longest path does not go through the root", 6,
+                BinaryTreeAlgorithms.diameter(bendsBelowRoot));
+        check("duplicate values are still different nodes", 2,
+                BinaryTreeAlgorithms.diameter(new BinaryTree(5, new BinaryTree(5), new BinaryTree(5))));
+        check("diameter of a very deep chain", 100_000, BinaryTreeAlgorithms.diameter(deep));
+        // From -1 at the top: up to 0, then down the right side to 100_000
+        check("diameter of a very deep full tree", 50_001, BinaryTreeAlgorithms.diameter(deepFull));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));
