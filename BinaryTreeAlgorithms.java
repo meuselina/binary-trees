@@ -154,6 +154,33 @@ public class BinaryTreeAlgorithms {
         return width;
     }
 
+    // The values you would see when looking at the tree from the right
+    // side: the last node of every level, from the root down. Example: for
+    // 50 30 70 20 40 60 80 it is [50, 70, 80]. A node on the left can be
+    // seen too, if nothing on its level is further to the right: in the tree
+    // 1 with children 2 and 3, where only 2 has a child 4, it is [1, 3, 4].
+    // The level loop adds the children from left to right, so the last node
+    // taken out in a round is the rightmost one of that level.
+    public static List<Integer> rightView(BinaryTree tree) {
+        List<Integer> view = new ArrayList<>();
+        if (tree == null || !tree.hasItem()) {
+            return view;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                BinaryTree node = queue.remove();
+                if (i == nodesOnLevel - 1) {
+                    view.add(node.getItem());
+                }
+                addChildren(node, queue);
+            }
+        }
+        return view;
+    }
+
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
         if (node.hasLeft()) {
             queue.add(node.getLeft());

@@ -307,6 +307,20 @@ public class BinaryTreeAlgorithmsTest {
         check("width of a very deep chain", 1, BinaryTreeAlgorithms.width(deep));
         check("width of a very deep full tree", 2, BinaryTreeAlgorithms.width(deepFull));
 
+        // Right view: the last node of every level
+        check("right view of perfect tree", List.of(50, 70, 80), BinaryTreeAlgorithms.rightView(perfect));
+        check("right view of empty tree", List.of(), BinaryTreeAlgorithms.rightView(new BinaryTree()));
+        check("right view of single node", List.of(7), BinaryTreeAlgorithms.rightView(new BinaryTree(7)));
+        check("a left node is seen if nothing is to its right", List.of(1, 3, 4),
+                BinaryTreeAlgorithms.rightView(notSorted));
+        check("right view of a chain to the left", List.of(30, 20, 10),
+                BinaryTreeAlgorithms.rightView(build(30, 20, 10)));
+        check("right view of a very deep chain has every value", 100_001,
+                BinaryTreeAlgorithms.rightView(deep).size());
+        // In deepFull the right child is always the larger, even value
+        check("right view of a very deep full tree ends at the bottom", 100_000,
+                BinaryTreeAlgorithms.rightView(deepFull).get(50_000));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));
