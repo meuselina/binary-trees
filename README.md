@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-201%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-234%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -25,6 +25,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `postorder` | Traversal: left, right, root |
 | `levelorder` | Traversal: level by level, using a queue (breadth-first search) |
 | `levels` | The values grouped by level, one list per level |
+| `rightView` | The last value of every level, what you see when looking from the right |
 | `draw` | Draws the tree as text, turned 90 degrees to the left |
 | `mirror` | Swaps the left and right subtree at every node (in place) |
 | `copy` | Deep copy with new nodes, so changing it leaves the original alone |
@@ -37,6 +38,8 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `height` | Height of the tree |
 | `size` | Number of nodes |
 | `leaves` | Number of nodes without children |
+| `width` | Largest number of nodes on one level |
+| `diameter` | Number of edges on the longest path between any two nodes, which does not have to go through the root |
 | `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) by testing that the inorder values are strictly ascending |
 | `search` | Searches for a value in a binary search tree |
 | `pathTo` | The values on the way from the root to a value, as `search` visits them |
@@ -50,13 +53,14 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `rank` | How many values are smaller than a target, the opposite of `kthSmallest` |
 | `valuesBetween` | All values in a range, skipping subtrees that cannot match |
 | `lowestCommonAncestor` | Deepest node that has both given values in its subtree |
+| `distance` | Number of edges between two values, up to their common ancestor and down again |
 | `balance` | Builds a new balanced search tree with the same values |
 
 ## Why balancing matters
 
 Inserting values in sorted order is the worst case for a search tree: every value goes to the right, and the tree becomes a long chain. Searching it is then as slow as searching a list. `balance` fixes this by taking the sorted values and always using the middle one as the next root. A chain of 100,001 nodes then has a height of only 16.
 
-All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
+All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `diameter` needs the heights of both children before their parent, so it lists the nodes in level order and handles them from the back, storing each height in a map. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
 
 ## Testing against TreeSet
 
@@ -72,7 +76,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 201 tests
+java BinaryTreeAlgorithmsTest   # 234 tests
 ```
 
 ## Example output
@@ -98,6 +102,9 @@ Levels:     [[50], [30, 70], [20, 40, 60, 80]]
 Size:           7
 Height:         2
 Leaves:         4
+Width:          4   (nodes on the widest level)
+Diameter:       4   (edges on the longest path)
+Right view:     [50, 70, 80]
 Full:           true
 Perfect:        true
 Complete:       true
@@ -115,6 +122,7 @@ Higher of 50:   60   (strictly larger)
 Rank of 45:     3   (values smaller than 45)
 Path to 40:     [50, 30, 40]
 Common ancestor of 20 and 40: 30
+Distance from 20 to 70: 3
 
 Mirrored copy (left and right swapped at every node):
 Inorder:    80 70 60 50 40 30 20   (now descending)
@@ -136,6 +144,8 @@ Symmetric:      true
 After inserting 65:
 Height:         3
 Leaves:         4
+Diameter:       5
+Right view:     [50, 70, 80, 65]   (65 is a left child, but alone on its level)
 Full:           false
 Perfect:        false
 Complete:       false
@@ -169,7 +179,7 @@ Balanced:       true
 
 ```
 $ java BinaryTreeAlgorithmsTest
-201 tests passed, 0 failed.
+234 tests passed, 0 failed.
 ```
 
 ## Files
@@ -179,7 +189,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs the algorithms |
-| `BinaryTreeAlgorithmsTest.java` | 201 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy, symmetric trees that differ only at the bottom) and a random comparison with `java.util.TreeSet` |
+| `BinaryTreeAlgorithmsTest.java` | 234 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy, symmetric trees that differ only at the bottom, a longest path that bends below the root) and a random comparison with `java.util.TreeSet` |
 
 ## Built with
 
