@@ -572,6 +572,23 @@ public class BinaryTreeAlgorithmsTest {
         check("copy of empty tree", true, BinaryTreeAlgorithms.copy(new BinaryTree()) == null);
         check("copy of a very deep tree", true, BinaryTreeAlgorithms.sameTree(deep, BinaryTreeAlgorithms.copy(deep)));
 
+        // Draw: the root is on the left, larger values above it, and every
+        // level is indented by four more spaces
+        check("draw a perfect tree",
+                "        80\n    70\n        60\n50\n        40\n    30\n        20\n",
+                BinaryTreeAlgorithms.draw(perfect));
+        check("draw a single node", "7\n", BinaryTreeAlgorithms.draw(new BinaryTree(7)));
+        check("draw an empty tree", "", BinaryTreeAlgorithms.draw(new BinaryTree()));
+        check("draw null", "", BinaryTreeAlgorithms.draw(null));
+        // Only right children: every value is one line higher and further in
+        check("draw a chain to the right", "        3\n    2\n1\n", BinaryTreeAlgorithms.draw(chain(3)));
+        // draw does not sort: in notSorted, 3 is the right child, so it is on top
+        check("draw a tree that is not sorted", "    3\n1\n    2\n        4\n",
+                BinaryTreeAlgorithms.draw(notSorted));
+        // One line per node, so the drawing always has size lines
+        check("draw has one line per node", 7,
+                (int) BinaryTreeAlgorithms.draw(perfect).lines().count());
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
