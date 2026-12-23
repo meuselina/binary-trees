@@ -44,6 +44,18 @@ public class BinaryTreeAlgorithmsTest {
         return tree;
     }
 
+    // Turns the output of a traversal like " 50 30 20" back into numbers.
+    // trim removes the space at the start, so split does not return an
+    // empty first part.
+    private static int[] valuesOf(String traversal) {
+        String[] parts = traversal.trim().split(" ");
+        int[] values = new int[parts.length];
+        for (int i = 0; i < parts.length; i++) {
+            values[i] = Integer.parseInt(parts[i]);
+        }
+        return values;
+    }
+
     // Runs the action and reports whether it threw an IllegalArgumentException.
     private static boolean throwsIllegalArgument(Runnable action) {
         try {
@@ -640,6 +652,26 @@ public class BinaryTreeAlgorithmsTest {
         // One line per node, so the drawing always has size lines
         check("draw has one line per node", 7,
                 (int) BinaryTreeAlgorithms.draw(perfect).lines().count());
+
+        // Inserting the preorder values of a search tree into an empty tree
+        // builds exactly the same tree again: every value comes before all
+        // values below it, so its parent is always there already. The inorder
+        // values are sorted, so inserting them only gives a chain.
+        check("preorder rebuilds the same search tree", true,
+                BinaryTreeAlgorithms.sameTree(perfect, build(valuesOf(BinaryTreeAlgorithms.preorder(perfect)))));
+        check("inorder does not rebuild the same tree", false,
+                BinaryTreeAlgorithms.sameTree(perfect, build(valuesOf(BinaryTreeAlgorithms.inorder(perfect)))));
+        Random random = new Random(7);
+        boolean allRebuilt = true;
+        for (int round = 0; round < 100; round++) {
+            BinaryTree randomTree = null;
+            for (int i = 0; i < 50; i++) {
+                randomTree = BinaryTreeAlgorithms.insert(randomTree, random.nextInt(1000));
+            }
+            BinaryTree rebuilt = build(valuesOf(BinaryTreeAlgorithms.preorder(randomTree)));
+            allRebuilt = allRebuilt && BinaryTreeAlgorithms.sameTree(randomTree, rebuilt);
+        }
+        check("preorder rebuilds 100 random search trees", true, allRebuilt);
 
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
