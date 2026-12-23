@@ -547,14 +547,26 @@ public class BinaryTreeAlgorithms {
     // Comparing a node only with its direct children is not enough. Instead,
     // the inorder traversal (left, root, right) is used: it lists the values
     // in strictly ascending order exactly when the rule holds everywhere.
-    // toSortedList does that traversal with a loop, so this also works for
-    // very deep trees.
+    // It is the same loop as in toSortedList, but it only remembers the
+    // previous value instead of collecting all of them, and it stops at the
+    // first value that is not larger. A mistake near the start of the order
+    // is found without visiting the rest of the tree.
     public static boolean isSearchTree(BinaryTree tree) {
-        List<Integer> values = toSortedList(tree);
-        for (int i = 1; i < values.size(); i++) {
-            if (values.get(i - 1) >= values.get(i)) {
+        // Integer, so that "no previous value yet" can be null
+        Integer previous = null;
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        BinaryTree node = tree;
+        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
+            while (node != null && node.hasItem()) {
+                stack.push(node);
+                node = node.getLeft();
+            }
+            node = stack.pop();
+            if (previous != null && previous >= node.getItem()) {
                 return false;
             }
+            previous = node.getItem();
+            node = node.getRight();
         }
         return true;
     }

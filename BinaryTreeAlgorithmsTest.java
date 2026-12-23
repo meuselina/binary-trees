@@ -281,6 +281,17 @@ public class BinaryTreeAlgorithmsTest {
         deep.getRight().setItem(0);
         check("mistake near the top of a very deep tree", false, BinaryTreeAlgorithms.isSearchTree(deep));
         deep.getRight().setItem(2);
+        // The same mistake at the very end of the order: the last node of the
+        // chain gets a value that is smaller than the one above it
+        BinaryTree last = deep;
+        while (last.hasRight()) {
+            last = last.getRight();
+        }
+        last.setItem(5);
+        check("mistake at the bottom of a very deep tree", false, BinaryTreeAlgorithms.isSearchTree(deep));
+        last.setItem(100_001);
+        check("very deep tree is a search tree again", true, BinaryTreeAlgorithms.isSearchTree(deep));
+        check("single node is a search tree", true, BinaryTreeAlgorithms.isSearchTree(new BinaryTree(7)));
 
         // Size
         check("size", 7, BinaryTreeAlgorithms.size(perfect));
