@@ -351,6 +351,25 @@ public class BinaryTreeAlgorithmsTest {
         // From -1 at the top: up to 0, then down the right side to 100_000
         check("diameter of a very deep full tree", 50_001, BinaryTreeAlgorithms.diameter(deepFull));
 
+        // Path sum: the paths of perfect add up to 100, 120, 180 and 200
+        check("path sum 50 30 20", true, BinaryTreeAlgorithms.hasPathSum(perfect, 100));
+        check("path sum 50 70 80", true, BinaryTreeAlgorithms.hasPathSum(perfect, 200));
+        check("no path with this sum", false, BinaryTreeAlgorithms.hasPathSum(perfect, 150));
+        // 50 + 30 = 80, but 30 is no leaf, so that path does not count
+        check("path must end at a leaf", false, BinaryTreeAlgorithms.hasPathSum(perfect, 80));
+        check("root alone is no path in a bigger tree", false, BinaryTreeAlgorithms.hasPathSum(perfect, 50));
+        check("single node is its own path", true, BinaryTreeAlgorithms.hasPathSum(new BinaryTree(7), 7));
+        check("empty tree has no path", false, BinaryTreeAlgorithms.hasPathSum(null, 0));
+        check("negative values", true,
+                BinaryTreeAlgorithms.hasPathSum(new BinaryTree(1, new BinaryTree(-2), new BinaryTree(3)), -1));
+        // 2 * Integer.MAX_VALUE does not fit into an int, but into a long
+        BinaryTree twoLarge = new BinaryTree(Integer.MAX_VALUE, null, new BinaryTree(Integer.MAX_VALUE));
+        check("path sum larger than an int", true,
+                BinaryTreeAlgorithms.hasPathSum(twoLarge, 2L * Integer.MAX_VALUE));
+        // 1 + 2 + ... + 100_000 = 100_000 * 100_001 / 2
+        check("path sum of a very deep chain", true,
+                BinaryTreeAlgorithms.hasPathSum(chain(100_000), 100_000L * 100_001 / 2));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));

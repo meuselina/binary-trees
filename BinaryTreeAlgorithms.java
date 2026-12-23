@@ -489,6 +489,40 @@ public class BinaryTreeAlgorithms {
         return diameter;
     }
 
+    // Checks if there is a path from the root down to a leaf whose values add
+    // up to the target. Example: in 50 30 70 20 40, the path 50, 30, 20 adds
+    // up to 100, so hasPathSum(tree, 100) is true. The path has to end at a
+    // leaf: 50 + 30 = 80 is not enough, because 30 still has children.
+    // An empty tree has no path at all, so the answer is false.
+    // The two queues move in step, like in copy: the sum taken from "sums"
+    // is the sum of the path from the root down to the node taken from
+    // "nodes". The sums are long, so adding many large ints cannot overflow.
+    public static boolean hasPathSum(BinaryTree tree, long target) {
+        if (tree == null || !tree.hasItem()) {
+            return false;
+        }
+        Queue<BinaryTree> nodes = new ArrayDeque<>();
+        Queue<Long> sums = new ArrayDeque<>();
+        nodes.add(tree);
+        sums.add((long) tree.getItem());
+        while (!nodes.isEmpty()) {
+            BinaryTree node = nodes.remove();
+            long sum = sums.remove();
+            if (!node.hasLeft() && !node.hasRight() && sum == target) {
+                return true;
+            }
+            if (node.hasLeft()) {
+                nodes.add(node.getLeft());
+                sums.add(sum + node.getLeft().getItem());
+            }
+            if (node.hasRight()) {
+                nodes.add(node.getRight());
+                sums.add(sum + node.getRight().getItem());
+            }
+        }
+        return false;
+    }
+
     // A tree is balanced if, at every node, the heights of the left and the
     // right subtree differ by at most 1.
     // A balanced tree of a given height needs a minimum number of nodes. A
