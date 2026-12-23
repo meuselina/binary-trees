@@ -52,6 +52,10 @@ public class Main {
         System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
         System.out.println("Distance from 20 to 70: " + BinaryTreeAlgorithms.distance(tree, 20, 70));
+        System.out.println("Path sum 100:   " + BinaryTreeAlgorithms.hasPathSum(tree, 100) + "   (50 + 30 + 20)");
+        System.out.println("Path sum 80:    " + BinaryTreeAlgorithms.hasPathSum(tree, 80) + "   (50 + 30 does not end at a leaf)");
+        BinaryTree leftHalf = new BinaryTree(30, new BinaryTree(20), new BinaryTree(40));
+        System.out.println("Contains 30 20 40 as a subtree: " + BinaryTreeAlgorithms.isSubtree(tree, leftHalf));
 
         // Mirror a copy, so the original stays a search tree for the next steps
         BinaryTree mirrored = BinaryTreeAlgorithms.copy(tree);
