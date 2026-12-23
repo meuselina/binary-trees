@@ -294,6 +294,33 @@ public class BinaryTreeAlgorithms {
         return true;
     }
 
+    // Checks if "part" appears somewhere in "tree" as a whole subtree: one
+    // node of the tree together with everything below it is the same tree as
+    // part, as sameTree defines it. Example: in 50 30 70 20 40, the tree
+    // 30 20 40 is a subtree, but 30 20 alone is not, because 30 also has
+    // the child 40 there. An empty part is a subtree of every tree.
+    // Visits every node of the tree with a queue and compares from there.
+    // sameTree stops at the first difference, usually already at the first
+    // value, so most of these comparisons are very short.
+    public static boolean isSubtree(BinaryTree tree, BinaryTree part) {
+        if (part == null || !part.hasItem()) {
+            return true;
+        }
+        if (tree == null || !tree.hasItem()) {
+            return false;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            if (sameTree(node, part)) {
+                return true;
+            }
+            addChildren(node, queue);
+        }
+        return false;
+    }
+
     // Checks if the tree is symmetric: its left half is the mirror image of
     // its right half, so mirror would not change it. Empty trees and single
     // nodes are symmetric.

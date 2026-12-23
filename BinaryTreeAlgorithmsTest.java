@@ -602,6 +602,28 @@ public class BinaryTreeAlgorithmsTest {
         check("copy of empty tree", true, BinaryTreeAlgorithms.copy(new BinaryTree()) == null);
         check("copy of a very deep tree", true, BinaryTreeAlgorithms.sameTree(deep, BinaryTreeAlgorithms.copy(deep)));
 
+        // Subtree: one node with everything below it must match exactly
+        check("left half is a subtree", true, BinaryTreeAlgorithms.isSubtree(perfect, build(30, 20, 40)));
+        check("a leaf is a subtree", true, BinaryTreeAlgorithms.isSubtree(perfect, new BinaryTree(80)));
+        check("a tree is a subtree of itself", true, BinaryTreeAlgorithms.isSubtree(perfect, perfect));
+        // 30 has two children in perfect, so 30 with only 20 below it is no match
+        check("part of a subtree is not enough", false, BinaryTreeAlgorithms.isSubtree(perfect, build(30, 20)));
+        check("other value at the bottom", false, BinaryTreeAlgorithms.isSubtree(perfect, build(30, 20, 45)));
+        check("larger tree is no subtree", false, BinaryTreeAlgorithms.isSubtree(build(30, 20, 40), perfect));
+        check("empty part is a subtree", true, BinaryTreeAlgorithms.isSubtree(perfect, null));
+        check("empty tree object is a subtree", true, BinaryTreeAlgorithms.isSubtree(perfect, new BinaryTree()));
+        check("empty tree has no subtree with values", false,
+                BinaryTreeAlgorithms.isSubtree(null, new BinaryTree(1)));
+        // In notSorted, 4 is the left child of 2. The same values with 4 on
+        // the right have a different shape.
+        check("subtree of a tree that is not sorted", true,
+                BinaryTreeAlgorithms.isSubtree(notSorted, new BinaryTree(2, new BinaryTree(4), null)));
+        check("same values, other shape", false,
+                BinaryTreeAlgorithms.isSubtree(notSorted, new BinaryTree(2, null, new BinaryTree(4))));
+        BinaryTree lastThree = new BinaryTree(99_998, null, new BinaryTree(99_999, null, new BinaryTree(100_000)));
+        check("subtree at the bottom of a very deep chain", true,
+                BinaryTreeAlgorithms.isSubtree(chain(100_000), lastThree));
+
         // Draw: the root is on the left, larger values above it, and every
         // level is indented by four more spaces
         check("draw a perfect tree",
