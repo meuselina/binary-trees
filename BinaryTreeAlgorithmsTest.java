@@ -249,6 +249,20 @@ public class BinaryTreeAlgorithmsTest {
         check("one level per node in a very deep chain", 100_000,
                 BinaryTreeAlgorithms.levels(chain(100_000)).size());
 
+        // Zigzag: every second level from right to left
+        check("zigzag levels", List.of(List.of(50), List.of(70, 30), List.of(20, 40, 60, 80)),
+                BinaryTreeAlgorithms.zigzagLevels(perfect));
+        check("zigzag levels with gaps", List.of(List.of(50), List.of(70, 30), List.of(40, 60), List.of(35)),
+                BinaryTreeAlgorithms.zigzagLevels(build(50, 30, 40, 35, 70, 60)));
+        // Level 3 goes from right to left again
+        check("zigzag turns every second level", List.of(List.of(4), List.of(6, 2), List.of(1, 3, 5, 7), List.of(8, 0)),
+                BinaryTreeAlgorithms.zigzagLevels(build(4, 2, 6, 1, 3, 5, 7, 0, 8)));
+        check("zigzag of single node", List.of(List.of(7)), BinaryTreeAlgorithms.zigzagLevels(new BinaryTree(7)));
+        check("zigzag of empty tree", List.of(), BinaryTreeAlgorithms.zigzagLevels(null));
+        // A level with one value looks the same in both directions
+        check("zigzag of a chain is the same as levels", BinaryTreeAlgorithms.levels(chain(1_000)),
+                BinaryTreeAlgorithms.zigzagLevels(chain(1_000)));
+
         // Max, and min/max when there is no value to return
         check("max of search tree", 80, BinaryTreeAlgorithms.max(perfect));
         check("max is the root if there is no right subtree", 10, BinaryTreeAlgorithms.max(lopsided));

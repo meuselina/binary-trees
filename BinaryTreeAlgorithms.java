@@ -135,6 +135,22 @@ public class BinaryTreeAlgorithms {
         return levels;
     }
 
+    // Zigzag level order: like levels, but every second level is read from
+    // right to left. The root level goes from left to right, the next one
+    // back from right to left, and so on. Example: 50 30 70 20 40 60 80
+    // gives [[50], [70, 30], [20, 40, 60, 80]].
+    // Builds the normal levels first and turns around the lists at odd
+    // positions (1, 3, 5, ...). The queue in levels has to add the children
+    // from left to right anyway, so changing the direction afterwards is
+    // simpler than changing it while visiting.
+    public static List<List<Integer>> zigzagLevels(BinaryTree tree) {
+        List<List<Integer>> levels = levels(tree);
+        for (int i = 1; i < levels.size(); i += 2) {
+            Collections.reverse(levels.get(i));
+        }
+        return levels;
+    }
+
     // Width of the tree: the largest number of nodes on one level. Empty
     // tree: 0, single node: 1. A perfect tree of height h is widest at the
     // bottom with 2^h nodes, a chain has width 1 however long it is.
