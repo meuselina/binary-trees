@@ -382,6 +382,39 @@ public class BinaryTreeAlgorithmsTest {
         check("path sum of a very deep chain", true,
                 BinaryTreeAlgorithms.hasPathSum(chain(100_000), 100_000L * 100_001 / 2));
 
+        // Root to leaf paths, from the leftmost leaf to the rightmost one
+        check("paths of perfect tree",
+                List.of(List.of(50, 30, 20), List.of(50, 30, 40), List.of(50, 70, 60), List.of(50, 70, 80)),
+                BinaryTreeAlgorithms.rootToLeafPaths(perfect));
+        check("paths of a tree that is not sorted", List.of(List.of(1, 2, 4), List.of(1, 3)),
+                BinaryTreeAlgorithms.rootToLeafPaths(notSorted));
+        check("path of single node", List.of(List.of(7)), BinaryTreeAlgorithms.rootToLeafPaths(new BinaryTree(7)));
+        check("paths of empty tree", List.of(), BinaryTreeAlgorithms.rootToLeafPaths(null));
+        check("paths of empty tree object", List.of(), BinaryTreeAlgorithms.rootToLeafPaths(new BinaryTree()));
+        // Equal values are still different nodes, so both paths are listed
+        check("paths with equal values",
+                List.of(List.of(5, 5), List.of(5, 5)),
+                BinaryTreeAlgorithms.rootToLeafPaths(new BinaryTree(5, new BinaryTree(5), new BinaryTree(5))));
+        BinaryTree uneven = build(50, 30, 70, 20, 25, 80);
+        check("one path per leaf", BinaryTreeAlgorithms.leaves(uneven),
+                BinaryTreeAlgorithms.rootToLeafPaths(uneven).size());
+        check("paths of different lengths", List.of(List.of(50, 30, 20, 25), List.of(50, 70, 80)),
+                BinaryTreeAlgorithms.rootToLeafPaths(uneven));
+        // The sums of the paths are exactly the targets hasPathSum accepts
+        boolean sumsMatch = true;
+        for (List<Integer> path : BinaryTreeAlgorithms.rootToLeafPaths(perfect)) {
+            long sum = 0;
+            for (int value : path) {
+                sum += value;
+            }
+            sumsMatch = sumsMatch && BinaryTreeAlgorithms.hasPathSum(perfect, sum);
+        }
+        check("every path sum is found by hasPathSum", true, sumsMatch);
+        List<List<Integer>> deepPaths = BinaryTreeAlgorithms.rootToLeafPaths(chain(100_000));
+        check("very deep chain has one path", 1, deepPaths.size());
+        check("path of a very deep chain ends at the last value", 100_000,
+                deepPaths.get(0).get(deepPaths.get(0).size() - 1));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));

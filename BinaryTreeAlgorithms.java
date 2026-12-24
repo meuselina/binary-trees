@@ -1,5 +1,6 @@
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
@@ -548,6 +549,49 @@ public class BinaryTreeAlgorithms {
             }
         }
         return false;
+    }
+
+    // All paths from the root down to a leaf, from the leftmost leaf to the
+    // rightmost one. Example: 50 30 70 20 40 gives [[50, 30, 20],
+    // [50, 30, 40], [50, 70]]. There is one path per leaf, so the number of
+    // lists is the same as leaves. An empty tree has no path at all.
+    // hasPathSum is true exactly when one of these paths adds up to the
+    // target, but it does not need to build them.
+    // A stack visits the nodes in preorder, so the leaves come out from left
+    // to right. Every node remembers its parent in a map. At a leaf, the way
+    // back up to the root is the path, only in the wrong order, so it is
+    // reversed. No path has to be copied at every node, which would be slow
+    // for long paths, and there is no recursion for very deep trees.
+    public static List<List<Integer>> rootToLeafPaths(BinaryTree tree) {
+        List<List<Integer>> paths = new ArrayList<>();
+        if (tree == null || !tree.hasItem()) {
+            return paths;
+        }
+        // Compared by identity, like the heights in diameter
+        Map<BinaryTree, BinaryTree> parents = new HashMap<>();
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        stack.push(tree);
+        while (!stack.isEmpty()) {
+            BinaryTree node = stack.pop();
+            if (!node.hasLeft() && !node.hasRight()) {
+                List<Integer> path = new ArrayList<>();
+                for (BinaryTree up = node; up != null; up = parents.get(up)) {
+                    path.add(up.getItem());
+                }
+                Collections.reverse(path);
+                paths.add(path);
+            }
+            // Right first, so the left child is on top of the stack
+            if (node.hasRight()) {
+                parents.put(node.getRight(), node);
+                stack.push(node.getRight());
+            }
+            if (node.hasLeft()) {
+                parents.put(node.getLeft(), node);
+                stack.push(node.getLeft());
+            }
+        }
+        return paths;
     }
 
     // A tree is balanced if, at every node, the heights of the left and the
