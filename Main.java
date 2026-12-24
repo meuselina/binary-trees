@@ -27,6 +27,7 @@ public class Main {
         System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(tree));
         System.out.println("Levelorder:" + BinaryTreeAlgorithms.levelorder(tree));
         System.out.println("Levels:     " + BinaryTreeAlgorithms.levels(tree));
+        System.out.println("Zigzag:     " + BinaryTreeAlgorithms.zigzagLevels(tree) + "   (second level from the right)");
         System.out.println();
         System.out.println("Size:           " + BinaryTreeAlgorithms.size(tree));
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
@@ -54,6 +55,7 @@ public class Main {
         System.out.println("Distance from 20 to 70: " + BinaryTreeAlgorithms.distance(tree, 20, 70));
         System.out.println("Path sum 100:   " + BinaryTreeAlgorithms.hasPathSum(tree, 100) + "   (50 + 30 + 20)");
         System.out.println("Path sum 80:    " + BinaryTreeAlgorithms.hasPathSum(tree, 80) + "   (50 + 30 does not end at a leaf)");
+        System.out.println("Root to leaf paths: " + BinaryTreeAlgorithms.rootToLeafPaths(tree));
         BinaryTree leftHalf = new BinaryTree(30, new BinaryTree(20), new BinaryTree(40));
         System.out.println("Contains 30 20 40 as a subtree: " + BinaryTreeAlgorithms.isSubtree(tree, leftHalf));
 
@@ -67,6 +69,13 @@ public class Main {
         System.out.println("Same as original: " + BinaryTreeAlgorithms.sameTree(tree, mirrored));
         BinaryTreeAlgorithms.mirror(mirrored);
         System.out.println("Mirrored twice, same as original: " + BinaryTreeAlgorithms.sameTree(tree, mirrored));
+
+        // trim changes the tree in place, so it also works on a copy
+        BinaryTree trimmed = BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(tree), 35, 65);
+        System.out.println();
+        System.out.println("Trimmed copy, only the values from 35 to 65:");
+        System.out.print(BinaryTreeAlgorithms.draw(trimmed));
+        System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(trimmed));
 
         // A tree whose left half is the mirror image of its right half
         BinaryTree symmetric = new BinaryTree(1,
