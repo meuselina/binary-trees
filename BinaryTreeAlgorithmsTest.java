@@ -750,6 +750,26 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("preorder rebuilds 100 random search trees", true, allRebuilt);
 
+        // trim must keep exactly the values that TreeSet.subSet keeps, and
+        // the result must still follow the search tree rule
+        boolean allTrimmed = true;
+        for (int round = 0; round < 100; round++) {
+            BinaryTree randomTree = null;
+            TreeSet<Integer> expected = new TreeSet<>();
+            for (int i = 0; i < 50; i++) {
+                int value = random.nextInt(1000);
+                randomTree = BinaryTreeAlgorithms.insert(randomTree, value);
+                expected.add(value);
+            }
+            int from = random.nextInt(1000);
+            int to = from + random.nextInt(500);
+            BinaryTree trimmed = BinaryTreeAlgorithms.trim(randomTree, from, to);
+            List<Integer> kept = new ArrayList<>(expected.subSet(from, true, to, true));
+            allTrimmed = allTrimmed && kept.equals(BinaryTreeAlgorithms.toSortedList(trimmed))
+                    && BinaryTreeAlgorithms.isSearchTree(trimmed);
+        }
+        check("trim matches TreeSet.subSet on 100 random trees", true, allTrimmed);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
