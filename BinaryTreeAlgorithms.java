@@ -977,6 +977,50 @@ public class BinaryTreeAlgorithms {
         return values;
     }
 
+    // Removes every value outside the range from "from" to "to" (both
+    // included) from a binary search tree and returns the new root, or null
+    // if no value is left. Example: trimming 50 30 70 20 40 60 80 to 35..65
+    // keeps 40, 50 and 60. The tree is changed in place, like delete, so
+    // always keep using the returned root. Call copy first to keep the
+    // original.
+    // Uses the search tree rule instead of deleting the values one by one:
+    // 1. As long as the root is too small, the new root can only be on its
+    //    right, and if it is too large, only on its left.
+    // 2. Everything on the left of the new root is smaller than it, so it
+    //    cannot be too large there. If a left child is too small, the child
+    //    and its whole left subtree go, but its right subtree may still hold
+    //    values in the range, so it moves up into the child's place.
+    // 3. The right side is the mirror image of the left side.
+    // Each step goes one level down, so this also works for very deep trees.
+    public static BinaryTree trim(BinaryTree tree, int from, int to) {
+        while (tree != null && tree.hasItem()
+                && (tree.getItem() < from || tree.getItem() > to)) {
+            tree = tree.getItem() < from ? tree.getRight() : tree.getLeft();
+        }
+        if (tree == null || !tree.hasItem()) {
+            return null;
+        }
+        BinaryTree node = tree;
+        while (node.hasLeft()) {
+            BinaryTree left = node.getLeft();
+            if (left.getItem() < from) {
+                node.setLeft(left.getRight());
+            } else {
+                node = left;
+            }
+        }
+        node = tree;
+        while (node.hasRight()) {
+            BinaryTree right = node.getRight();
+            if (right.getItem() > to) {
+                node.setRight(right.getLeft());
+            } else {
+                node = right;
+            }
+        }
+        return tree;
+    }
+
     // Returns a new balanced search tree with the same values. The original
     // tree is not changed. Sorted input makes a search tree as slow as a
     // list; after balancing, search needs about log2(n) steps again.

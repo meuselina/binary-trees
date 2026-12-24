@@ -414,6 +414,36 @@ public class BinaryTreeAlgorithmsTest {
         check("range without values", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 41, 49));
         check("limits in the wrong order", List.of(), BinaryTreeAlgorithms.valuesBetween(perfect, 60, 30));
         check("range of empty tree", List.of(), BinaryTreeAlgorithms.valuesBetween(null, 1, 10));
+
+        // trim changes the tree, so every check works on its own copy
+        check("trim keeps the values in the range", " 40 50 60",
+                BinaryTreeAlgorithms.inorder(BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 35, 65)));
+        check("trim keeps the root if it is in the range", 50,
+                BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 35, 65).getItem());
+        // 50 and everything on its left are too small, so 70 is the new root
+        check("trim with a new root on the right", 70,
+                BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 55, 100).getItem());
+        check("trim with a new root on the left", " 30 20",
+                BinaryTreeAlgorithms.preorder(BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 0, 30)));
+        check("trim to the whole range changes nothing", true,
+                BinaryTreeAlgorithms.sameTree(perfect,
+                        BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 20, 80)));
+        check("trim to a single value", " 40",
+                BinaryTreeAlgorithms.preorder(BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 40, 40)));
+        check("trim without values in the range", true,
+                BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 41, 49) == null);
+        check("trim with limits in the wrong order", true,
+                BinaryTreeAlgorithms.trim(BinaryTreeAlgorithms.copy(perfect), 60, 30) == null);
+        check("trim an empty tree", true, BinaryTreeAlgorithms.trim(null, 1, 10) == null);
+        check("trim an empty tree object", true, BinaryTreeAlgorithms.trim(new BinaryTree(), 1, 10) == null);
+        // 40 is too small, but its right child 45 is in the range and moves up
+        check("trim keeps the right subtree of a removed left child", " 45 50",
+                BinaryTreeAlgorithms.inorder(BinaryTreeAlgorithms.trim(build(50, 40, 45), 42, 60)));
+        check("trimmed tree is still a search tree", true,
+                BinaryTreeAlgorithms.isSearchTree(BinaryTreeAlgorithms.trim(build(50, 30, 70, 20, 40, 35, 45, 60, 65), 33, 62)));
+        BinaryTree trimmedChain = BinaryTreeAlgorithms.trim(chain(100_000), 50_001, 100_000);
+        check("trim the lower half of a deep chain", 50_000, BinaryTreeAlgorithms.size(trimmedChain));
+        check("trimmed deep chain starts at the first kept value", 50_001, trimmedChain.getItem());
         check("range at the bottom of a very deep tree", List.of(99_999, 100_000, 100_001),
                 BinaryTreeAlgorithms.valuesBetween(deep, 99_999, 200_000));
         check("whole range of a very deep tree", 100_001,
