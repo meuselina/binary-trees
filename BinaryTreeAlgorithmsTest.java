@@ -519,6 +519,24 @@ public class BinaryTreeAlgorithmsTest {
         check("higher of the maximum", true, BinaryTreeAlgorithms.higher(perfect, 80) == null);
         check("lower and higher of empty tree", true,
                 BinaryTreeAlgorithms.lower(null, 5) == null && BinaryTreeAlgorithms.higher(new BinaryTree(), 5) == null);
+
+        // Closest: the floor or the ceiling, whichever is nearer
+        check("closest to a value in the tree", 60, BinaryTreeAlgorithms.closest(perfect, 60));
+        check("closest is the floor", 40, BinaryTreeAlgorithms.closest(perfect, 42));
+        check("closest is the ceiling", 50, BinaryTreeAlgorithms.closest(perfect, 48));
+        // 45 is 5 away from 40 and from 50
+        check("closest on a tie is the smaller value", 40, BinaryTreeAlgorithms.closest(perfect, 45));
+        check("closest below the minimum", 20, BinaryTreeAlgorithms.closest(perfect, -1000));
+        check("closest above the maximum", 80, BinaryTreeAlgorithms.closest(perfect, 1000));
+        // 51 is closer to the root 50 than to 60, which is found further down
+        check("closest can be higher up in the tree", 50, BinaryTreeAlgorithms.closest(perfect, 51));
+        check("closest of empty tree", true, BinaryTreeAlgorithms.closest(new BinaryTree(), 5) == null);
+        check("closest of null", true, BinaryTreeAlgorithms.closest(null, 5) == null);
+        // The distance from MIN_VALUE to MAX_VALUE does not fit into an int
+        check("closest without overflow", Integer.MAX_VALUE,
+                BinaryTreeAlgorithms.closest(build(Integer.MAX_VALUE), Integer.MIN_VALUE));
+        check("closest between the int limits", Integer.MIN_VALUE,
+                BinaryTreeAlgorithms.closest(build(Integer.MIN_VALUE, Integer.MAX_VALUE), -1));
         check("higher in a very deep tree", 100_001, BinaryTreeAlgorithms.higher(deep, 100_000));
 
         // k-th smallest value, counting from 1

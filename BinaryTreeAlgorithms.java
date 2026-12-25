@@ -895,6 +895,33 @@ public class BinaryTreeAlgorithms {
         return best;
     }
 
+    // The value in a binary search tree that is closest to the target, or
+    // null for an empty tree. If two values are equally close, the smaller
+    // one wins. Example: in 20 30 40, the closest value to 33 is 30, and to
+    // 35 it is also 30 (35 is just as far from 30 as from 40).
+    // The answer is always the floor or the ceiling of the target, so a
+    // single walk down like in search is enough: every node on the way is a
+    // candidate, and the search tree rule says which side can hold a closer
+    // one. The distances are long, because the distance from
+    // Integer.MIN_VALUE to Integer.MAX_VALUE does not fit into an int.
+    public static Integer closest(BinaryTree tree, int target) {
+        Integer best = null;
+        long bestDistance = Long.MAX_VALUE;
+        while (tree != null && tree.hasItem()) {
+            int value = tree.getItem();
+            long distance = Math.abs((long) value - target);
+            if (distance < bestDistance || (distance == bestDistance && value < best)) {
+                best = value;
+                bestDistance = distance;
+            }
+            if (value == target) {
+                return value;
+            }
+            tree = value > target ? tree.getLeft() : tree.getRight();
+        }
+        return best;
+    }
+
     // Lowest common ancestor of two values in a binary search tree: the
     // deepest node that has both values in its subtree. A node counts as its
     // own ancestor. Both values must be in the tree.
