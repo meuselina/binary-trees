@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
@@ -1145,6 +1146,74 @@ public class BinaryTreeAlgorithms {
             }
         }
         return tree;
+    }
+
+    // Builds the one binary tree that has the given preorder and inorder
+    // values. It does not have to be a search tree: for a search tree, the
+    // preorder alone is enough (insert the values one by one), but for any
+    // other tree, the shape is only clear with both lists. Example: preorder
+    // [1, 2, 4, 3] and inorder [4, 2, 1, 3] give 1 with the children 2 and
+    // 3, and 4 as the left child of 2.
+    // The values must be different from each other, otherwise there can be
+    // more than one tree. Lists of different length, repeated values and
+    // lists that do not belong to the same tree throw an
+    // IllegalArgumentException. Two empty lists give null.
+    // Idea: preorder says which node comes next, inorder says where it goes.
+    // The stack holds the nodes on the way down whose left side may still
+    // get values. "next" points to the first inorder value that is not
+    // placed yet.
+    // 1. If the node on top of the stack is not that inorder value yet, the
+    //    inorder still has to visit something on its left first, so the new
+    //    value is its left child.
+    // 2. Otherwise, the left side of that node is done. Inorder now visits
+    //    it and maybe some of the nodes above it, so they come off the stack
+    //    as long as they are next in inorder. The new value is the right
+    //    child of the last one taken off.
+    // This uses no recursion, so it also works for very deep trees.
+    public static BinaryTree fromPreorderAndInorder(List<Integer> preorder, List<Integer> inorder) {
+        if (preorder.size() != inorder.size()) {
+            throw new IllegalArgumentException("Both lists must have the same length.");
+        }
+        if (new HashSet<>(preorder).size() != preorder.size()) {
+            throw new IllegalArgumentException("The values must be different from each other.");
+        }
+        if (preorder.isEmpty()) {
+            return null;
+        }
+        BinaryTree root = new BinaryTree(preorder.get(0));
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        stack.push(root);
+        int next = 0;
+        for (int i = 1; i < preorder.size(); i++) {
+            BinaryTree child = new BinaryTree(preorder.get(i));
+            BinaryTree node = stack.peek();
+            if (next >= inorder.size() || node.getItem() != inorder.get(next)) {
+                node.setLeft(child);
+            } else {
+                while (!stack.isEmpty() && next < inorder.size()
+                        && stack.peek().getItem() == inorder.get(next)) {
+                    node = stack.pop();
+                    next++;
+                }
+                node.setRight(child);
+            }
+            stack.push(child);
+        }
+        // Wrong input still builds some tree, so check that it really has
+        // the given traversals
+        if (!preorder(root).equals(joined(preorder)) || !inorder(root).equals(joined(inorder))) {
+            throw new IllegalArgumentException("The lists do not belong to the same tree.");
+        }
+        return root;
+    }
+
+    // The values in the same form as the traversals: " 1 2 3"
+    private static String joined(List<Integer> values) {
+        StringBuilder output = new StringBuilder();
+        for (int value : values) {
+            output.append(" ").append(value);
+        }
+        return output.toString();
     }
 
     // Returns a new balanced search tree with the same values. The original

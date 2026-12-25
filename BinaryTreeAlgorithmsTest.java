@@ -784,6 +784,48 @@ public class BinaryTreeAlgorithmsTest {
         check("draw has one line per node", 7,
                 (int) BinaryTreeAlgorithms.draw(perfect).lines().count());
 
+        // fromPreorderAndInorder: the two lists together fix the shape
+        check("rebuild a tree that is not sorted", true, BinaryTreeAlgorithms.sameTree(notSorted,
+                BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(1, 2, 4, 3), List.of(4, 2, 1, 3))));
+        check("rebuild the perfect tree", true, BinaryTreeAlgorithms.sameTree(perfect,
+                BinaryTreeAlgorithms.fromPreorderAndInorder(
+                        List.of(50, 30, 20, 40, 70, 60, 80), List.of(20, 30, 40, 50, 60, 70, 80))));
+        // Same preorder, but 2 comes before 1 in inorder, so it is a left child
+        check("rebuild a left child", " 2 1",
+                BinaryTreeAlgorithms.inorder(BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(1, 2), List.of(2, 1))));
+        check("rebuild a right child", true, BinaryTreeAlgorithms.fromPreorderAndInorder(
+                List.of(1, 2), List.of(1, 2)).hasRight());
+        check("rebuild a single node", 7,
+                BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(7), List.of(7)).getItem());
+        check("rebuild from empty lists", true,
+                BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(), List.of()) == null);
+        check("lists of different length throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(1, 2), List.of(1))));
+        check("repeated values throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(5, 5), List.of(5, 5))));
+        // The inorder holds a value that is not in the preorder
+        check("other values throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(1, 2, 3), List.of(1, 2, 4))));
+        // In preorder 2 comes right after its parent 1, but in inorder 3
+        // sits between them, which no tree can do
+        check("lists of two different trees throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPreorderAndInorder(List.of(1, 2, 3), List.of(3, 1, 2))));
+        List<Integer> deepPreorder = new ArrayList<>();
+        List<Integer> deepInorder = new ArrayList<>();
+        for (int value = 1; value <= 100_000; value++) {
+            deepPreorder.add(value);
+            deepInorder.add(100_001 - value);
+        }
+        // Inorder backwards: every value is the left child of the one before
+        BinaryTree leftFromOne = null;
+        for (int value = 100_000; value >= 1; value--) {
+            leftFromOne = new BinaryTree(value, leftFromOne, null);
+        }
+        check("rebuild a very deep chain to the left", true, BinaryTreeAlgorithms.sameTree(leftFromOne,
+                BinaryTreeAlgorithms.fromPreorderAndInorder(deepPreorder, deepInorder)));
+        check("rebuild a very deep chain to the right", true, BinaryTreeAlgorithms.sameTree(chain(100_000),
+                BinaryTreeAlgorithms.fromPreorderAndInorder(deepPreorder, deepPreorder)));
+
         // Inserting the preorder values of a search tree into an empty tree
         // builds exactly the same tree again: every value comes before all
         // values below it, so its parent is always there already. The inorder
