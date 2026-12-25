@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -52,6 +53,15 @@ public class BinaryTreeAlgorithmsTest {
         int[] values = new int[parts.length];
         for (int i = 0; i < parts.length; i++) {
             values[i] = Integer.parseInt(parts[i]);
+        }
+        return values;
+    }
+
+    // Like valuesOf, but as a list, which fromPreorderAndInorder expects.
+    private static List<Integer> listOf(String traversal) {
+        List<Integer> values = new ArrayList<>();
+        for (int value : valuesOf(traversal)) {
+            values.add(value);
         }
         return values;
     }
@@ -865,6 +875,49 @@ public class BinaryTreeAlgorithmsTest {
                     && BinaryTreeAlgorithms.isSearchTree(trimmed);
         }
         check("trim matches TreeSet.subSet on 100 random trees", true, allTrimmed);
+
+        // fromPreorderAndInorder must rebuild trees of any shape, not only
+        // search trees. Every new value walks down from the root, turning
+        // left or right at random, and is placed at the first free spot.
+        // The values 1 to 50 are shuffled, so they are all different.
+        boolean allRebuiltFromTwo = true;
+        int notSearchTrees = 0;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> shuffled = new ArrayList<>();
+            for (int value = 1; value <= 50; value++) {
+                shuffled.add(value);
+            }
+            Collections.shuffle(shuffled, random);
+            BinaryTree randomTree = new BinaryTree(shuffled.get(0));
+            for (int i = 1; i < shuffled.size(); i++) {
+                BinaryTree node = randomTree;
+                while (true) {
+                    if (random.nextBoolean()) {
+                        if (!node.hasLeft()) {
+                            node.setLeft(new BinaryTree(shuffled.get(i)));
+                            break;
+                        }
+                        node = node.getLeft();
+                    } else {
+                        if (!node.hasRight()) {
+                            node.setRight(new BinaryTree(shuffled.get(i)));
+                            break;
+                        }
+                        node = node.getRight();
+                    }
+                }
+            }
+            if (!BinaryTreeAlgorithms.isSearchTree(randomTree)) {
+                notSearchTrees++;
+            }
+            BinaryTree rebuilt = BinaryTreeAlgorithms.fromPreorderAndInorder(
+                    listOf(BinaryTreeAlgorithms.preorder(randomTree)),
+                    listOf(BinaryTreeAlgorithms.inorder(randomTree)));
+            allRebuiltFromTwo = allRebuiltFromTwo && BinaryTreeAlgorithms.sameTree(randomTree, rebuilt);
+        }
+        check("preorder and inorder rebuild 100 random trees", true, allRebuiltFromTwo);
+        // Makes sure the test above really used trees that are not sorted
+        check("the random trees are not search trees", 100, notSearchTrees);
 
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
