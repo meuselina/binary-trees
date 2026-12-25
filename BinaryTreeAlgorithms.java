@@ -533,6 +533,45 @@ public class BinaryTreeAlgorithms {
         return diameter;
     }
 
+    // The largest sum of the values on any path between two nodes. Like in
+    // diameter, the path can bend at any node and does not have to go
+    // through the root or end at a leaf. A single node is a path, too.
+    // Example: in 50 30 70 20 40 60 80, the best path is 40, 30, 50, 70, 80
+    // with the sum 270. With negative values it can pay to stop early: in
+    // -10 with the children 5 and 20, the best path is only 20.
+    // The empty tree has no path, so it throws, like min and max.
+    // The same idea as diameter, but with sums instead of heights: for every
+    // node, "down" is the best sum of a path that starts at the node and goes
+    // down on one side only. A child is only worth taking if its "down" is
+    // positive. The best path that bends at a node takes the node and the
+    // worth-taking "down" of both children. The sums are long, so adding
+    // many large ints cannot overflow.
+    public static long maxPathSum(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            throw new IllegalArgumentException("The tree is empty.");
+        }
+        List<BinaryTree> nodes = new ArrayList<>();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            nodes.add(node);
+            addChildren(node, queue);
+        }
+        // Children come after their parent in level order, so going
+        // backwards, both "down" sums of a node are known before the node
+        Map<BinaryTree, Long> down = new HashMap<>();
+        long best = Long.MIN_VALUE;
+        for (int i = nodes.size() - 1; i >= 0; i--) {
+            BinaryTree node = nodes.get(i);
+            long left = node.hasLeft() ? Math.max(0, down.get(node.getLeft())) : 0;
+            long right = node.hasRight() ? Math.max(0, down.get(node.getRight())) : 0;
+            best = Math.max(best, node.getItem() + left + right);
+            down.put(node, node.getItem() + Math.max(left, right));
+        }
+        return best;
+    }
+
     // Checks if there is a path from the root down to a leaf whose values add
     // up to the target. Example: in 50 30 70 20 40, the path 50, 30, 20 adds
     // up to 100, so hasPathSum(tree, 100) is true. The path has to end at a

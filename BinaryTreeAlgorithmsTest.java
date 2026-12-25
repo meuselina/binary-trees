@@ -386,6 +386,33 @@ public class BinaryTreeAlgorithmsTest {
         // From -1 at the top: up to 0, then down the right side to 100_000
         check("diameter of a very deep full tree", 50_001, BinaryTreeAlgorithms.diameter(deepFull));
 
+        // Max path sum: maxPathSum returns a long, so the expected values are
+        // long too (270L), otherwise equals would compare a Long to an Integer
+        // 40 -> 30 -> 50 -> 70 -> 80
+        check("max path sum of perfect tree", 270L, BinaryTreeAlgorithms.maxPathSum(perfect));
+        check("max path sum of single node", 7L, BinaryTreeAlgorithms.maxPathSum(new BinaryTree(7)));
+        check("max path sum of a negative single node", -5L, BinaryTreeAlgorithms.maxPathSum(new BinaryTree(-5)));
+        // Only negative values: the best path is the largest single value
+        check("max path sum with only negative values", -1L, BinaryTreeAlgorithms.maxPathSum(
+                new BinaryTree(-3, new BinaryTree(-1), new BinaryTree(-2))));
+        // Going through the root -10 would only make the sum smaller
+        check("max path sum leaves out a negative root", 20L, BinaryTreeAlgorithms.maxPathSum(
+                new BinaryTree(-10, new BinaryTree(5), new BinaryTree(20))));
+        // 20 -> 10 -> 30 bends below the root -100
+        check("max path sum bends below the root", 60L, BinaryTreeAlgorithms.maxPathSum(
+                new BinaryTree(-100, new BinaryTree(10, new BinaryTree(20), new BinaryTree(30)), null)));
+        // 50 -> -1 -> 10 -> 20: losing 1 is worth it to reach the 50
+        check("max path sum goes through a negative value", 79L, BinaryTreeAlgorithms.maxPathSum(
+                new BinaryTree(10, new BinaryTree(-1, new BinaryTree(50), null), new BinaryTree(20))));
+        check("max path sum larger than an int", 3L * Integer.MAX_VALUE, BinaryTreeAlgorithms.maxPathSum(
+                new BinaryTree(Integer.MAX_VALUE, new BinaryTree(Integer.MAX_VALUE), new BinaryTree(Integer.MAX_VALUE))));
+        // 1 + 2 + ... + 100_000 = 100_000 * 100_001 / 2
+        check("max path sum of a very deep chain", 5_000_050_000L, BinaryTreeAlgorithms.maxPathSum(chain(100_000)));
+        check("max path sum of empty tree throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.maxPathSum(new BinaryTree())));
+        check("max path sum of null throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.maxPathSum(null)));
+
         // Path sum: the paths of perfect add up to 100, 120, 180 and 200
         check("path sum 50 30 20", true, BinaryTreeAlgorithms.hasPathSum(perfect, 100));
         check("path sum 50 70 80", true, BinaryTreeAlgorithms.hasPathSum(perfect, 200));
