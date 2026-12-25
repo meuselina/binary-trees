@@ -67,9 +67,9 @@ public class BinaryTreeAlgorithmsTest {
     }
 
     // Runs random inserts, deletes, searches, range queries, floor, ceiling,
-    // lower, higher, rank, kthSmallest, min and max on our tree and on Java's
-    // own TreeSet, and compares both after every step. Returns a description
-    // of the first difference, or "no difference".
+    // lower, higher, closest, rank, kthSmallest, min and max on our tree and
+    // on Java's own TreeSet, and compares both after every step. Returns a
+    // description of the first difference, or "no difference".
     // The fixed seed makes every run use the same numbers, so a failure can
     // be reproduced.
     private static String compareWithTreeSet(long seed, int steps) {
@@ -101,6 +101,15 @@ public class BinaryTreeAlgorithmsTest {
             // headSet(target) holds exactly the values smaller than the target
             if (BinaryTreeAlgorithms.rank(tree, target) != expected.headSet(target).size()) {
                 return "difference in rank in step " + step;
+            }
+            // TreeSet has no closest, so the expected value is worked out
+            // from its floor and ceiling: the nearer one, the floor on a tie
+            Integer below = expected.floor(target);
+            Integer above = expected.ceiling(target);
+            Integer nearest = below == null ? above
+                    : above == null || target - below <= above - target ? below : above;
+            if (!Objects.equals(BinaryTreeAlgorithms.closest(tree, target), nearest)) {
+                return "difference in closest in step " + step;
             }
             // min, max and kthSmallest throw for an empty tree, so only
             // compare them when there is at least one value
