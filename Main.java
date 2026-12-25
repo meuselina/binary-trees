@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Small demo: builds a binary search tree and runs every algorithm.
@@ -34,6 +35,7 @@ public class Main {
         System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
         System.out.println("Width:          " + BinaryTreeAlgorithms.width(tree) + "   (nodes on the widest level)");
         System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree) + "   (edges on the longest path)");
+        System.out.println("Max path sum:   " + BinaryTreeAlgorithms.maxPathSum(tree) + "   (40 + 30 + 50 + 70 + 80)");
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
@@ -48,6 +50,8 @@ public class Main {
         System.out.println("Ceiling of 45:  " + BinaryTreeAlgorithms.ceiling(tree, 45));
         System.out.println("Lower of 40:    " + BinaryTreeAlgorithms.lower(tree, 40) + "   (strictly smaller)");
         System.out.println("Higher of 50:   " + BinaryTreeAlgorithms.higher(tree, 50) + "   (strictly larger)");
+        System.out.println("Closest to 57:  " + BinaryTreeAlgorithms.closest(tree, 57));
+        System.out.println("Closest to 45:  " + BinaryTreeAlgorithms.closest(tree, 45) + "   (as close as 50, the smaller one wins)");
         System.out.println("3rd smallest:   " + BinaryTreeAlgorithms.kthSmallest(tree, 3));
         System.out.println("Rank of 45:     " + BinaryTreeAlgorithms.rank(tree, 45) + "   (values smaller than 45)");
         System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
@@ -86,6 +90,14 @@ public class Main {
         System.out.print(BinaryTreeAlgorithms.draw(symmetric));
         System.out.println("Levels:     " + BinaryTreeAlgorithms.levels(symmetric));
         System.out.println("Symmetric:      " + BinaryTreeAlgorithms.isSymmetric(symmetric));
+
+        // Rebuild a tree that is not a search tree from two of its traversals
+        BinaryTree rebuilt = BinaryTreeAlgorithms.fromPreorderAndInorder(
+                List.of(1, 2, 4, 3), List.of(4, 2, 1, 3));
+        System.out.println();
+        System.out.println("Rebuilt from preorder [1, 2, 4, 3] and inorder [4, 2, 1, 3]:");
+        System.out.print(BinaryTreeAlgorithms.draw(rebuilt));
+        System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(rebuilt));
 
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
