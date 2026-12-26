@@ -75,23 +75,11 @@ public class BinaryTreeAlgorithms {
     // Inorder traversal of a binary tree.
     // Returns a string of the node values in inorder
     // (left, root, right).
-    // The same loop as in toSortedList: go left as far as possible, then
-    // visit the node and continue with its right subtree. It works for every
+    // toSortedList already collects the values in exactly this order, so
+    // inorder only joins them into a string. The loop there works for every
     // binary tree, not only for search trees.
     public static String inorder(BinaryTree tree) {
-        StringBuilder output = new StringBuilder();
-        Deque<BinaryTree> stack = new ArrayDeque<>();
-        BinaryTree node = tree;
-        while ((node != null && node.hasItem()) || !stack.isEmpty()) {
-            while (node != null && node.hasItem()) {
-                stack.push(node);
-                node = node.getLeft();
-            }
-            node = stack.pop();
-            output.append(" ").append(node.getItem());
-            node = node.getRight();
-        }
-        return output.toString();
+        return joined(toSortedList(tree));
     }
 
     // Level order traversal (breadth-first search): visits the tree level
@@ -1009,7 +997,8 @@ public class BinaryTreeAlgorithms {
 
     // All values of a binary search tree in ascending order. This is an
     // inorder traversal with our own stack instead of recursion, so it also
-    // works for very deep trees.
+    // works for very deep trees. For a tree that is not a search tree, the
+    // values come in inorder, which is then simply not sorted.
     public static List<Integer> toSortedList(BinaryTree tree) {
         List<Integer> values = new ArrayList<>();
         Deque<BinaryTree> stack = new ArrayDeque<>();
