@@ -210,6 +210,22 @@ public class BinaryTreeAlgorithms {
         }
     }
 
+    // All nodes of a non-empty tree in level order. Every child comes after
+    // its parent, so going through the list backwards visits the children
+    // before their parent. diameter and maxPathSum use this to combine the
+    // results of both children at a node without recursion.
+    private static List<BinaryTree> nodesInLevelOrder(BinaryTree tree) {
+        List<BinaryTree> nodes = new ArrayList<>();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            nodes.add(node);
+            addChildren(node, queue);
+        }
+        return nodes;
+    }
+
     // Draws the tree turned 90 degrees to the left: the root is on the left,
     // larger values are above it and smaller values below it. Every level is
     // indented by four more spaces.
@@ -512,14 +528,7 @@ public class BinaryTreeAlgorithms {
         if (tree == null || !tree.hasItem()) {
             return 0;
         }
-        List<BinaryTree> nodes = new ArrayList<>();
-        Queue<BinaryTree> queue = new ArrayDeque<>();
-        queue.add(tree);
-        while (!queue.isEmpty()) {
-            BinaryTree node = queue.remove();
-            nodes.add(node);
-            addChildren(node, queue);
-        }
+        List<BinaryTree> nodes = nodesInLevelOrder(tree);
         // BinaryTree does not override equals, so the map tells nodes apart
         // by identity, even if two of them hold the same value
         Map<BinaryTree, Integer> heights = new HashMap<>();
@@ -551,14 +560,7 @@ public class BinaryTreeAlgorithms {
         if (tree == null || !tree.hasItem()) {
             throw new IllegalArgumentException("The tree is empty.");
         }
-        List<BinaryTree> nodes = new ArrayList<>();
-        Queue<BinaryTree> queue = new ArrayDeque<>();
-        queue.add(tree);
-        while (!queue.isEmpty()) {
-            BinaryTree node = queue.remove();
-            nodes.add(node);
-            addChildren(node, queue);
-        }
+        List<BinaryTree> nodes = nodesInLevelOrder(tree);
         // Children come after their parent in level order, so going
         // backwards, both "down" sums of a node are known before the node
         Map<BinaryTree, Long> down = new HashMap<>();
