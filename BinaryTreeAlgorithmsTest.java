@@ -862,6 +862,30 @@ public class BinaryTreeAlgorithmsTest {
         check("rebuild a very deep chain to the right", true, BinaryTreeAlgorithms.sameTree(chain(100_000),
                 BinaryTreeAlgorithms.fromPreorderAndInorder(deepPreorder, deepPreorder)));
 
+        // serialize: level order with "#" for a missing child, keeps the shape
+        check("serialize the perfect tree", "50 30 70 20 40 60 80", BinaryTreeAlgorithms.serialize(perfect));
+        check("serialize a tree with a gap", "50 30 70 # 40",
+                BinaryTreeAlgorithms.serialize(build(50, 30, 70, 40)));
+        check("serialize a tree that is not sorted", "1 2 3 4",
+                BinaryTreeAlgorithms.serialize(notSorted));
+        check("serialize a chain to the right", "1 # 2 # 3", BinaryTreeAlgorithms.serialize(chain(3)));
+        // Same inorder as the chain above, but a different shape
+        check("serialize a chain to the left", "3 2 # 1",
+                BinaryTreeAlgorithms.serialize(new BinaryTree(3, new BinaryTree(2, new BinaryTree(1), null), null)));
+        check("serialize repeated values", "5 5 5",
+                BinaryTreeAlgorithms.serialize(new BinaryTree(5, new BinaryTree(5), new BinaryTree(5))));
+        check("serialize negative values", "-1 -2",
+                BinaryTreeAlgorithms.serialize(new BinaryTree(-1, new BinaryTree(-2), null)));
+        check("serialize a single node", "7", BinaryTreeAlgorithms.serialize(new BinaryTree(7)));
+        check("serialize an empty tree", "", BinaryTreeAlgorithms.serialize(new BinaryTree()));
+        check("serialize null", "", BinaryTreeAlgorithms.serialize(null));
+        // An empty tree object as a child counts as a missing child
+        check("serialize an empty child object", "1 # 2",
+                BinaryTreeAlgorithms.serialize(new BinaryTree(1, new BinaryTree(), new BinaryTree(2))));
+        // 1 # 2 # 3 # ... # 100000: one value and one "#" per node, minus the last "#"
+        check("serialize a very deep chain", 2 * 100_000 - 1,
+                BinaryTreeAlgorithms.serialize(chain(100_000)).split(" ").length);
+
         // Inserting the preorder values of a search tree into an empty tree
         // builds exactly the same tree again: every value comes before all
         // values below it, so its parent is always there already. The inorder

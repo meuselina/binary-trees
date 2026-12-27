@@ -1198,6 +1198,43 @@ public class BinaryTreeAlgorithms {
         return root;
     }
 
+    // Writes the tree as one line of text that keeps its exact shape, so
+    // deserialize can build the same tree again, for example after saving it
+    // to a file. Traversals alone lose the shape (see sameTree), and
+    // fromPreorderAndInorder needs two lists with different values; this
+    // works for any tree, also with repeated values.
+    // The values are listed in level order, and "#" marks a place where a
+    // child is missing. Example: 50 with the children 30 and 70, where only
+    // 30 has a right child 40, gives "50 30 70 # 40". The "#" at the end of
+    // the line are left out, because nothing comes after them. An empty tree
+    // gives "".
+    // Uses a queue like levelorder, so it also works for very deep trees.
+    public static String serialize(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return "";
+        }
+        List<String> parts = new ArrayList<>();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        parts.add(String.valueOf(tree.getItem()));
+        while (!queue.isEmpty()) {
+            BinaryTree node = queue.remove();
+            for (BinaryTree child : new BinaryTree[] {node.getLeft(), node.getRight()}) {
+                if (child != null && child.hasItem()) {
+                    parts.add(String.valueOf(child.getItem()));
+                    queue.add(child);
+                } else {
+                    parts.add("#");
+                }
+            }
+        }
+        // Every leaf adds two "#", so the line always ends with some of them
+        while (parts.get(parts.size() - 1).equals("#")) {
+            parts.remove(parts.size() - 1);
+        }
+        return String.join(" ", parts);
+    }
+
     // The values in the same form as the traversals: " 1 2 3"
     private static String joined(List<Integer> values) {
         StringBuilder output = new StringBuilder();
