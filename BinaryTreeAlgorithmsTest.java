@@ -886,6 +886,32 @@ public class BinaryTreeAlgorithmsTest {
         check("serialize a very deep chain", 2 * 100_000 - 1,
                 BinaryTreeAlgorithms.serialize(chain(100_000)).split(" ").length);
 
+        // deserialize builds the same tree again
+        check("deserialize the perfect tree", true, BinaryTreeAlgorithms.sameTree(perfect,
+                BinaryTreeAlgorithms.deserialize("50 30 70 20 40 60 80")));
+        check("deserialize a tree that is not sorted", true, BinaryTreeAlgorithms.sameTree(notSorted,
+                BinaryTreeAlgorithms.deserialize("1 2 3 4")));
+        check("deserialize a chain to the right", true, BinaryTreeAlgorithms.sameTree(chain(3),
+                BinaryTreeAlgorithms.deserialize("1 # 2 # 3")));
+        // The "#" at the end may be written out, too
+        check("deserialize with the last # written out", true, BinaryTreeAlgorithms.sameTree(chain(3),
+                BinaryTreeAlgorithms.deserialize("1 # 2 # 3 # #")));
+        check("deserialize with extra spaces", true, BinaryTreeAlgorithms.sameTree(chain(3),
+                BinaryTreeAlgorithms.deserialize("  1  #  2 # 3 ")));
+        check("deserialize repeated values", " 5 5 5",
+                BinaryTreeAlgorithms.preorder(BinaryTreeAlgorithms.deserialize("5 5 5")));
+        check("deserialize a single node", 7, BinaryTreeAlgorithms.deserialize("7").getItem());
+        check("deserialize an empty line", true, BinaryTreeAlgorithms.deserialize("") == null);
+        check("deserialize a missing root throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.deserialize("# 1")));
+        check("deserialize a word throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.deserialize("1 two 3")));
+        // 1 has no children, so there is no place for 2 and 3
+        check("deserialize too many values throws", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.deserialize("1 # # 2 3")));
+        check("deserialize a very deep chain", true, BinaryTreeAlgorithms.sameTree(chain(100_000),
+                BinaryTreeAlgorithms.deserialize(BinaryTreeAlgorithms.serialize(chain(100_000)))));
+
         // Inserting the preorder values of a search tree into an empty tree
         // builds exactly the same tree again: every value comes before all
         // values below it, so its parent is always there already. The inorder

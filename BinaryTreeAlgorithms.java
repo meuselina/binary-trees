@@ -1235,6 +1235,57 @@ public class BinaryTreeAlgorithms {
         return String.join(" ", parts);
     }
 
+    // Builds the tree back from a line written by serialize, so that
+    // sameTree(tree, deserialize(serialize(tree))) is always true. "" gives
+    // null (empty tree). Spaces between the parts may be repeated.
+    // Works like serialize, but backwards: the queue holds the nodes that
+    // still wait for their children, and every node takes the next two parts
+    // of the line, first for its left and then for its right child. When the
+    // line ends early, the missing parts are the "#" that serialize left out.
+    // A part that is neither a number nor "#", or more parts than there are
+    // places for children, throws an IllegalArgumentException.
+    public static BinaryTree deserialize(String line) {
+        String text = line.trim();
+        if (text.isEmpty()) {
+            return null;
+        }
+        String[] parts = text.split(" +");
+        if (parts[0].equals("#")) {
+            throw new IllegalArgumentException("The root cannot be missing.");
+        }
+        BinaryTree root = new BinaryTree(parseValue(parts[0]));
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(root);
+        int next = 1;
+        while (!queue.isEmpty() && next < parts.length) {
+            BinaryTree node = queue.remove();
+            if (!parts[next].equals("#")) {
+                node.setLeft(new BinaryTree(parseValue(parts[next])));
+                queue.add(node.getLeft());
+            }
+            next++;
+            if (next < parts.length && !parts[next].equals("#")) {
+                node.setRight(new BinaryTree(parseValue(parts[next])));
+                queue.add(node.getRight());
+            }
+            next++;
+        }
+        if (next < parts.length) {
+            throw new IllegalArgumentException("There are more parts than places in the tree.");
+        }
+        return root;
+    }
+
+    // Integer.parseInt throws a NumberFormatException, which is a kind of
+    // IllegalArgumentException, but its message does not say what is wrong
+    private static int parseValue(String part) {
+        try {
+            return Integer.parseInt(part);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("\"" + part + "\" is neither a number nor \"#\".");
+        }
+    }
+
     // The values in the same form as the traversals: " 1 2 3"
     private static String joined(List<Integer> values) {
         StringBuilder output = new StringBuilder();
