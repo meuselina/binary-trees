@@ -976,6 +976,25 @@ public class BinaryTreeAlgorithmsTest {
         // Makes sure the test above really used trees that are not sorted
         check("the random trees are not search trees", 100, notSearchTrees);
 
+        // serialize and deserialize must keep the shape of any tree. The
+        // values go from -5 to 4, so most trees hold repeated values, which
+        // fromPreorderAndInorder could not handle. The line must also stay
+        // the same when it is written a second time.
+        boolean allRoundTrips = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(50);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(10) - 5);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            String line = BinaryTreeAlgorithms.serialize(randomTree);
+            BinaryTree rebuilt = BinaryTreeAlgorithms.deserialize(line);
+            allRoundTrips = allRoundTrips && BinaryTreeAlgorithms.sameTree(randomTree, rebuilt)
+                    && line.equals(BinaryTreeAlgorithms.serialize(rebuilt));
+        }
+        check("serialize and deserialize keep 100 random trees", true, allRoundTrips);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
