@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.TreeMap;
 
 public class BinaryTreeAlgorithms {
 
@@ -187,6 +188,45 @@ public class BinaryTreeAlgorithms {
             }
         }
         return view;
+    }
+
+    // The values grouped by column, from the leftmost column to the
+    // rightmost one. The root is in column 0, a left child one column to the
+    // left of its parent and a right child one column to the right. Inside a
+    // column, the values come from top to bottom, and on the same level from
+    // left to right. Example: 50 30 70 20 40 60 80 gives
+    // [[20], [30], [50, 40, 60], [70], [80]]: 40 (left, then right) and 60
+    // (right, then left) end up under the root.
+    // The two queues move in step, like in hasPathSum: the column taken from
+    // "columns" belongs to the node taken from "nodes". Visiting in level
+    // order puts the values of a column in the right order by itself. A
+    // TreeMap keeps its keys sorted, so the columns come out from left to
+    // right, also the negative ones.
+    public static List<List<Integer>> verticalOrder(BinaryTree tree) {
+        TreeMap<Integer, List<Integer>> byColumn = new TreeMap<>();
+        if (tree != null && tree.hasItem()) {
+            Queue<BinaryTree> nodes = new ArrayDeque<>();
+            Queue<Integer> columns = new ArrayDeque<>();
+            nodes.add(tree);
+            columns.add(0);
+            while (!nodes.isEmpty()) {
+                BinaryTree node = nodes.remove();
+                int column = columns.remove();
+                if (!byColumn.containsKey(column)) {
+                    byColumn.put(column, new ArrayList<>());
+                }
+                byColumn.get(column).add(node.getItem());
+                if (node.hasLeft()) {
+                    nodes.add(node.getLeft());
+                    columns.add(column - 1);
+                }
+                if (node.hasRight()) {
+                    nodes.add(node.getRight());
+                    columns.add(column + 1);
+                }
+            }
+        }
+        return new ArrayList<>(byColumn.values());
     }
 
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {

@@ -403,6 +403,27 @@ public class BinaryTreeAlgorithmsTest {
         check("right view of a very deep full tree ends at the bottom", 100_000,
                 BinaryTreeAlgorithms.rightView(deepFull).get(50_000));
 
+        // verticalOrder: root in column 0, left child one column to the left
+        check("vertical order of perfect tree", List.of(List.of(20), List.of(30), List.of(50, 40, 60),
+                List.of(70), List.of(80)), BinaryTreeAlgorithms.verticalOrder(perfect));
+        check("vertical order of empty tree", List.of(), BinaryTreeAlgorithms.verticalOrder(new BinaryTree()));
+        check("vertical order of null", List.of(), BinaryTreeAlgorithms.verticalOrder(null));
+        check("vertical order of single node", List.of(List.of(7)),
+                BinaryTreeAlgorithms.verticalOrder(new BinaryTree(7)));
+        // 4 is the left child of 2, two columns left of the root
+        check("vertical order of tree that is not sorted", List.of(List.of(4), List.of(2), List.of(1), List.of(3)),
+                BinaryTreeAlgorithms.verticalOrder(notSorted));
+        // 5 (right child of 2) and 6 (left child of 3) are both in column 0,
+        // below the root and on the same level, so the left one comes first
+        BinaryTree crossing = new BinaryTree(1,
+                new BinaryTree(2, null, new BinaryTree(5)),
+                new BinaryTree(3, new BinaryTree(6), null));
+        check("vertical order puts a column from top to bottom, then left to right",
+                List.of(List.of(2), List.of(1, 5, 6), List.of(3)), BinaryTreeAlgorithms.verticalOrder(crossing));
+        // A chain to the right has one column per node
+        check("vertical order of a very deep chain", 100_000,
+                BinaryTreeAlgorithms.verticalOrder(chain(100_000)).size());
+
         // Diameter: edges on the longest path between any two nodes
         check("diameter of perfect tree", 4, BinaryTreeAlgorithms.diameter(perfect));
         check("diameter of empty tree", 0, BinaryTreeAlgorithms.diameter(new BinaryTree()));
