@@ -37,6 +37,7 @@ public class Main {
         System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree) + "   (edges on the longest path)");
         System.out.println("Max path sum:   " + BinaryTreeAlgorithms.maxPathSum(tree) + "   (40 + 30 + 50 + 70 + 80)");
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
+        System.out.println("Columns:        " + BinaryTreeAlgorithms.verticalOrder(tree) + "   (40 and 60 are under the root)");
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
@@ -98,6 +99,13 @@ public class Main {
         System.out.println("Rebuilt from preorder [1, 2, 4, 3] and inorder [4, 2, 1, 3]:");
         System.out.print(BinaryTreeAlgorithms.draw(rebuilt));
         System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(rebuilt));
+
+        // A tree saved as one line: level order, # marks a missing child
+        BinaryTree fromLine = BinaryTreeAlgorithms.deserialize("1 2 3 # 4");
+        System.out.println();
+        System.out.println("Built from the line \"1 2 3 # 4\" (2 has no left child):");
+        System.out.print(BinaryTreeAlgorithms.draw(fromLine));
+        System.out.println("Serialized again: \"" + BinaryTreeAlgorithms.serialize(fromLine) + "\"");
 
         BinaryTreeAlgorithms.insert(tree, 65);
         System.out.println();
