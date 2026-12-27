@@ -45,6 +45,32 @@ public class BinaryTreeAlgorithmsTest {
         return tree;
     }
 
+    // A tree of random shape that holds the given values, usually not a
+    // search tree. Every new value walks down from the root, turning left or
+    // right at random, and is placed at the first free spot.
+    private static BinaryTree randomShape(List<Integer> values, Random random) {
+        BinaryTree tree = new BinaryTree(values.get(0));
+        for (int i = 1; i < values.size(); i++) {
+            BinaryTree node = tree;
+            while (true) {
+                if (random.nextBoolean()) {
+                    if (!node.hasLeft()) {
+                        node.setLeft(new BinaryTree(values.get(i)));
+                        break;
+                    }
+                    node = node.getLeft();
+                } else {
+                    if (!node.hasRight()) {
+                        node.setRight(new BinaryTree(values.get(i)));
+                        break;
+                    }
+                    node = node.getRight();
+                }
+            }
+        }
+        return tree;
+    }
+
     // Turns the output of a traversal like " 50 30 20" back into numbers.
     // trim removes the space at the start, so split does not return an
     // empty first part.
@@ -877,9 +903,8 @@ public class BinaryTreeAlgorithmsTest {
         check("trim matches TreeSet.subSet on 100 random trees", true, allTrimmed);
 
         // fromPreorderAndInorder must rebuild trees of any shape, not only
-        // search trees. Every new value walks down from the root, turning
-        // left or right at random, and is placed at the first free spot.
-        // The values 1 to 50 are shuffled, so they are all different.
+        // search trees. The values 1 to 50 are shuffled, so they are all
+        // different.
         boolean allRebuiltFromTwo = true;
         int notSearchTrees = 0;
         for (int round = 0; round < 100; round++) {
@@ -888,25 +913,7 @@ public class BinaryTreeAlgorithmsTest {
                 shuffled.add(value);
             }
             Collections.shuffle(shuffled, random);
-            BinaryTree randomTree = new BinaryTree(shuffled.get(0));
-            for (int i = 1; i < shuffled.size(); i++) {
-                BinaryTree node = randomTree;
-                while (true) {
-                    if (random.nextBoolean()) {
-                        if (!node.hasLeft()) {
-                            node.setLeft(new BinaryTree(shuffled.get(i)));
-                            break;
-                        }
-                        node = node.getLeft();
-                    } else {
-                        if (!node.hasRight()) {
-                            node.setRight(new BinaryTree(shuffled.get(i)));
-                            break;
-                        }
-                        node = node.getRight();
-                    }
-                }
-            }
+            BinaryTree randomTree = randomShape(shuffled, random);
             if (!BinaryTreeAlgorithms.isSearchTree(randomTree)) {
                 notSearchTrees++;
             }
