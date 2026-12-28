@@ -320,6 +320,34 @@ public class BinaryTreeAlgorithms {
         }
     }
 
+    // Turns the tree into a chain to the right that holds the values in
+    // preorder: afterwards no node has a left child, and following the right
+    // children from the root visits the values in the same order as
+    // preorder. Example: 50 30 70 20 40 becomes 50 -> 30 -> 20 -> 40 -> 70.
+    // The tree is changed in place, like mirror, and keeps the same nodes.
+    // Call copy first to keep the original.
+    // Idea: in preorder, the whole left subtree of a node comes right after
+    // the node, and its last value is the rightmost node of that subtree.
+    // So the right subtree is hung below that rightmost node, and the left
+    // subtree moves into the place of the right one. Then the same is done
+    // for the next node of the chain. No stack and no recursion are needed,
+    // so it also works for very deep trees.
+    public static void flatten(BinaryTree tree) {
+        BinaryTree node = tree;
+        while (node != null && node.hasItem()) {
+            if (node.hasLeft()) {
+                BinaryTree last = node.getLeft();
+                while (last.hasRight()) {
+                    last = last.getRight();
+                }
+                last.setRight(node.getRight());
+                node.setRight(node.getLeft());
+                node.setLeft(null);
+            }
+            node = node.getRight();
+        }
+    }
+
     // Returns a deep copy: new nodes with the same values in the same shape.
     // Changing the copy, for example with mirror, insert or delete, leaves
     // the original as it is. Assigning "BinaryTree b = a" would not be

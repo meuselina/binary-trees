@@ -744,6 +744,39 @@ public class BinaryTreeAlgorithmsTest {
         BinaryTreeAlgorithms.mirror(deepMirror);
         check("mirror a very deep tree", 100_000, BinaryTreeAlgorithms.toSortedList(deepMirror).get(0));
 
+        // flatten: a chain to the right in preorder, without left children
+        BinaryTree flat = build(50, 30, 70, 20, 40);
+        BinaryTreeAlgorithms.flatten(flat);
+        check("flatten keeps the preorder", " 50 30 20 40 70", BinaryTreeAlgorithms.preorder(flat));
+        check("flatten leaves a chain to the right", true,
+                BinaryTreeAlgorithms.sameTree(flat, BinaryTreeAlgorithms.deserialize("50 # 30 # 20 # 40 # 70")));
+        BinaryTree flatNotSorted = BinaryTreeAlgorithms.copy(notSorted);
+        BinaryTreeAlgorithms.flatten(flatNotSorted);
+        check("flatten a tree that is not sorted", "1 # 2 # 4 # 3", BinaryTreeAlgorithms.serialize(flatNotSorted));
+        check("flatten does not change the copied original", "1 2 3 4", BinaryTreeAlgorithms.serialize(notSorted));
+        BinaryTree flatSingle = new BinaryTree(7);
+        BinaryTreeAlgorithms.flatten(flatSingle);
+        check("flatten a single node", "7", BinaryTreeAlgorithms.serialize(flatSingle));
+        BinaryTree flatEmpty = new BinaryTree();
+        BinaryTreeAlgorithms.flatten(flatEmpty);
+        BinaryTreeAlgorithms.flatten(null);
+        check("flatten an empty tree", false, flatEmpty.hasItem());
+        // An empty tree object as a left child is no child, so nothing moves
+        BinaryTree flatEmptyChild = new BinaryTree(1, new BinaryTree(), new BinaryTree(2));
+        BinaryTreeAlgorithms.flatten(flatEmptyChild);
+        check("flatten with an empty child object", "1 # 2", BinaryTreeAlgorithms.serialize(flatEmptyChild));
+        // A chain to the left turns into a chain to the right, one step per node
+        BinaryTree flatLeftChain = null;
+        for (int value = 1; value <= 100_000; value++) {
+            flatLeftChain = new BinaryTree(value, flatLeftChain, null);
+        }
+        BinaryTreeAlgorithms.flatten(flatLeftChain);
+        // The root 100000 stays on top, and 1, the deepest node before, is now
+        // the last node at the end of the chain
+        check("flatten a very deep chain to the left", true, !flatLeftChain.hasLeft()
+                && BinaryTreeAlgorithms.height(flatLeftChain) == 99_999
+                && BinaryTreeAlgorithms.rightView(flatLeftChain).get(99_999) == 1);
+
         // Same tree: same shape and same values
         check("tree is the same as itself", true, BinaryTreeAlgorithms.sameTree(perfect, perfect));
         check("same values inserted in the same order", true,
