@@ -1069,6 +1069,27 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("serialize and deserialize keep 100 random trees", true, allRoundTrips);
 
+        // flatten must keep the preorder of any tree and leave a chain to the
+        // right. A chain of n nodes has the height n - 1, and if every step
+        // goes to the right, each node is in a column of its own, so there
+        // are n columns. A single left child anywhere would break that.
+        // Repeated values are fine here, because only the shape is checked.
+        boolean allFlattened = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(50);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(10) - 5);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            String preorderBefore = BinaryTreeAlgorithms.preorder(randomTree);
+            BinaryTreeAlgorithms.flatten(randomTree);
+            allFlattened = allFlattened && preorderBefore.equals(BinaryTreeAlgorithms.preorder(randomTree))
+                    && BinaryTreeAlgorithms.height(randomTree) == count - 1
+                    && BinaryTreeAlgorithms.verticalOrder(randomTree).size() == count;
+        }
+        check("flatten keeps the preorder of 100 random trees", true, allFlattened);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
