@@ -38,6 +38,8 @@ public class Main {
         System.out.println("Max path sum:   " + BinaryTreeAlgorithms.maxPathSum(tree) + "   (40 + 30 + 50 + 70 + 80)");
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
         System.out.println("Columns:        " + BinaryTreeAlgorithms.verticalOrder(tree) + "   (40 and 60 are under the root)");
+        System.out.println("Top view:       " + BinaryTreeAlgorithms.topView(tree) + "   (40 and 60 hidden by the root)");
+        System.out.println("Bottom view:    " + BinaryTreeAlgorithms.bottomView(tree) + "   (60 is the last one under the root)");
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
@@ -81,6 +83,15 @@ public class Main {
         System.out.println("Trimmed copy, only the values from 35 to 65:");
         System.out.print(BinaryTreeAlgorithms.draw(trimmed));
         System.out.println("Search tree:    " + BinaryTreeAlgorithms.isSearchTree(trimmed));
+
+        // flatten also changes the tree in place
+        BinaryTree flat = BinaryTreeAlgorithms.copy(tree);
+        BinaryTreeAlgorithms.flatten(flat);
+        System.out.println();
+        System.out.println("Flattened copy (a chain to the right in preorder):");
+        System.out.println("Serialized:     \"" + BinaryTreeAlgorithms.serialize(flat) + "\"");
+        System.out.println("Preorder:  " + BinaryTreeAlgorithms.preorder(flat) + "   (the same as before)");
+        System.out.println("Height:         " + BinaryTreeAlgorithms.height(flat));
 
         // A tree whose left half is the mirror image of its right half
         BinaryTree symmetric = new BinaryTree(1,
