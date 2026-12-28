@@ -1277,7 +1277,9 @@ public class BinaryTreeAlgorithms {
 
     // Builds the tree back from a line written by serialize, so that
     // sameTree(tree, deserialize(serialize(tree))) is always true. "" gives
-    // null (empty tree). Spaces between the parts may be repeated.
+    // null (empty tree). The parts may be separated by any whitespace, also
+    // by several spaces, tabs or line breaks, so a tree written over a few
+    // lines of a text file can be read back, too.
     // Works like serialize, but backwards: the queue holds the nodes that
     // still wait for their children, and every node takes the next two parts
     // of the line, first for its left and then for its right child. When the
@@ -1289,7 +1291,9 @@ public class BinaryTreeAlgorithms {
         if (text.isEmpty()) {
             return null;
         }
-        String[] parts = text.split(" +");
+        // In the pattern, \s is any whitespace character and + means "one or
+        // more". The backslash is written twice inside a Java string.
+        String[] parts = text.split("\\s+");
         if (parts[0].equals("#")) {
             throw new IllegalArgumentException("The root cannot be missing.");
         }

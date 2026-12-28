@@ -919,6 +919,8 @@ public class BinaryTreeAlgorithmsTest {
                 BinaryTreeAlgorithms.deserialize("1 # 2 # 3 # #")));
         check("deserialize with extra spaces", true, BinaryTreeAlgorithms.sameTree(chain(3),
                 BinaryTreeAlgorithms.deserialize("  1  #  2 # 3 ")));
+        check("deserialize with tabs and line breaks", true, BinaryTreeAlgorithms.sameTree(perfect,
+                BinaryTreeAlgorithms.deserialize("50\t30 70\n20 40\r\n60 80\n")));
         check("deserialize repeated values", " 5 5 5",
                 BinaryTreeAlgorithms.preorder(BinaryTreeAlgorithms.deserialize("5 5 5")));
         check("deserialize a single node", 7, BinaryTreeAlgorithms.deserialize("7").getItem());
