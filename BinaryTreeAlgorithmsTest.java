@@ -424,6 +424,24 @@ public class BinaryTreeAlgorithmsTest {
         check("vertical order of a very deep chain", 100_000,
                 BinaryTreeAlgorithms.verticalOrder(chain(100_000)).size());
 
+        // topView and bottomView: the first and the last value of every column
+        check("top view of perfect tree", List.of(20, 30, 50, 70, 80), BinaryTreeAlgorithms.topView(perfect));
+        check("bottom view of perfect tree", List.of(20, 30, 60, 70, 80), BinaryTreeAlgorithms.bottomView(perfect));
+        check("top view of empty tree", List.of(), BinaryTreeAlgorithms.topView(new BinaryTree()));
+        check("bottom view of null", List.of(), BinaryTreeAlgorithms.bottomView(null));
+        check("top view of single node", List.of(7), BinaryTreeAlgorithms.topView(new BinaryTree(7)));
+        check("bottom view of single node", List.of(7), BinaryTreeAlgorithms.bottomView(new BinaryTree(7)));
+        // In the root's column, 1 is on top and 6 is the last one at the bottom
+        check("top view of crossing tree", List.of(2, 1, 3), BinaryTreeAlgorithms.topView(crossing));
+        check("bottom view of crossing tree", List.of(2, 6, 3), BinaryTreeAlgorithms.bottomView(crossing));
+        // A node deeper down hides the one above it from below, but not from above
+        BinaryTree zigzag = new BinaryTree(1, new BinaryTree(2, null, new BinaryTree(3,
+                null, new BinaryTree(4))), null);
+        check("top view of zigzag", List.of(2, 1, 4), BinaryTreeAlgorithms.topView(zigzag));
+        check("bottom view of zigzag", List.of(2, 3, 4), BinaryTreeAlgorithms.bottomView(zigzag));
+        check("top view of a very deep chain", 100_000,
+                BinaryTreeAlgorithms.topView(chain(100_000)).size());
+
         // Diameter: edges on the longest path between any two nodes
         check("diameter of perfect tree", 4, BinaryTreeAlgorithms.diameter(perfect));
         check("diameter of empty tree", 0, BinaryTreeAlgorithms.diameter(new BinaryTree()));

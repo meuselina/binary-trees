@@ -229,6 +229,33 @@ public class BinaryTreeAlgorithms {
         return new ArrayList<>(byColumn.values());
     }
 
+    // The values you would see when looking at the tree from above: the
+    // topmost value of every column, from left to right. Example: for
+    // 50 30 70 20 40 60 80 it is [20, 30, 50, 70, 80], because 40 and 60 are
+    // hidden below the root. verticalOrder lists every column from top to
+    // bottom, so the answer is simply the first value of each column.
+    public static List<Integer> topView(BinaryTree tree) {
+        List<Integer> view = new ArrayList<>();
+        for (List<Integer> column : verticalOrder(tree)) {
+            view.add(column.get(0));
+        }
+        return view;
+    }
+
+    // The values you would see when looking at the tree from below: the
+    // lowest value of every column, from left to right. Example: for
+    // 50 30 70 20 40 60 80 it is [20, 30, 60, 70, 80]. 40 and 60 are both at
+    // the bottom of the root's column, on the same level, and then the one
+    // further to the right counts, because it comes last in that column.
+    // Like topView, but with the last value of each column.
+    public static List<Integer> bottomView(BinaryTree tree) {
+        List<Integer> view = new ArrayList<>();
+        for (List<Integer> column : verticalOrder(tree)) {
+            view.add(column.get(column.size() - 1));
+        }
+        return view;
+    }
+
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
         if (node.hasLeft()) {
             queue.add(node.getLeft());
