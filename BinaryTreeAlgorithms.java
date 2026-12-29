@@ -190,6 +190,33 @@ public class BinaryTreeAlgorithms {
         return view;
     }
 
+    // The values you would see when looking at the tree from the left side:
+    // the first node of every level, from the root down. The mirror image of
+    // rightView. Example: for 50 30 70 20 40 60 80 it is [50, 30, 20]. A
+    // node on the right can be seen too, if it is alone on its level: in
+    // 50 30 70 with 80 below 70, it is [50, 30, 80].
+    // The same level loop as rightView, only the node taken out first in a
+    // round counts, because the children are added from left to right.
+    public static List<Integer> leftView(BinaryTree tree) {
+        List<Integer> view = new ArrayList<>();
+        if (tree == null || !tree.hasItem()) {
+            return view;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                BinaryTree node = queue.remove();
+                if (i == 0) {
+                    view.add(node.getItem());
+                }
+                addChildren(node, queue);
+            }
+        }
+        return view;
+    }
+
     // The values grouped by column, from the leftmost column to the
     // rightmost one. The root is in column 0, a left child one column to the
     // left of its parent and a right child one column to the right. Inside a

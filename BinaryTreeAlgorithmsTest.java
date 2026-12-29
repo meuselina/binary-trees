@@ -418,6 +418,22 @@ public class BinaryTreeAlgorithmsTest {
         check("right view of a very deep full tree ends at the bottom", 100_000,
                 BinaryTreeAlgorithms.rightView(deepFull).get(50_000));
 
+        // Left view: the first node of every level
+        check("left view of perfect tree", List.of(50, 30, 20), BinaryTreeAlgorithms.leftView(perfect));
+        check("left view of empty tree", List.of(), BinaryTreeAlgorithms.leftView(new BinaryTree()));
+        check("left view of null", List.of(), BinaryTreeAlgorithms.leftView(null));
+        check("left view of single node", List.of(7), BinaryTreeAlgorithms.leftView(new BinaryTree(7)));
+        check("left view of a tree that is not sorted", List.of(1, 2, 4), BinaryTreeAlgorithms.leftView(notSorted));
+        check("a right node is seen if it is alone on its level", List.of(50, 30, 80),
+                BinaryTreeAlgorithms.leftView(build(50, 30, 70, 80)));
+        check("left view of a very deep chain to the right has every value", 100_001,
+                BinaryTreeAlgorithms.leftView(deep).size());
+        // Mirroring swaps the two sides, so the left view becomes the right view
+        BinaryTree mirroredPerfect = BinaryTreeAlgorithms.copy(perfect);
+        BinaryTreeAlgorithms.mirror(mirroredPerfect);
+        check("left view of the mirror is the right view", BinaryTreeAlgorithms.rightView(perfect),
+                BinaryTreeAlgorithms.leftView(mirroredPerfect));
+
         // verticalOrder: root in column 0, left child one column to the left
         check("vertical order of perfect tree", List.of(List.of(20), List.of(30), List.of(50, 40, 60),
                 List.of(70), List.of(80)), BinaryTreeAlgorithms.verticalOrder(perfect));
