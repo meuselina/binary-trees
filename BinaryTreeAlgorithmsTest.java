@@ -1121,6 +1121,38 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("flatten keeps the preorder of 100 random trees", true, allFlattened);
 
+        // minDepth and the two views, checked against other methods that
+        // work in a different way: the shortest and the longest path of
+        // rootToLeafPaths have minDepth + 1 and height + 1 values, and the
+        // views are the first and the last value of each list of levels.
+        boolean allDepthsAndViews = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(50);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(10) - 5);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            int shortest = Integer.MAX_VALUE;
+            int longest = 0;
+            for (List<Integer> path : BinaryTreeAlgorithms.rootToLeafPaths(randomTree)) {
+                shortest = Math.min(shortest, path.size());
+                longest = Math.max(longest, path.size());
+            }
+            List<Integer> firsts = new ArrayList<>();
+            List<Integer> lasts = new ArrayList<>();
+            for (List<Integer> level : BinaryTreeAlgorithms.levels(randomTree)) {
+                firsts.add(level.get(0));
+                lasts.add(level.get(level.size() - 1));
+            }
+            allDepthsAndViews = allDepthsAndViews
+                    && BinaryTreeAlgorithms.minDepth(randomTree) == shortest - 1
+                    && BinaryTreeAlgorithms.height(randomTree) == longest - 1
+                    && BinaryTreeAlgorithms.leftView(randomTree).equals(firsts)
+                    && BinaryTreeAlgorithms.rightView(randomTree).equals(lasts);
+        }
+        check("minDepth, height and the views match on 100 random trees", true, allDepthsAndViews);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
