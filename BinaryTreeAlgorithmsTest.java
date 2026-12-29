@@ -222,6 +222,21 @@ public class BinaryTreeAlgorithmsTest {
         // The longest path decides, no matter on which side it is
         check("height with the longest path on the left", 3, BinaryTreeAlgorithms.height(build(50, 30, 70, 40, 35)));
 
+        // minDepth: the shortest path from the root down to a leaf
+        check("min depth of perfect tree", 2, BinaryTreeAlgorithms.minDepth(perfect));
+        check("min depth with a leaf right below the root", 1, BinaryTreeAlgorithms.minDepth(build(50, 30, 70, 20, 40)));
+        check("min depth of single node", 0, BinaryTreeAlgorithms.minDepth(single));
+        check("min depth of empty tree", -1, BinaryTreeAlgorithms.minDepth(new BinaryTree()));
+        check("min depth of null", -1, BinaryTreeAlgorithms.minDepth(null));
+        // A node with one child is not a leaf, so the chain only ends at 3
+        check("min depth of a short chain", 2, BinaryTreeAlgorithms.minDepth(build(1, 2, 3)));
+        check("min depth of a very deep chain", 99_999, BinaryTreeAlgorithms.minDepth(chain(100_000)));
+        // The leaf -1 is found on level 1, before the long chain is visited
+        check("min depth stops at the first leaf", 1,
+                BinaryTreeAlgorithms.minDepth(new BinaryTree(0, new BinaryTree(-1), chain(100_000))));
+        check("an empty child object is no leaf", 2,
+                BinaryTreeAlgorithms.minDepth(new BinaryTree(1, new BinaryTree(), build(2, 3))));
+
         // Node with only one child: neither full nor perfect
         BinaryTree lopsided = build(10, 5);
         check("lopsided tree is full", false, BinaryTreeAlgorithms.isFull(lopsided));

@@ -557,6 +557,36 @@ public class BinaryTreeAlgorithms {
         return height;
     }
 
+    // Minimum depth: the number of edges on the shortest path from the root
+    // down to a leaf. The opposite of height, which takes the longest path.
+    // Empty tree: -1, single node: 0, like height. Example: in
+    // 50 30 70 20 40 it is 1, because 70 is a leaf right below the root.
+    // A node with only one child is not a leaf, so in the chain 1 -> 2 -> 3
+    // the minimum depth is 2, not 0.
+    // The same level loop as height, but it stops at the first leaf: level
+    // order visits the levels from the top, so the first leaf it meets is on
+    // the highest possible level. A tree with a leaf near the root is done
+    // after a few levels, even if other parts of it are very deep.
+    public static int minDepth(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return -1;
+        }
+        int depth = 0;
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (true) {
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                BinaryTree node = queue.remove();
+                if (!node.hasLeft() && !node.hasRight()) {
+                    return depth;
+                }
+                addChildren(node, queue);
+            }
+            depth++;
+        }
+    }
+
     // Number of nodes in the tree. Empty tree: 0.
     // Also uses a queue, so it works for very deep trees.
     public static int size(BinaryTree tree) {
