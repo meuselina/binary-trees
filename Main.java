@@ -32,10 +32,12 @@ public class Main {
         System.out.println();
         System.out.println("Size:           " + BinaryTreeAlgorithms.size(tree));
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(tree));
+        System.out.println("Min depth:      " + BinaryTreeAlgorithms.minDepth(tree) + "   (shortest path down to a leaf)");
         System.out.println("Leaves:         " + BinaryTreeAlgorithms.leaves(tree));
         System.out.println("Width:          " + BinaryTreeAlgorithms.width(tree) + "   (nodes on the widest level)");
         System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree) + "   (edges on the longest path)");
         System.out.println("Max path sum:   " + BinaryTreeAlgorithms.maxPathSum(tree) + "   (40 + 30 + 50 + 70 + 80)");
+        System.out.println("Left view:      " + BinaryTreeAlgorithms.leftView(tree));
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
         System.out.println("Columns:        " + BinaryTreeAlgorithms.verticalOrder(tree) + "   (40 and 60 are under the root)");
         System.out.println("Top view:       " + BinaryTreeAlgorithms.topView(tree) + "   (40 and 60 hidden by the root)");
@@ -126,6 +128,8 @@ public class Main {
         System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree));
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree)
                 + "   (65 is a left child, but alone on its level)");
+        System.out.println("Min depth:      " + BinaryTreeAlgorithms.minDepth(tree)
+                + "   (still 2, the leaves 20 and 40 did not move)");
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
@@ -145,6 +149,7 @@ public class Main {
         System.out.println();
         System.out.println("Inserted in sorted order: 1 2 3 4 5 6 7");
         System.out.println("Height:         " + BinaryTreeAlgorithms.height(chain));
+        System.out.println("Min depth:      " + BinaryTreeAlgorithms.minDepth(chain) + "   (the only leaf is at the bottom)");
         System.out.println("Balanced:       " + BinaryTreeAlgorithms.isBalanced(chain));
 
         BinaryTree balanced = BinaryTreeAlgorithms.balance(chain);
