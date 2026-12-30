@@ -1108,6 +1108,25 @@ public class BinaryTreeAlgorithmsTest {
             allRebuiltFromTwo = allRebuiltFromTwo && BinaryTreeAlgorithms.sameTree(randomTree, rebuilt);
         }
         check("preorder and inorder rebuild 100 random trees", true, allRebuiltFromTwo);
+
+        // fromPostorderAndInorder on the same kind of random trees. The
+        // rebuilt tree must also have the same preorder, which it never
+        // got as input.
+        boolean allRebuiltFromPostorder = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> shuffled = new ArrayList<>();
+            for (int value = 1; value <= 50; value++) {
+                shuffled.add(value);
+            }
+            Collections.shuffle(shuffled, random);
+            BinaryTree randomTree = randomShape(shuffled, random);
+            BinaryTree rebuilt = BinaryTreeAlgorithms.fromPostorderAndInorder(
+                    listOf(BinaryTreeAlgorithms.postorder(randomTree)),
+                    listOf(BinaryTreeAlgorithms.inorder(randomTree)));
+            allRebuiltFromPostorder = allRebuiltFromPostorder && BinaryTreeAlgorithms.sameTree(randomTree, rebuilt)
+                    && BinaryTreeAlgorithms.preorder(rebuilt).equals(BinaryTreeAlgorithms.preorder(randomTree));
+        }
+        check("postorder and inorder rebuild 100 random trees", true, allRebuiltFromPostorder);
         // Makes sure the test above really used trees that are not sorted
         check("the random trees are not search trees", 100, notSearchTrees);
 
