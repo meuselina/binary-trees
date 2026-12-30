@@ -1228,6 +1228,39 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("minDepth, height and the views match on 100 random trees", true, allDepthsAndViews);
 
+        // nodesAtDistance, checked against distance, which works in a
+        // different way: it compares the two paths from the root in a
+        // search tree. For a random target, the values at distance k must be
+        // exactly those whose distance to the target is k. Every value is at
+        // one distance only, so counting over all k gives the size.
+        boolean allAtDistance = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> shuffled = new ArrayList<>();
+            for (int value = 1; value <= 30; value++) {
+                shuffled.add(value);
+            }
+            Collections.shuffle(shuffled, random);
+            BinaryTree randomTree = null;
+            for (int value : shuffled) {
+                randomTree = BinaryTreeAlgorithms.insert(randomTree, value);
+            }
+            int target = 1 + random.nextInt(30);
+            int counted = 0;
+            for (int k = 0; k < 30; k++) {
+                List<Integer> expected = new ArrayList<>();
+                for (int value = 1; value <= 30; value++) {
+                    if (BinaryTreeAlgorithms.distance(randomTree, target, value) == k) {
+                        expected.add(value);
+                    }
+                }
+                List<Integer> actual = BinaryTreeAlgorithms.nodesAtDistance(randomTree, target, k);
+                allAtDistance = allAtDistance && expected.equals(actual);
+                counted += actual.size();
+            }
+            allAtDistance = allAtDistance && counted == 30;
+        }
+        check("nodesAtDistance matches distance on 100 random search trees", true, allAtDistance);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
