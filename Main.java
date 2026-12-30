@@ -62,6 +62,8 @@ public class Main {
         System.out.println("Path to 40:     " + BinaryTreeAlgorithms.pathTo(tree, 40));
         System.out.println("Common ancestor of 20 and 40: " + BinaryTreeAlgorithms.lowestCommonAncestor(tree, 20, 40));
         System.out.println("Distance from 20 to 70: " + BinaryTreeAlgorithms.distance(tree, 20, 70));
+        System.out.println("2 steps from 30: " + BinaryTreeAlgorithms.nodesAtDistance(tree, 30, 2) + "   (up to 50, down to 70)");
+        System.out.println("3 steps from 30: " + BinaryTreeAlgorithms.nodesAtDistance(tree, 30, 3));
         System.out.println("Path sum 100:   " + BinaryTreeAlgorithms.hasPathSum(tree, 100) + "   (50 + 30 + 20)");
         System.out.println("Path sum 80:    " + BinaryTreeAlgorithms.hasPathSum(tree, 80) + "   (50 + 30 does not end at a leaf)");
         System.out.println("Root to leaf paths: " + BinaryTreeAlgorithms.rootToLeafPaths(tree));
@@ -112,6 +114,10 @@ public class Main {
         System.out.println("Rebuilt from preorder [1, 2, 4, 3] and inorder [4, 2, 1, 3]:");
         System.out.print(BinaryTreeAlgorithms.draw(rebuilt));
         System.out.println("Postorder: " + BinaryTreeAlgorithms.postorder(rebuilt));
+        BinaryTree rebuiltFromPostorder = BinaryTreeAlgorithms.fromPostorderAndInorder(
+                List.of(4, 2, 3, 1), List.of(4, 2, 1, 3));
+        System.out.println("Rebuilt from postorder [4, 2, 3, 1] and the same inorder, same tree: "
+                + BinaryTreeAlgorithms.sameTree(rebuilt, rebuiltFromPostorder));
 
         // A tree saved as one line: level order, # marks a missing child
         BinaryTree fromLine = BinaryTreeAlgorithms.deserialize("1 2 3 # 4");
