@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-408%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-433%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -65,15 +65,17 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `trim` | Removes every value outside a range from a search tree (in place) |
 | `lowestCommonAncestor` | Deepest node that has both given values in its subtree |
 | `distance` | Number of edges between two values, up to their common ancestor and down again |
+| `nodesAtDistance` | All values exactly k edges away from a node, going up to the parent as well as down, in any tree |
 | `balance` | Builds a new balanced search tree with the same values |
 | `fromPreorderAndInorder` | Rebuilds any binary tree (not only a search tree) from its preorder and inorder values |
+| `fromPostorderAndInorder` | The same from postorder and inorder: builds the mirror image from both lists read backwards and mirrors it |
 | `serialize`, `deserialize` | Writes any tree as one line in level order with `#` for a missing child, and builds the same tree back from it, also with repeated values |
 
 ## Why balancing matters
 
 Inserting values in sorted order is the worst case for a search tree: every value goes to the right, and the tree becomes a long chain. Searching it is then as slow as searching a list. `balance` fixes this by taking the sorted values and always using the middle one as the next root. A chain of 100,001 nodes then has a height of only 16.
 
-All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `diameter` needs the heights of both children before their parent, so it lists the nodes in level order and handles them from the back, storing each height in a map. `maxPathSum` works the same way with sums instead of heights. `fromPreorderAndInorder` places each preorder value with a stack: as long as inorder has not reached the node on top, the new value is its left child; otherwise nodes come off the stack while inorder visits them, and the new value is the right child of the last one. `rootToLeafPaths` stores the parent of every node in a map and walks back up from each leaf, so it never copies a path while going down. `deserialize` reads the line of `serialize` with a queue of the nodes that still wait for their children: each one takes the next two parts, first for its left and then for its right child. `flatten` needs no stack at all: in preorder the left subtree comes right after its node and ends at its rightmost node, so the right subtree is hung below that node and the left subtree moves to the right. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
+All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `diameter` needs the heights of both children before their parent, so it lists the nodes in level order and handles them from the back, storing each height in a map. `maxPathSum` works the same way with sums instead of heights. `fromPreorderAndInorder` places each preorder value with a stack: as long as inorder has not reached the node on top, the new value is its left child; otherwise nodes come off the stack while inorder visits them, and the new value is the right child of the last one. `fromPostorderAndInorder` reuses it: postorder read backwards is the preorder of the mirror image, and inorder read backwards is its inorder, so it builds the mirror and turns it around with `mirror`. `nodesAtDistance` also stores the parent of every node, so it can walk through the tree like through a network of roads: one step per round to the children and the parent, with a set of visited nodes so it never goes back. `rootToLeafPaths` stores the parent of every node in a map and walks back up from each leaf, so it never copies a path while going down. `deserialize` reads the line of `serialize` with a queue of the nodes that still wait for their children: each one takes the next two parts, first for its left and then for its right child. `flatten` needs no stack at all: in preorder the left subtree comes right after its node and ends at its rightmost node, so the right subtree is hung below that node and the left subtree moves to the right. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
 
 ## Testing against TreeSet
 
@@ -85,6 +87,10 @@ A third one trims 100 random search trees to a random range and checks that exac
 
 A fourth one builds 100 random trees of any shape, which are not search trees, from the shuffled values 1 to 50. For each one, `fromPreorderAndInorder` must rebuild exactly the same tree from its preorder and inorder values. For a search tree the preorder alone would be enough, but for other trees the inorder is needed to know which values are on the left.
 
+The same random trees are rebuilt with `fromPostorderAndInorder`, which must give the same tree and therefore also the same preorder, even though it never saw the preorder.
+
+A fifth one checks `nodesAtDistance` against `distance` on 100 random search trees with the values 1 to 30: for a random target and every k, the values it returns must be exactly the ones whose `distance` to the target is k. `distance` works in a completely different way, by comparing the two paths from the root, so a mistake in one of them would show up.
+
 ## Quick start
 
 You only need a JDK (tested with Java 21). No build tool, no external libraries.
@@ -95,7 +101,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 408 tests
+java BinaryTreeAlgorithmsTest   # 433 tests
 ```
 
 ## Example output
@@ -151,6 +157,8 @@ Rank of 45:     3   (values smaller than 45)
 Path to 40:     [50, 30, 40]
 Common ancestor of 20 and 40: 30
 Distance from 20 to 70: 3
+2 steps from 30: [70]   (up to 50, down to 70)
+3 steps from 30: [60, 80]
 Path sum 100:   true   (50 + 30 + 20)
 Path sum 80:    false   (50 + 30 does not end at a leaf)
 Root to leaf paths: [[50, 30, 20], [50, 30, 40], [50, 70, 60], [50, 70, 80]]
@@ -190,6 +198,7 @@ Rebuilt from preorder [1, 2, 4, 3] and inorder [4, 2, 1, 3]:
     2
         4
 Postorder:  4 2 3 1
+Rebuilt from postorder [4, 2, 3, 1] and the same inorder, same tree: true
 
 Built from the line "1 2 3 # 4" (2 has no left child):
     3
@@ -238,7 +247,7 @@ Balanced:       true
 
 ```
 $ java BinaryTreeAlgorithmsTest
-408 tests passed, 0 failed.
+433 tests passed, 0 failed.
 ```
 
 ## Files
@@ -248,7 +257,7 @@ $ java BinaryTreeAlgorithmsTest
 | `BinaryTreeAlgorithms.java` | The algorithms |
 | `BinaryTree.java` | The binary tree data structure |
 | `Main.java` | Demo that builds a search tree and runs the algorithms |
-| `BinaryTreeAlgorithmsTest.java` | 408 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy, symmetric trees that differ only at the bottom, a longest path that bends below the root, path sums larger than an int, a subtree at the bottom of a deep chain, rebuilding random search trees from their preorder, rebuilding random trees of any shape from their preorder and inorder, serializing random trees with repeated values and reading them back, flattening random trees with repeated values, comparing `minDepth`, `height` and both views with `rootToLeafPaths` and `levels` on random trees, a leaf right below the root of a very deep tree, lines with tabs and line breaks, lines that are not a tree, traversals that belong to no tree, path sums with only negative values, the closest value at the int limits, trimming a search tree where a removed node still has values in the range below it) and a random comparison with `java.util.TreeSet` |
+| `BinaryTreeAlgorithmsTest.java` | 433 automated tests, including edge cases (empty tree, single node, duplicates, deleting the root or the last value, trees that break the search tree rule, traversals of trees that are not sorted, chains of 100,000 nodes to the left and to the right, a full tree 50,000 levels deep, mirroring a tree twice and changing a copy, symmetric trees that differ only at the bottom, a longest path that bends below the root, path sums larger than an int, a subtree at the bottom of a deep chain, rebuilding random search trees from their preorder, rebuilding random trees of any shape from their preorder and inorder and from their postorder and inorder, comparing `nodesAtDistance` with `distance` on random search trees, serializing random trees with repeated values and reading them back, flattening random trees with repeated values, comparing `minDepth`, `height` and both views with `rootToLeafPaths` and `levels` on random trees, a leaf right below the root of a very deep tree, lines with tabs and line breaks, lines that are not a tree, traversals that belong to no tree, path sums with only negative values, the closest value at the int limits, trimming a search tree where a removed node still has values in the range below it) and a random comparison with `java.util.TreeSet` |
 
 ## Built with
 
