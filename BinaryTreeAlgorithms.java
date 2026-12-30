@@ -1350,6 +1350,29 @@ public class BinaryTreeAlgorithms {
         return root;
     }
 
+    // Builds the one binary tree that has the given postorder and inorder
+    // values. Example: postorder [4, 2, 3, 1] and inorder [4, 2, 1, 3] give
+    // the same tree as in fromPreorderAndInorder: 1 with the children 2 and
+    // 3, and 4 as the left child of 2. The same rules apply: different
+    // values, lists of the same length, two empty lists give null, and wrong
+    // input throws an IllegalArgumentException.
+    // Idea: read backwards, postorder (left, right, root) becomes root,
+    // right, left. That is the preorder of the mirror image, and inorder
+    // backwards is the inorder of the mirror image. So
+    // fromPreorderAndInorder builds the mirror from the two reversed lists,
+    // and mirroring it once more gives the tree we want. Nothing new has to
+    // be checked, and it works for very deep trees, too.
+    public static BinaryTree fromPostorderAndInorder(List<Integer> postorder, List<Integer> inorder) {
+        // Copies, so the lists of the caller stay as they are
+        List<Integer> mirrorPreorder = new ArrayList<>(postorder);
+        List<Integer> mirrorInorder = new ArrayList<>(inorder);
+        Collections.reverse(mirrorPreorder);
+        Collections.reverse(mirrorInorder);
+        BinaryTree tree = fromPreorderAndInorder(mirrorPreorder, mirrorInorder);
+        mirror(tree);
+        return tree;
+    }
+
     // Writes the tree as one line of text that keeps its exact shape, so
     // deserialize can build the same tree again, for example after saving it
     // to a file. Traversals alone lose the shape (see sameTree), and

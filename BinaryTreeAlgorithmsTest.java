@@ -965,6 +965,36 @@ public class BinaryTreeAlgorithmsTest {
         check("rebuild a very deep chain to the right", true, BinaryTreeAlgorithms.sameTree(chain(100_000),
                 BinaryTreeAlgorithms.fromPreorderAndInorder(deepPreorder, deepPreorder)));
 
+        // fromPostorderAndInorder: the root comes last instead of first
+        check("rebuild from postorder a tree that is not sorted", true, BinaryTreeAlgorithms.sameTree(notSorted,
+                BinaryTreeAlgorithms.fromPostorderAndInorder(List.of(4, 2, 3, 1), List.of(4, 2, 1, 3))));
+        check("rebuild the perfect tree from postorder", true, BinaryTreeAlgorithms.sameTree(perfect,
+                BinaryTreeAlgorithms.fromPostorderAndInorder(
+                        List.of(20, 40, 30, 60, 80, 70, 50), List.of(20, 30, 40, 50, 60, 70, 80))));
+        // Postorder [2, 1] alone could be a left or a right child of 1
+        check("rebuild a left child from postorder", true, BinaryTreeAlgorithms.fromPostorderAndInorder(
+                List.of(2, 1), List.of(2, 1)).hasLeft());
+        check("rebuild a right child from postorder", true, BinaryTreeAlgorithms.fromPostorderAndInorder(
+                List.of(2, 1), List.of(1, 2)).hasRight());
+        check("rebuild from empty postorder and inorder", true,
+                BinaryTreeAlgorithms.fromPostorderAndInorder(List.of(), List.of()) == null);
+        List<Integer> postorderInput = new ArrayList<>(List.of(4, 2, 3, 1));
+        BinaryTreeAlgorithms.fromPostorderAndInorder(postorderInput, List.of(4, 2, 1, 3));
+        check("the postorder list is not changed", List.of(4, 2, 3, 1), postorderInput);
+        check("postorder lists of different length throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPostorderAndInorder(List.of(1, 2), List.of(1))));
+        check("repeated values in postorder throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPostorderAndInorder(List.of(5, 5), List.of(5, 5))));
+        // Inorder puts 3 on the left of the root 1 and 2 on its right, so
+        // postorder would have to list 3 before 2
+        check("postorder and inorder of two different trees throw", true, throwsIllegalArgument(
+                () -> BinaryTreeAlgorithms.fromPostorderAndInorder(List.of(2, 3, 1), List.of(3, 1, 2))));
+        // Postorder of the chain 1 -> 2 -> ... -> 100000 to the right
+        List<Integer> deepPostorder = new ArrayList<>(deepPreorder);
+        Collections.reverse(deepPostorder);
+        check("rebuild a very deep chain from postorder", true, BinaryTreeAlgorithms.sameTree(chain(100_000),
+                BinaryTreeAlgorithms.fromPostorderAndInorder(deepPostorder, deepPreorder)));
+
         // serialize: level order with "#" for a missing child, keeps the shape
         check("serialize the perfect tree", "50 30 70 20 40 60 80", BinaryTreeAlgorithms.serialize(perfect));
         check("serialize a tree with a gap", "50 30 70 # 40",
