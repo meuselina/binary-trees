@@ -736,6 +736,32 @@ public class BinaryTreeAlgorithmsTest {
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.distance(perfect, 20, 65)));
         check("distance in an empty tree throws", true,
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.distance(null, 1, 2)));
+
+        // nodesAtDistance: k steps up or down from the target
+        check("nodes at distance 1 from 30", List.of(20, 40, 50), BinaryTreeAlgorithms.nodesAtDistance(perfect, 30, 1));
+        check("nodes at distance 2 from 30", List.of(70), BinaryTreeAlgorithms.nodesAtDistance(perfect, 30, 2));
+        check("nodes at distance 3 from 30", List.of(60, 80), BinaryTreeAlgorithms.nodesAtDistance(perfect, 30, 3));
+        check("nodes at distance 2 from the root", List.of(20, 40, 60, 80),
+                BinaryTreeAlgorithms.nodesAtDistance(perfect, 50, 2));
+        // From 20, the sibling 40 and the uncle 70 are both two steps away
+        check("nodes at distance 2 from a leaf", List.of(40, 50), BinaryTreeAlgorithms.nodesAtDistance(perfect, 20, 2));
+        check("nodes at distance 0 is the target", List.of(30), BinaryTreeAlgorithms.nodesAtDistance(perfect, 30, 0));
+        check("nodes further away than the tree reaches", List.of(),
+                BinaryTreeAlgorithms.nodesAtDistance(perfect, 20, 5));
+        // From 4 up to 2 and 1, then down to 3
+        check("nodes at distance in a tree that is not sorted", List.of(3),
+                BinaryTreeAlgorithms.nodesAtDistance(notSorted, 4, 3));
+        check("nodes at distance in a single node", List.of(),
+                BinaryTreeAlgorithms.nodesAtDistance(new BinaryTree(7), 7, 1));
+        check("nodes at distance from a missing target throw", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.nodesAtDistance(perfect, 65, 1)));
+        check("nodes at distance in an empty tree throw", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.nodesAtDistance(null, 1, 1)));
+        check("nodes at a negative distance throw", true,
+                throwsIllegalArgument(() -> BinaryTreeAlgorithms.nodesAtDistance(perfect, 30, -1)));
+        // The way up from the bottom of a very deep chain needs no recursion
+        check("nodes at distance in a very deep chain", List.of(1),
+                BinaryTreeAlgorithms.nodesAtDistance(chain(100_000), 100_000, 99_999));
         check("distance from top to bottom of a very deep tree", 100_000,
                 BinaryTreeAlgorithms.distance(deep, 1, 100_001));
 

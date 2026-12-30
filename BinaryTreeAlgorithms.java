@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
+import java.util.Set;
 import java.util.TreeMap;
 
 public class BinaryTreeAlgorithms {
@@ -1145,6 +1146,72 @@ public class BinaryTreeAlgorithms {
             shared++;
         }
         return pathA.size() + pathB.size() - 2 * shared;
+    }
+
+    // All values exactly k edges away from the target, in ascending order.
+    // The way may go up to the parent as well as down to the children.
+    // Example: in 50 30 70 20 40 60 80, the values at distance 2 from 30 are
+    // [70] (up to 50, down to 70), and at distance 3 they are [60, 80].
+    // Distance 0 gives only the target itself. Works for any tree, not only
+    // search trees. If the target appears more than once, the node that
+    // level order meets first counts. A target that is not in the tree, or
+    // a negative k, throws an IllegalArgumentException.
+    // Idea: with links to the parents, the tree is like a network of roads
+    // between the nodes. First a level order walk finds the target and
+    // remembers the parent of every node. Then a second walk starts at the
+    // target and goes one step further in every round, to the left child,
+    // the right child and the parent. The "seen" set makes sure no node is
+    // visited twice, otherwise a step down would come straight back up.
+    // After k rounds, the queue holds exactly the nodes at distance k.
+    public static List<Integer> nodesAtDistance(BinaryTree tree, int target, int k) {
+        if (k < 0) {
+            throw new IllegalArgumentException("The distance cannot be negative.");
+        }
+        // Compared by identity, like the heights in diameter
+        Map<BinaryTree, BinaryTree> parents = new HashMap<>();
+        BinaryTree start = null;
+        if (tree != null && tree.hasItem()) {
+            Queue<BinaryTree> queue = new ArrayDeque<>();
+            queue.add(tree);
+            while (!queue.isEmpty() && start == null) {
+                BinaryTree node = queue.remove();
+                if (node.getItem() == target) {
+                    start = node;
+                }
+                for (BinaryTree child : new BinaryTree[] {node.getLeft(), node.getRight()}) {
+                    if (child != null && child.hasItem()) {
+                        parents.put(child, node);
+                        queue.add(child);
+                    }
+                }
+            }
+        }
+        if (start == null) {
+            throw new IllegalArgumentException("The target must be in the tree.");
+        }
+        Set<BinaryTree> seen = new HashSet<>();
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(start);
+        seen.add(start);
+        for (int step = 0; step < k && !queue.isEmpty(); step++) {
+            int nodesThisStep = queue.size();
+            for (int i = 0; i < nodesThisStep; i++) {
+                BinaryTree node = queue.remove();
+                BinaryTree[] neighbours = {node.getLeft(), node.getRight(), parents.get(node)};
+                for (BinaryTree next : neighbours) {
+                    // add returns false if the node was already in the set
+                    if (next != null && next.hasItem() && seen.add(next)) {
+                        queue.add(next);
+                    }
+                }
+            }
+        }
+        List<Integer> values = new ArrayList<>();
+        for (BinaryTree node : queue) {
+            values.add(node.getItem());
+        }
+        Collections.sort(values);
+        return values;
     }
 
     // All values of a binary search tree in ascending order. This is an
