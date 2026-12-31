@@ -1337,6 +1337,34 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("boundary matches its mirror and the leaves on 100 random trees", true, allBoundaries);
 
+        // isCousins on 100 random search trees with the values 1 to 20,
+        // checked with pathTo and distance for every pair. Two values are on
+        // the same level if their paths from the root are equally long.
+        // Siblings are then exactly 2 edges apart (up to the parent and down
+        // again), so cousins are the pairs on the same level that are
+        // further apart than that.
+        boolean allCousins = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> shuffled = new ArrayList<>();
+            for (int value = 1; value <= 20; value++) {
+                shuffled.add(value);
+            }
+            Collections.shuffle(shuffled, random);
+            BinaryTree randomTree = null;
+            for (int value : shuffled) {
+                randomTree = BinaryTreeAlgorithms.insert(randomTree, value);
+            }
+            for (int a = 1; a <= 20; a++) {
+                for (int b = 1; b <= 20; b++) {
+                    boolean sameLevel = BinaryTreeAlgorithms.pathTo(randomTree, a).size()
+                            == BinaryTreeAlgorithms.pathTo(randomTree, b).size();
+                    boolean expected = sameLevel && BinaryTreeAlgorithms.distance(randomTree, a, b) > 2;
+                    allCousins = allCousins && BinaryTreeAlgorithms.isCousins(randomTree, a, b) == expected;
+                }
+            }
+        }
+        check("isCousins matches pathTo and distance on 100 random search trees", true, allCousins);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
