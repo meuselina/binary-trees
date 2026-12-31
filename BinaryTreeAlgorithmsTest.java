@@ -787,6 +787,24 @@ public class BinaryTreeAlgorithmsTest {
         // The way up from the bottom of a very deep chain needs no recursion
         check("nodes at distance in a very deep chain", List.of(1),
                 BinaryTreeAlgorithms.nodesAtDistance(chain(100_000), 100_000, 99_999));
+
+        // isCousins: same level, different parents
+        check("20 and 60 are cousins", true, BinaryTreeAlgorithms.isCousins(perfect, 20, 60));
+        check("cousins in the other order", true, BinaryTreeAlgorithms.isCousins(perfect, 60, 20));
+        check("40 and 60 are cousins", true, BinaryTreeAlgorithms.isCousins(perfect, 40, 60));
+        check("siblings are not cousins", false, BinaryTreeAlgorithms.isCousins(perfect, 20, 40));
+        check("different levels are not cousins", false, BinaryTreeAlgorithms.isCousins(perfect, 30, 20));
+        check("the root has no cousins", false, BinaryTreeAlgorithms.isCousins(perfect, 50, 30));
+        check("a value is not its own cousin", false, BinaryTreeAlgorithms.isCousins(perfect, 20, 20));
+        check("a missing value has no cousins", false, BinaryTreeAlgorithms.isCousins(perfect, 20, 65));
+        check("no cousins in null", false, BinaryTreeAlgorithms.isCousins(null, 1, 2));
+        check("no cousins in empty tree", false, BinaryTreeAlgorithms.isCousins(new BinaryTree(), 1, 2));
+        // In notSorted, 4 is one level below 3
+        check("cousins in a tree that is not sorted", false, BinaryTreeAlgorithms.isCousins(notSorted, 4, 3));
+        check("cousins in the outline tree", true, BinaryTreeAlgorithms.isCousins(outline, 4, 5));
+        // Every level of deepFull holds two siblings only, so nothing there has a cousin
+        check("siblings at the bottom of a very deep full tree", false,
+                BinaryTreeAlgorithms.isCousins(deepFull, 99_997, 100_000));
         check("distance from top to bottom of a very deep tree", 100_000,
                 BinaryTreeAlgorithms.distance(deep, 1, 100_001));
 

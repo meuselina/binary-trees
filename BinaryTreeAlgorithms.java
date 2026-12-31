@@ -1267,6 +1267,53 @@ public class BinaryTreeAlgorithms {
         return values;
     }
 
+    // Checks if two values are cousins: on the same level, but with
+    // different parents. Example: in 50 30 70 20 40 60 80, 20 and 60 are
+    // cousins, but 20 and 40 are not (they are siblings, with the same
+    // parent 30), and neither are 30 and 20 (different levels). The root has
+    // no parent, so it has no cousins. Works for any tree, not only search
+    // trees. The two values should be different from each other; a value
+    // that is not in the tree gives false.
+    // The level loop of rightView looks at one level per round. Every node
+    // looks at its own children, so when a child holds a or b, the node is
+    // its parent. After a round there are three cases: both were found on
+    // the next level (cousins if the parents differ), only one was found
+    // (different levels, so no), or none (go on with the next level).
+    public static boolean isCousins(BinaryTree tree, int a, int b) {
+        if (tree == null || !tree.hasItem() || a == b) {
+            return false;
+        }
+        Queue<BinaryTree> queue = new ArrayDeque<>();
+        queue.add(tree);
+        while (!queue.isEmpty()) {
+            BinaryTree parentOfA = null;
+            BinaryTree parentOfB = null;
+            int nodesOnLevel = queue.size();
+            for (int i = 0; i < nodesOnLevel; i++) {
+                BinaryTree node = queue.remove();
+                for (BinaryTree child : new BinaryTree[] {node.getLeft(), node.getRight()}) {
+                    if (child != null && child.hasItem()) {
+                        if (child.getItem() == a) {
+                            parentOfA = node;
+                        }
+                        if (child.getItem() == b) {
+                            parentOfB = node;
+                        }
+                        queue.add(child);
+                    }
+                }
+            }
+            if (parentOfA != null && parentOfB != null) {
+                // Compared by identity: two different nodes can hold the same value
+                return parentOfA != parentOfB;
+            }
+            if (parentOfA != null || parentOfB != null) {
+                return false;
+            }
+        }
+        return false;
+    }
+
     // All values of a binary search tree in ascending order. This is an
     // inorder traversal with our own stack instead of recursion, so it also
     // works for very deep trees. For a tree that is not a search tree, the
