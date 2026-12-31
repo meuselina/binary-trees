@@ -473,6 +473,31 @@ public class BinaryTreeAlgorithmsTest {
         check("top view of a very deep chain", 100_000,
                 BinaryTreeAlgorithms.topView(chain(100_000)).size());
 
+        // boundary: root, left edge, leaves, right edge from the bottom up
+        check("boundary of perfect tree", List.of(50, 30, 20, 40, 60, 80, 70),
+                BinaryTreeAlgorithms.boundary(perfect));
+        check("boundary of empty tree", List.of(), BinaryTreeAlgorithms.boundary(new BinaryTree()));
+        check("boundary of null", List.of(), BinaryTreeAlgorithms.boundary(null));
+        check("boundary of single node", List.of(7), BinaryTreeAlgorithms.boundary(new BinaryTree(7)));
+        // 1 has the children 2 and 3, only 2 has a child 4: 2 is on the left
+        // edge, 4 and 3 are leaves, and the right edge is empty
+        check("boundary of a tree that is not sorted", List.of(1, 2, 4, 3),
+                BinaryTreeAlgorithms.boundary(notSorted));
+        // Without a left child there is no left edge: the leaf 5, then 4, 3, 2 going up
+        check("boundary of a chain to the right", List.of(1, 5, 4, 3, 2),
+                BinaryTreeAlgorithms.boundary(chain(5)));
+        check("boundary of a chain to the left", List.of(30, 20, 10),
+                BinaryTreeAlgorithms.boundary(build(30, 20, 10)));
+        // The left edge turns right at 2, because 2 has no left child; 5 is
+        // inside the tree and not on the outline
+        BinaryTree outline = new BinaryTree(1,
+                new BinaryTree(2, null, new BinaryTree(4, new BinaryTree(6), null)),
+                new BinaryTree(3, new BinaryTree(5, null, new BinaryTree(7)), new BinaryTree(8)));
+        check("boundary edge turns when a child is missing", List.of(1, 2, 4, 6, 7, 8, 3),
+                BinaryTreeAlgorithms.boundary(outline));
+        check("boundary of a very deep chain has every value", 100_000,
+                BinaryTreeAlgorithms.boundary(chain(100_000)).size());
+
         // Diameter: edges on the longest path between any two nodes
         check("diameter of perfect tree", 4, BinaryTreeAlgorithms.diameter(perfect));
         check("diameter of empty tree", 0, BinaryTreeAlgorithms.diameter(new BinaryTree()));

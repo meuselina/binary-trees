@@ -284,6 +284,59 @@ public class BinaryTreeAlgorithms {
         return view;
     }
 
+    // The values on the outline of the tree, going around it once against
+    // the clock: the root, the left edge from the top down, all leaves from
+    // left to right, and the right edge from the bottom up. Example: for
+    // 50 30 70 20 40 60 80 it is [50, 30, 20, 40, 60, 80, 70]. Every node
+    // comes only once, so the leaves at the end of both edges are not
+    // repeated. A tree with only one node gives just that node.
+    // The left edge starts at the left child of the root and goes left,
+    // or right if there is no left child, until it reaches a leaf. The
+    // right edge is the same with the sides swapped. If the root has no left
+    // child, there is no left edge: in a chain to the right, only the root,
+    // the leaf at the bottom and the right edge going up are left.
+    // A preorder with a stack meets the leaves from left to right, so it
+    // collects them. Everything uses loops, so very deep trees work, too.
+    public static List<Integer> boundary(BinaryTree tree) {
+        List<Integer> values = new ArrayList<>();
+        if (tree == null || !tree.hasItem()) {
+            return values;
+        }
+        values.add(tree.getItem());
+        if (!tree.hasLeft() && !tree.hasRight()) {
+            return values;
+        }
+        BinaryTree node = tree.hasLeft() ? tree.getLeft() : null;
+        while (node != null && (node.hasLeft() || node.hasRight())) {
+            values.add(node.getItem());
+            node = node.hasLeft() ? node.getLeft() : node.getRight();
+        }
+        Deque<BinaryTree> stack = new ArrayDeque<>();
+        stack.push(tree);
+        while (!stack.isEmpty()) {
+            BinaryTree next = stack.pop();
+            if (!next.hasLeft() && !next.hasRight()) {
+                values.add(next.getItem());
+            }
+            if (next.hasRight()) {
+                stack.push(next.getRight());
+            }
+            if (next.hasLeft()) {
+                stack.push(next.getLeft());
+            }
+        }
+        // The right edge is found from the top down, but listed bottom up
+        List<Integer> rightEdge = new ArrayList<>();
+        node = tree.hasRight() ? tree.getRight() : null;
+        while (node != null && (node.hasLeft() || node.hasRight())) {
+            rightEdge.add(node.getItem());
+            node = node.hasRight() ? node.getRight() : node.getLeft();
+        }
+        Collections.reverse(rightEdge);
+        values.addAll(rightEdge);
+        return values;
+    }
+
     private static void addChildren(BinaryTree node, Queue<BinaryTree> queue) {
         if (node.hasLeft()) {
             queue.add(node.getLeft());
