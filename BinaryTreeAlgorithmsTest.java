@@ -1304,6 +1304,39 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("nodesAtDistance matches distance on 100 random search trees", true, allAtDistance);
 
+        // boundary on 100 random trees with repeated values. Mirroring swaps
+        // the left and the right edge and turns the order of the leaves
+        // around, so going around the mirror against the clock is the same
+        // as going around the original with the clock: after the root, the
+        // values come in reverse. The leaves of rootToLeafPaths, which finds
+        // them in a different way, must also appear as one piece in order.
+        boolean allBoundaries = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(50);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(10) - 5);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            List<Integer> outlineValues = BinaryTreeAlgorithms.boundary(randomTree);
+            BinaryTree mirroredTree = BinaryTreeAlgorithms.copy(randomTree);
+            BinaryTreeAlgorithms.mirror(mirroredTree);
+            List<Integer> expected = new ArrayList<>(outlineValues.subList(1, outlineValues.size()));
+            Collections.reverse(expected);
+            expected.add(0, outlineValues.get(0));
+            List<Integer> leafValues = new ArrayList<>();
+            for (List<Integer> path : BinaryTreeAlgorithms.rootToLeafPaths(randomTree)) {
+                leafValues.add(path.get(path.size() - 1));
+            }
+            // A single node is the root and a leaf at once, but listed once
+            boolean leavesInside = count == 1 || Collections.indexOfSubList(outlineValues, leafValues) >= 0;
+            allBoundaries = allBoundaries
+                    && BinaryTreeAlgorithms.boundary(mirroredTree).equals(expected)
+                    && leavesInside
+                    && outlineValues.size() <= BinaryTreeAlgorithms.size(randomTree);
+        }
+        check("boundary matches its mirror and the leaves on 100 random trees", true, allBoundaries);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
