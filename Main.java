@@ -42,6 +42,7 @@ public class Main {
         System.out.println("Columns:        " + BinaryTreeAlgorithms.verticalOrder(tree) + "   (40 and 60 are under the root)");
         System.out.println("Top view:       " + BinaryTreeAlgorithms.topView(tree) + "   (40 and 60 hidden by the root)");
         System.out.println("Bottom view:    " + BinaryTreeAlgorithms.bottomView(tree) + "   (60 is the last one under the root)");
+        System.out.println("Boundary:       " + BinaryTreeAlgorithms.boundary(tree) + "   (around the outside, against the clock)");
         System.out.println("Full:           " + BinaryTreeAlgorithms.isFull(tree));
         System.out.println("Perfect:        " + BinaryTreeAlgorithms.isPerfect(tree));
         System.out.println("Complete:       " + BinaryTreeAlgorithms.isComplete(tree));
@@ -64,6 +65,8 @@ public class Main {
         System.out.println("Distance from 20 to 70: " + BinaryTreeAlgorithms.distance(tree, 20, 70));
         System.out.println("2 steps from 30: " + BinaryTreeAlgorithms.nodesAtDistance(tree, 30, 2) + "   (up to 50, down to 70)");
         System.out.println("3 steps from 30: " + BinaryTreeAlgorithms.nodesAtDistance(tree, 30, 3));
+        System.out.println("20 and 60 cousins: " + BinaryTreeAlgorithms.isCousins(tree, 20, 60) + "   (same level, different parents)");
+        System.out.println("20 and 40 cousins: " + BinaryTreeAlgorithms.isCousins(tree, 20, 40) + "   (siblings, same parent 30)");
         System.out.println("Path sum 100:   " + BinaryTreeAlgorithms.hasPathSum(tree, 100) + "   (50 + 30 + 20)");
         System.out.println("Path sum 80:    " + BinaryTreeAlgorithms.hasPathSum(tree, 80) + "   (50 + 30 does not end at a leaf)");
         System.out.println("Root to leaf paths: " + BinaryTreeAlgorithms.rootToLeafPaths(tree));
