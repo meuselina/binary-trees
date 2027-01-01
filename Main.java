@@ -37,6 +37,7 @@ public class Main {
         System.out.println("Width:          " + BinaryTreeAlgorithms.width(tree) + "   (nodes on the widest level)");
         System.out.println("Diameter:       " + BinaryTreeAlgorithms.diameter(tree) + "   (edges on the longest path)");
         System.out.println("Max path sum:   " + BinaryTreeAlgorithms.maxPathSum(tree) + "   (40 + 30 + 50 + 70 + 80)");
+        System.out.println("No neighbors:   " + BinaryTreeAlgorithms.maxSumWithoutNeighbors(tree) + "   (50 + 20 + 40 + 60 + 80, no parent with its child)");
         System.out.println("Left view:      " + BinaryTreeAlgorithms.leftView(tree));
         System.out.println("Right view:     " + BinaryTreeAlgorithms.rightView(tree));
         System.out.println("Columns:        " + BinaryTreeAlgorithms.verticalOrder(tree) + "   (40 and 60 are under the root)");
@@ -69,6 +70,7 @@ public class Main {
         System.out.println("20 and 40 cousins: " + BinaryTreeAlgorithms.isCousins(tree, 20, 40) + "   (siblings, same parent 30)");
         System.out.println("Path sum 100:   " + BinaryTreeAlgorithms.hasPathSum(tree, 100) + "   (50 + 30 + 20)");
         System.out.println("Path sum 80:    " + BinaryTreeAlgorithms.hasPathSum(tree, 80) + "   (50 + 30 does not end at a leaf)");
+        System.out.println("Paths down with sum 70: " + BinaryTreeAlgorithms.countPathsWithSum(tree, 70) + "   (70 alone, and 30 + 40)");
         System.out.println("Root to leaf paths: " + BinaryTreeAlgorithms.rootToLeafPaths(tree));
         BinaryTree leftHalf = new BinaryTree(30, new BinaryTree(20), new BinaryTree(40));
         System.out.println("Contains 30 20 40 as a subtree: " + BinaryTreeAlgorithms.isSubtree(tree, leftHalf));
