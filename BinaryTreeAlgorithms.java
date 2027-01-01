@@ -348,8 +348,9 @@ public class BinaryTreeAlgorithms {
 
     // All nodes of a non-empty tree in level order. Every child comes after
     // its parent, so going through the list backwards visits the children
-    // before their parent. diameter and maxPathSum use this to combine the
-    // results of both children at a node without recursion.
+    // before their parent. diameter, maxPathSum and maxSumWithoutNeighbors
+    // use this to combine the results of both children at a node without
+    // recursion.
     private static List<BinaryTree> nodesInLevelOrder(BinaryTree tree) {
         List<BinaryTree> nodes = new ArrayList<>();
         Queue<BinaryTree> queue = new ArrayDeque<>();
@@ -767,6 +768,43 @@ public class BinaryTreeAlgorithms {
             down.put(node, node.getItem() + Math.max(left, right));
         }
         return best;
+    }
+
+    // The largest sum of values that can be picked from the tree when no two
+    // picked nodes are neighbors, that is, parent and child. This is known
+    // as the "house robber" problem on a tree, or as the largest independent
+    // set with weights. Example: in 50 30 70 20 40 60 80, picking the root
+    // and the four leaves gives 250, more than 30 + 70 + ... would, because
+    // 30 and 70 block all the others. Picking nothing is allowed and gives 0,
+    // so negative values are never picked and the empty tree gives 0.
+    // Every node gets two answers for its subtree: "with" is the best sum if
+    // the node itself is picked, then its children must not be, and
+    // "without" is the best sum if it is not, then each child may or may not
+    // be picked, whichever is better. Like in diameter and maxPathSum, the
+    // nodes are handled from the back of the level order, so both children
+    // are done before their parent, and there is no recursion. The sums are
+    // long, so adding many large ints cannot overflow.
+    public static long maxSumWithoutNeighbors(BinaryTree tree) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        List<BinaryTree> nodes = nodesInLevelOrder(tree);
+        Map<BinaryTree, Long> with = new HashMap<>();
+        Map<BinaryTree, Long> without = new HashMap<>();
+        for (int i = nodes.size() - 1; i >= 0; i--) {
+            BinaryTree node = nodes.get(i);
+            long picked = node.getItem();
+            long notPicked = 0;
+            for (BinaryTree child : new BinaryTree[] {node.getLeft(), node.getRight()}) {
+                if (child != null && child.hasItem()) {
+                    picked += without.get(child);
+                    notPicked += Math.max(with.get(child), without.get(child));
+                }
+            }
+            with.put(node, picked);
+            without.put(node, notPicked);
+        }
+        return Math.max(with.get(tree), without.get(tree));
     }
 
     // Checks if there is a path from the root down to a leaf whose values add

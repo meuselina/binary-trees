@@ -580,6 +580,37 @@ public class BinaryTreeAlgorithmsTest {
         check("max path sum of null throws", true,
                 throwsIllegalArgument(() -> BinaryTreeAlgorithms.maxPathSum(null)));
 
+        // Largest sum without picking a parent and its child together
+        check("sum without neighbors of perfect tree", 250L, BinaryTreeAlgorithms.maxSumWithoutNeighbors(perfect));
+        // 3 on top, 3 and 1 two levels down: 3 + 3 + 1 beats 2 + 3
+        check("sum without neighbors skips a level", 7L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(BinaryTreeAlgorithms.deserialize("3 2 3 # 3 # 1")));
+        // Here the two children 4 and 5 beat the root with its grandchildren
+        check("sum without neighbors leaves out the root", 9L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(BinaryTreeAlgorithms.deserialize("3 4 5 1 3 # 1")));
+        // Two nodes that are not neighbors can still be on the same path:
+        // in the chain 5 1 1 5, the best is 5 and 5 at both ends
+        check("sum without neighbors on a short chain", 10L, BinaryTreeAlgorithms.maxSumWithoutNeighbors(
+                new BinaryTree(5, new BinaryTree(1, new BinaryTree(1, new BinaryTree(5), null), null), null)));
+        check("sum without neighbors of single node", 7L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(new BinaryTree(7)));
+        check("negative single node is not picked", 0L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(new BinaryTree(-5)));
+        check("only negative values give 0", 0L, BinaryTreeAlgorithms.maxSumWithoutNeighbors(
+                new BinaryTree(-3, new BinaryTree(-1), new BinaryTree(-2))));
+        check("negative root is skipped for its children", 9L, BinaryTreeAlgorithms.maxSumWithoutNeighbors(
+                new BinaryTree(-10, new BinaryTree(4), new BinaryTree(5))));
+        check("sum without neighbors of empty tree", 0L, BinaryTreeAlgorithms.maxSumWithoutNeighbors(null));
+        check("sum without neighbors of empty tree object", 0L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(new BinaryTree()));
+        check("sum without neighbors larger than an int", 2L * Integer.MAX_VALUE,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(new BinaryTree(Integer.MAX_VALUE,
+                        new BinaryTree(Integer.MAX_VALUE), new BinaryTree(Integer.MAX_VALUE))));
+        // In the chain 1 to 100,000 every second value can be picked, and the
+        // even ones 2 + 4 + ... + 100,000 = 2,500,050,000 are the better half
+        check("sum without neighbors of a very deep chain", 2_500_050_000L,
+                BinaryTreeAlgorithms.maxSumWithoutNeighbors(chain(100_000)));
+
         // Path sum: the paths of perfect add up to 100, 120, 180 and 200
         check("path sum 50 30 20", true, BinaryTreeAlgorithms.hasPathSum(perfect, 100));
         check("path sum 50 70 80", true, BinaryTreeAlgorithms.hasPathSum(perfect, 200));
