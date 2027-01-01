@@ -92,6 +92,42 @@ public class BinaryTreeAlgorithmsTest {
         return values;
     }
 
+    // The slow way to count the paths going down with a given sum: every
+    // node is a start, and from there every path down is followed with two
+    // lists used as stacks that move in step, one for the nodes and one for
+    // the sums.
+    private static long slowPathCount(BinaryTree tree, long target) {
+        long count = 0;
+        List<BinaryTree> starts = new ArrayList<>(List.of(tree));
+        while (!starts.isEmpty()) {
+            BinaryTree start = starts.remove(starts.size() - 1);
+            if (start.hasLeft()) {
+                starts.add(start.getLeft());
+            }
+            if (start.hasRight()) {
+                starts.add(start.getRight());
+            }
+            List<BinaryTree> nodes = new ArrayList<>(List.of(start));
+            List<Long> sums = new ArrayList<>(List.of((long) start.getItem()));
+            while (!nodes.isEmpty()) {
+                BinaryTree node = nodes.remove(nodes.size() - 1);
+                long sum = sums.remove(sums.size() - 1);
+                if (sum == target) {
+                    count++;
+                }
+                if (node.hasLeft()) {
+                    nodes.add(node.getLeft());
+                    sums.add(sum + node.getLeft().getItem());
+                }
+                if (node.hasRight()) {
+                    nodes.add(node.getRight());
+                    sums.add(sum + node.getRight().getItem());
+                }
+            }
+        }
+        return count;
+    }
+
     // Runs the action and reports whether it threw an IllegalArgumentException.
     private static boolean throwsIllegalArgument(Runnable action) {
         try {
@@ -1400,6 +1436,24 @@ public class BinaryTreeAlgorithmsTest {
             }
         }
         check("isCousins matches pathTo and distance on 100 random search trees", true, allCousins);
+
+        // countPathsWithSum on 100 random trees with small positive and
+        // negative values, so many paths share the same sum. The slow way
+        // starts at every node and walks every path down from it, adding up
+        // the values on the way, without any prefix sums.
+        boolean allPathCounts = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(50);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(7) - 3);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            int target = random.nextInt(7) - 3;
+            allPathCounts = allPathCounts
+                    && BinaryTreeAlgorithms.countPathsWithSum(randomTree, target) == slowPathCount(randomTree, target);
+        }
+        check("countPathsWithSum matches walking every path on 100 random trees", true, allPathCounts);
 
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
