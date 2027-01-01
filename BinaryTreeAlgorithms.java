@@ -846,6 +846,67 @@ public class BinaryTreeAlgorithms {
         return paths;
     }
 
+    // Counts the paths going down whose values add up to the target. A path
+    // may start at any node and end at the same node or any node below it,
+    // so unlike hasPathSum it does not have to start at the root or end at a
+    // leaf. Example: in 50 30 70 20 40 60 80, the sum 70 is reached twice,
+    // by 70 alone and by 30, 40. An empty tree has no path, so the count is 0.
+    // The idea is a prefix sum: for every node, "sum" is the total of the
+    // values from the root down to it. A path from just below an ancestor
+    // down to the node adds up to (sum of the node) - (sum of the ancestor).
+    // So the number of paths that end at a node and reach the target is the
+    // number of nodes above it with the sum (sum - target). The map counts
+    // these sums for the nodes on the current way down, with 0 standing for
+    // "above the root", so paths starting at the root count, too. That makes
+    // one look-up per node instead of walking back up every time.
+    // A node's sum must leave the map again once its subtree is done,
+    // because it is not above the nodes in other subtrees. The stack holds
+    // every node twice: first to count it and add its sum, and a second time,
+    // below its children, to take the sum out after them. The sums are long,
+    // so large ints cannot overflow, and so is the count: a chain of 100,000
+    // zeros has 5,000,050,000 paths with the sum 0.
+    public static long countPathsWithSum(BinaryTree tree, long target) {
+        if (tree == null || !tree.hasItem()) {
+            return 0;
+        }
+        Map<Long, Integer> sumsAbove = new HashMap<>();
+        sumsAbove.put(0L, 1);
+        // Three stacks that move in step, like the queues in hasPathSum
+        Deque<BinaryTree> nodes = new ArrayDeque<>();
+        Deque<Long> sums = new ArrayDeque<>();
+        Deque<Boolean> leaving = new ArrayDeque<>();
+        nodes.push(tree);
+        sums.push((long) tree.getItem());
+        leaving.push(false);
+        long count = 0;
+        while (!nodes.isEmpty()) {
+            BinaryTree node = nodes.pop();
+            long sum = sums.pop();
+            if (leaving.pop()) {
+                // The subtree is done: this node is no longer above the rest
+                sumsAbove.put(sum, sumsAbove.get(sum) - 1);
+                continue;
+            }
+            // Count before adding the own sum, so a path always has a node
+            count += sumsAbove.getOrDefault(sum - target, 0);
+            sumsAbove.put(sum, sumsAbove.getOrDefault(sum, 0) + 1);
+            nodes.push(node);
+            sums.push(sum);
+            leaving.push(true);
+            if (node.hasRight()) {
+                nodes.push(node.getRight());
+                sums.push(sum + node.getRight().getItem());
+                leaving.push(false);
+            }
+            if (node.hasLeft()) {
+                nodes.push(node.getLeft());
+                sums.push(sum + node.getLeft().getItem());
+                leaving.push(false);
+            }
+        }
+        return count;
+    }
+
     // A tree is balanced if, at every node, the heights of the left and the
     // right subtree differ by at most 1.
     // A balanced tree of a given height needs a minimum number of nodes. A

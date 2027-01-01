@@ -596,6 +596,42 @@ public class BinaryTreeAlgorithmsTest {
         check("path of a very deep chain ends at the last value", 100_000,
                 deepPaths.get(0).get(deepPaths.get(0).size() - 1));
 
+        // Paths going down with a given sum, starting and ending anywhere
+        check("paths with sum 70: 70 alone and 30 40", 2L, BinaryTreeAlgorithms.countPathsWithSum(perfect, 70));
+        check("paths with sum 100: only 50 30 20", 1L, BinaryTreeAlgorithms.countPathsWithSum(perfect, 100));
+        check("paths with sum 20: the leaf 20", 1L, BinaryTreeAlgorithms.countPathsWithSum(perfect, 20));
+        check("no path with sum 1", 0L, BinaryTreeAlgorithms.countPathsWithSum(perfect, 1));
+        // 30 and 70 add up to 100, but they are siblings, not one path down
+        check("siblings are no path", 0L, BinaryTreeAlgorithms.countPathsWithSum(
+                new BinaryTree(0, new BinaryTree(30), new BinaryTree(70)), 100));
+        // The example 10 5 -3 3 2 # 11 3 -2 # 1 has three paths with the sum
+        // 8: 5 3, 5 2 1 and -3 11
+        check("paths with sum 8 in a tree with negative values", 3L, BinaryTreeAlgorithms.countPathsWithSum(
+                BinaryTreeAlgorithms.deserialize("10 5 -3 3 2 # 11 3 -2 # 1"), 8));
+        // In the chain 1 -1 1, the sum 0 comes from 1 -1 and -1 1, and the
+        // sum 1 from both single 1s and the whole chain
+        BinaryTree upAndDown = new BinaryTree(1, new BinaryTree(-1, new BinaryTree(1), null), null);
+        check("paths with sum 0 in 1 -1 1", 2L, BinaryTreeAlgorithms.countPathsWithSum(upAndDown, 0));
+        check("paths with sum 1 in 1 -1 1", 3L, BinaryTreeAlgorithms.countPathsWithSum(upAndDown, 1));
+        check("single node with the target", 1L, BinaryTreeAlgorithms.countPathsWithSum(new BinaryTree(7), 7));
+        // A path needs at least one node, so the sum 0 is not found for free
+        check("single node without the target", 0L, BinaryTreeAlgorithms.countPathsWithSum(new BinaryTree(7), 0));
+        check("empty tree has no path with a sum", 0L, BinaryTreeAlgorithms.countPathsWithSum(null, 0));
+        check("empty tree object has no path with a sum", 0L,
+                BinaryTreeAlgorithms.countPathsWithSum(new BinaryTree(), 0));
+        check("path sum count larger than an int", 1L,
+                BinaryTreeAlgorithms.countPathsWithSum(twoLarge, 2L * Integer.MAX_VALUE));
+        check("path sum count of a very deep chain", 1L,
+                BinaryTreeAlgorithms.countPathsWithSum(chain(100_000), 100_000L * 100_001 / 2));
+        // In a chain of 100,000 zeros every piece of the chain adds up to 0:
+        // 100,000 * 100,001 / 2 pieces, more than an int can hold
+        BinaryTree zeros = null;
+        for (int i = 0; i < 100_000; i++) {
+            zeros = new BinaryTree(0, zeros, null);
+        }
+        check("count of a very deep chain of zeros", 5_000_050_000L,
+                BinaryTreeAlgorithms.countPathsWithSum(zeros, 0));
+
         // Balanced: the subtree heights differ by at most 1 at every node
         check("perfect tree is balanced", true, BinaryTreeAlgorithms.isBalanced(perfect));
         check("empty tree is balanced", true, BinaryTreeAlgorithms.isBalanced(null));
