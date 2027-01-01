@@ -6,7 +6,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 [![Build and test](https://github.com/meuselina/binary-trees/actions/workflows/build.yml/badge.svg)](https://github.com/meuselina/binary-trees/actions/workflows/build.yml)
-![Tests](https://img.shields.io/badge/tests-457%20passing-22c55e?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-486%20passing-22c55e?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-8b5cf6?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-0ea5e9?style=for-the-badge)
 
@@ -48,7 +48,9 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 | `width` | Largest number of nodes on one level |
 | `diameter` | Number of edges on the longest path between any two nodes, which does not have to go through the root |
 | `maxPathSum` | Largest sum of the values on a path between any two nodes, leaving out parts that would only lower it |
+| `maxSumWithoutNeighbors` | Largest sum of values that can be picked when no parent is picked together with its child (the "house robber" problem on a tree) |
 | `hasPathSum` | Checks if the values on some path from the root down to a leaf add up to a target |
+| `countPathsWithSum` | Counts the paths going down that add up to a target, starting and ending at any node, using prefix sums |
 | `rootToLeafPaths` | Every path from the root down to a leaf, from left to right |
 | `isSearchTree` | Checks if the whole tree follows the search tree rule (left smaller, right larger) by testing that the inorder values are strictly ascending, stopping at the first one that is not |
 | `search` | Searches for a value in a binary search tree |
@@ -77,7 +79,7 @@ Classic binary tree algorithms in Java: recursive where that is easiest to read,
 
 Inserting values in sorted order is the worst case for a search tree: every value goes to the right, and the tree becomes a long chain. Searching it is then as slow as searching a list. `balance` fixes this by taking the sorted values and always using the middle one as the next root. A chain of 100,001 nodes then has a height of only 16.
 
-All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `diameter` needs the heights of both children before their parent, so it lists the nodes in level order and handles them from the back, storing each height in a map. `maxPathSum` works the same way with sums instead of heights. `fromPreorderAndInorder` places each preorder value with a stack: as long as inorder has not reached the node on top, the new value is its left child; otherwise nodes come off the stack while inorder visits them, and the new value is the right child of the last one. `fromPostorderAndInorder` reuses it: postorder read backwards is the preorder of the mirror image, and inorder read backwards is its inorder, so it builds the mirror and turns it around with `mirror`. `nodesAtDistance` also stores the parent of every node, so it can walk through the tree like through a network of roads: one step per round to the children and the parent, with a set of visited nodes so it never goes back. `rootToLeafPaths` stores the parent of every node in a map and walks back up from each leaf, so it never copies a path while going down. `deserialize` reads the line of `serialize` with a queue of the nodes that still wait for their children: each one takes the next two parts, first for its left and then for its right child. `flatten` needs no stack at all: in preorder the left subtree comes right after its node and ends at its rightmost node, so the right subtree is hung below that node and the left subtree moves to the right. `boundary` walks down each edge with a simple loop and finds the leaves with the same stack as `preorder`, which meets them from left to right. `isCousins` uses the level loop of `rightView` and lets every node look at its own children, so it knows the parent of a value without storing a map. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
+All methods except `draw` use loops (with a queue or an own stack) and work on such a chain. `postorder` uses a small trick: read backwards, postorder is root, right, left, which is a preorder with the sides swapped. `isBalanced` is still recursive, but it first compares the size with the smallest number of nodes a balanced tree of that height needs (1, 2, 4, 7, 12, ..., growing like the Fibonacci numbers). A chain fails that check right away, and every tree that passes is at most about 45 levels high. `diameter` needs the heights of both children before their parent, so it lists the nodes in level order and handles them from the back, storing each height in a map. `maxPathSum` works the same way with sums instead of heights. `maxSumWithoutNeighbors` also goes through the nodes from the back, but keeps two sums for every node: the best one with the node picked, where its children must be left out, and the best one without it, where each child is free. `countPathsWithSum` uses prefix sums: it stores how often each sum from the root down appears on the current way down, so a path ending at a node reaches the target exactly when the sum at the node minus the target appeared above it. Every node is on its stack twice, once to add its sum and once, after its subtree, to take the sum out again. `fromPreorderAndInorder` places each preorder value with a stack: as long as inorder has not reached the node on top, the new value is its left child; otherwise nodes come off the stack while inorder visits them, and the new value is the right child of the last one. `fromPostorderAndInorder` reuses it: postorder read backwards is the preorder of the mirror image, and inorder read backwards is its inorder, so it builds the mirror and turns it around with `mirror`. `nodesAtDistance` also stores the parent of every node, so it can walk through the tree like through a network of roads: one step per round to the children and the parent, with a set of visited nodes so it never goes back. `rootToLeafPaths` stores the parent of every node in a map and walks back up from each leaf, so it never copies a path while going down. `deserialize` reads the line of `serialize` with a queue of the nodes that still wait for their children: each one takes the next two parts, first for its left and then for its right child. `flatten` needs no stack at all: in preorder the left subtree comes right after its node and ends at its rightmost node, so the right subtree is hung below that node and the left subtree moves to the right. `boundary` walks down each edge with a simple loop and finds the leaves with the same stack as `preorder`, which meets them from left to right. `isCousins` uses the level loop of `rightView` and lets every node look at its own children, so it knows the parent of a value without storing a map. `draw` stays recursive, because a drawing of a tree that deep would not be readable anyway.
 
 ## Testing against TreeSet
 
@@ -95,6 +97,8 @@ A fifth one checks `nodesAtDistance` against `distance` on 100 random search tre
 
 `boundary` is checked on 100 random trees with repeated values: the boundary of the mirror image must be the root followed by the rest of the original boundary in reverse, because mirroring turns going around against the clock into going around with the clock. The leaves that `rootToLeafPaths` finds must also appear in it as one piece, in the same order.
 
+`countPathsWithSum` is checked on 100 random trees with the values -3 to 3, where many paths share a sum, against a slow count that starts at every node and walks every path down from it. `maxSumWithoutNeighbors` is checked on 100 random trees with at most 12 nodes by trying every choice of nodes (at most 4096) and keeping the best one that never picks a parent together with its child.
+
 `isCousins` is checked for every pair of values on 100 random search trees with the values 1 to 20. Two values are on the same level if `pathTo` gives paths of the same length, and siblings are exactly 2 edges apart, so the cousins must be exactly the pairs on the same level with a `distance` larger than 2.
 
 ## Quick start
@@ -107,7 +111,7 @@ cd binary-trees
 
 javac *.java
 java Main                       # demo
-java BinaryTreeAlgorithmsTest   # 457 tests
+java BinaryTreeAlgorithmsTest   # 486 tests
 ```
 
 ## Example output
@@ -138,6 +142,7 @@ Leaves:         4
 Width:          4   (nodes on the widest level)
 Diameter:       4   (edges on the longest path)
 Max path sum:   270   (40 + 30 + 50 + 70 + 80)
+No neighbors:   250   (50 + 20 + 40 + 60 + 80, no parent with its child)
 Left view:      [50, 30, 20]
 Right view:     [50, 70, 80]
 Columns:        [[20], [30], [50, 40, 60], [70], [80]]   (40 and 60 are under the root)
@@ -170,6 +175,7 @@ Distance from 20 to 70: 3
 20 and 40 cousins: false   (siblings, same parent 30)
 Path sum 100:   true   (50 + 30 + 20)
 Path sum 80:    false   (50 + 30 does not end at a leaf)
+Paths down with sum 70: 2   (70 alone, and 30 + 40)
 Root to leaf paths: [[50, 30, 20], [50, 30, 40], [50, 70, 60], [50, 70, 80]]
 Contains 30 20 40 as a subtree: true
 
