@@ -1486,6 +1486,49 @@ public class BinaryTreeAlgorithmsTest {
         }
         check("countPathsWithSum matches walking every path on 100 random trees", true, allPathCounts);
 
+        // maxSumWithoutNeighbors on 100 small random trees with positive and
+        // negative values, checked by trying every choice of nodes. With at
+        // most 12 nodes there are at most 2^12 = 4096 choices, so this is
+        // still fast. Bit i of "choice" tells whether node i is picked.
+        boolean allNeighborSums = true;
+        for (int round = 0; round < 100; round++) {
+            List<Integer> randomValues = new ArrayList<>();
+            int count = 1 + random.nextInt(12);
+            for (int i = 0; i < count; i++) {
+                randomValues.add(random.nextInt(21) - 5);
+            }
+            BinaryTree randomTree = randomShape(randomValues, random);
+            // All nodes, and for every node the position of its parent
+            List<BinaryTree> allNodes = new ArrayList<>(List.of(randomTree));
+            List<Integer> parentOf = new ArrayList<>(List.of(-1));
+            for (int i = 0; i < allNodes.size(); i++) {
+                BinaryTree node = allNodes.get(i);
+                for (BinaryTree child : new BinaryTree[] {node.getLeft(), node.getRight()}) {
+                    if (child != null && child.hasItem()) {
+                        allNodes.add(child);
+                        parentOf.add(i);
+                    }
+                }
+            }
+            long best = 0;
+            for (int choice = 0; choice < (1 << count); choice++) {
+                boolean allowed = true;
+                long sum = 0;
+                for (int i = 0; i < count; i++) {
+                    if ((choice & (1 << i)) != 0) {
+                        int parent = parentOf.get(i);
+                        allowed = allowed && (parent < 0 || (choice & (1 << parent)) == 0);
+                        sum += allNodes.get(i).getItem();
+                    }
+                }
+                if (allowed) {
+                    best = Math.max(best, sum);
+                }
+            }
+            allNeighborSums = allNeighborSums && BinaryTreeAlgorithms.maxSumWithoutNeighbors(randomTree) == best;
+        }
+        check("maxSumWithoutNeighbors matches trying every choice on 100 random trees", true, allNeighborSums);
+
         // Random operations must give the same result as java.util.TreeSet
         check("random operations match TreeSet", "no difference", compareWithTreeSet(42, 10_000));
 
